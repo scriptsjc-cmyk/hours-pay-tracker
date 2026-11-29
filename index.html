@@ -23,7 +23,7 @@ main{max-width:640px;margin:0 auto;padding:max(calc(12px*var(--sg)), calc(env(sa
 nav{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:fixed;left:0;right:0;bottom:0;background:var(--card);background:color-mix(in srgb, var(--card) 86%, transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--hair);display:flex;z-index:6;box-shadow:none;padding:0 max(12px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left))}
 nav button{flex:1 1 0;min-width:0;border:0;border-radius:0;background:none;min-height:calc(52px*var(--nz));padding:6px 1px 3px;font-size:calc(10.5px*var(--nz));line-height:1.15;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;-webkit-tap-highlight-color:rgba(15,118,110,.15);touch-action:manipulation;cursor:pointer}
 nav button b{font-size:calc(23px*var(--nz));line-height:1;display:flex}nav button b .ico{width:calc(23px*var(--nz));height:calc(23px*var(--nz))}nav button span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.01em}nav[data-many] button{font-size:calc(9.5px*var(--nz));padding-left:0;padding-right:0}
-.ico{display:inline-block;vertical-align:-5px;flex:none}.uico{margin-right:6px}h2 .uico,h3 .uico,summary .uico{color:var(--acc)}button .uico{opacity:.9}h2 .ico,h3 .ico{color:var(--acc);margin-right:6px}button .ico{vertical-align:-6px;margin-right:4px}.mechip b .ico{color:inherit;margin:0}
+.ico{display:inline-block;vertical-align:-5px;flex:none}.entry .l .ico{vertical-align:-3px;color:var(--mute)}.entry .l>div:first-child .ico{color:var(--acc);margin-right:2px}.uico{margin-right:6px}h2 .uico,h3 .uico,summary .uico{color:var(--acc)}button .uico{opacity:.9}h2 .ico,h3 .ico{color:var(--acc);margin-right:6px}button .ico{vertical-align:-6px;margin-right:4px}.mechip b .ico{color:inherit;margin:0}
 nav button{font-weight:500}nav button.on{color:var(--acc);font-weight:600;background:none;box-shadow:none}nav button.on b .ico{stroke-width:2.2}html:not([data-noanim]) nav button:active{transform:none}html:not([data-noanim]) nav button:active b{transform:scale(.9)}nav button b{transition:transform .12s ease}
 .card{background:var(--card);border-radius:var(--r);padding:calc(16px*var(--sg));margin-bottom:calc(12px*var(--sg));border:1px solid var(--hair);box-shadow:0 1px 2px rgba(16,24,40,.04)}html[data-theme=dark] .card{box-shadow:none}
 .card h2{font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0 0 12px;line-height:1.3}
@@ -100,12 +100,10 @@ img.rc{max-width:100%;border-radius:10px}
 html[data-theme=dark]{--bg:#0b0d12;--card:#161922;--ink:#f5f7fa;--ink2:#cfd5df;--soft:#1d212b;--we:#1b1a17;--we2:#24221d;--line:#252a35;--line2:#2a303c;--line3:#3a4250;--mute:#98a2b3;--hair:rgba(255,255,255,.08);color-scheme:dark}
 html[data-theme=dark] .pill.ot{background:#2a2140}html[data-theme=dark] .pill.sp{background:#1c2740}html[data-theme=dark] .pill.hol{background:#33281a}html[data-theme=dark] .pill.no{background:#2b2b2b;color:#aaa}
 html[data-theme=dark] .toast{background:#e9ebee;color:#111}
-html[data-theme=dark] .day .dh{background:#e4e7eb;color:#111;border-bottom-color:#c9ced6}
-html[data-theme=dark] .day.we .dh{background:#dedad0}
-html[data-theme=dark] .day .dh .dsum{color:#3b4250}
-html[data-theme=dark] .day .dh .addmore{color:var(--accd)}
-html[data-theme=dark] .day.today .dh{background:var(--accl);color:#111}
-html[data-theme=dark] .day .dh .pill{background:#fff;color:var(--accd)}
+html[data-theme=dark] .day .dh{background:rgba(255,255,255,.04);color:#f5f7fa;border-bottom-color:var(--hair)}
+html[data-theme=dark] .day.we .dh{background:rgba(255,255,255,.06)}
+html[data-theme=dark] .day .dh .dsum{color:#98a2b3}
+html[data-theme=dark] .day.today .dh{background:color-mix(in srgb, var(--acc) 16%, transparent);color:var(--acc)}
 html[data-nav=icons] nav button{font-size:0;gap:0}html[data-nav=icons] nav button b{font-size:calc(28px*var(--nz))}html[data-nav=icons] nav button b .ico{width:calc(28px*var(--nz));height:calc(28px*var(--nz))}
 html[data-nav=words] nav button b{display:none}html[data-nav=words] nav button{font-size:calc(14px*var(--nz))}
 html[data-cards=outline] .card,html[data-cards=outline] .day{box-shadow:none;border:1px solid var(--line2)}
@@ -2506,9 +2504,15 @@ function payPeriodOf(mon){
 function weekLabel(mon){ return fmtDate(mon) + ' – ' + fmtDate(addDays(mon,6)) }
 function entryTitle(l){
   const t = lineType(l), own = l.t || l.tn;
-  if (l.k === 'work'){ const pre = l.pre && presetById(l.pre); return `${esc(t.icon)} ${esc(l.s)}–${esc(l.e)}` + (own ? ` <span class="pill">${esc(t.name)}</span>` : '') + (pre ? ` <span class="pill sp">${esc(pre.name)}</span>` : '') }
-  if (l.k === 'bankhol') return `${esc(t.icon)} ${esc(l.note || bankHolidayName(l.d) || t.name)}` + (l.auto ? ' <span class="pill">auto</span>' : '');
-  return `${esc(t.icon)} ${esc(t.name)}`;
+  if (l.k === 'work'){ const pre = l.pre && presetById(l.pre); return `${entryIco(t)} ${esc(l.s)}–${esc(l.e)}` + (own ? ` <span class="pill">${esc(t.name)}</span>` : '') + (pre ? ` <span class="pill sp">${esc(pre.name)}</span>` : '') }
+  if (l.k === 'bankhol') return `${entryIco(t)} ${esc(l.note || bankHolidayName(l.d) || t.name)}` + (l.auto ? ' <span class="pill">auto</span>' : '');
+  return `${entryIco(t)} ${esc(t.name)}`;
+}
+/* the standard kinds show a line icon; a kind the person made themselves keeps the emoji they picked (Nov 2026 g) */
+function entryIco(t){
+  const std = !t.id || !/^t[0-9a-z]{4,}$/.test(t.id) || defaultDayTypes().some(d => d.icon === t.icon && d.name === t.name);
+  const name = std && (EMOJI_ICO[t.icon] || UI_ICO[t.icon] || UI_ICO[String(t.icon || '').replace(/\uFE0F/g, '')]);
+  return name ? ico(name, 17) : esc(t.icon);
 }
 
 /* ---------- Times in 15-minute steps (the company pays by the quarter hour) ---------- */
@@ -2792,7 +2796,7 @@ function viewWeek(){
       + (ls.length ? '' : `<button class="addday" data-add="${d}">＋ Tap to add ${DAYS[i]}</button>`) + ls.map(l => {
       const inf = w.perLine[l.id] || {};
       let sub = l.note && l.k !== 'bankhol' ? esc(l.note) : '';
-      if (l.k === 'work' && inf.shift){ const s = inf.shift; sub = (isSelf() ? `${hrs(s.paid)} charged` : `Paid ${hrs(s.paid)}`) + (s.brk && l.p == null ? ` (break −${s.brk*60}m)` : '') + (l.min && !l.p ? ` · min ${l.min}h` : '') + (l.holH ? ` · +${hrs(+l.holH)} holiday` : '') + (l.site ? ` · 📍 ${esc(l.site)}` : '') + (l.pick ? ` · 🚐 ${esc(l.pick)}` : '') + (l.drove ? ` · 🚗 picked up ${esc(l.drove)}${liftPay(l) ? ' (+' + money(liftPay(l)) + ')' : ''}` : '') + (sub ? ' · ' + sub : '') }
+      if (l.k === 'work' && inf.shift){ const s = inf.shift; sub = (isSelf() ? `${hrs(s.paid)} charged` : `Paid ${hrs(s.paid)}`) + (s.brk && l.p == null ? ` (break −${s.brk*60}m)` : '') + (l.min && !l.p ? ` · min ${l.min}h` : '') + (l.holH ? ` · +${hrs(+l.holH)} holiday` : '') + (l.site ? ` · ${ico('pin', 14)} ${esc(l.site)}` : '') + (l.pick ? ` · ${ico('car', 14)} ${esc(l.pick)}` : '') + (l.drove ? ` · ${ico('car', 14)} picked up ${esc(l.drove)}${liftPay(l) ? ' (+' + money(liftPay(l)) + ')' : ''}` : '') + (sub ? ' · ' + sub : '') }
       else if (inf.desc) sub = inf.desc + (sub ? ' · ' + sub : '');
       else if (inf.hours) sub = hrs(inf.hours) + (sub ? ' · ' + sub : '');
       return `<div class="entry" data-id="${l.id}"><div class="l"><div>${entryTitle(l)}</div><div class="small mute">${sub}</div></div>
@@ -4777,7 +4781,7 @@ function dayTypesCard(){
   const list = dayTypes();
   return `<div class="card"><h2>🗂️ Kinds of day</h2>
     <p class="small mute" style="margin-top:0">The list you pick from when you add a day ("What kind of day was it?"). Rename, change, reorder or remove them, or make your own – e.g. ${isSelf() ? 'Bathroom fit, Emergency call-out, Travel time' : 'Night shift, Training day, Day rate job'}.</p>
-    ${list.map((t, i) => `<div class="row entry" data-dt="${i}"><span>${esc(t.icon)} <b>${esc(t.name)}</b><br><span class="small mute">${esc(baseName(t.base))}</span></span>
+    ${list.map((t, i) => `<div class="row entry" data-dt="${i}"><span>${entryIco(t)} <b>${esc(t.name)}</b><br><span class="small mute">${esc(baseName(t.base))}</span></span>
       <span style="display:flex;gap:4px;align-items:center">${i ? `<button class="btn-s" data-dtu="${i}" aria-label="Move up">↑</button>` : ''}${i < list.length - 1 ? `<button class="btn-s" data-dtd="${i}" aria-label="Move down">↓</button>` : ''}</span></div>`).join('')}
     <button class="btn-p full" id="dtAdd" style="margin-top:10px">＋ Make a new kind of day</button>
     <button class="full btn-s" id="dtReset" style="margin-top:8px">Reset to the standard list</button>
@@ -5133,7 +5137,7 @@ function guideCardSelf(){
       ${GUIDE_HOME}`)}
     ${sub('days', '📅 Logging your work', `
       <p>On the <b>📅 Week</b> page, <b>tap a day</b> and choose what kind of day it was:</p>
-      <p>${dayTypes().map(t => `${esc(t.icon)} <b>${esc(t.name)}</b>${t.hint ? ' – ' + esc(t.hint) : ''}`).join('<br>')}</p>
+      <p>${dayTypes().map(t => `${entryIco(t)} <b>${esc(t.name)}</b>${t.hint ? ' – ' + esc(t.hint) : ''}`).join('<br>')}</p>
       <p><b>Hours:</b> put your start and finish – ${cur.breakMins ? `your ${cur.breakMins} min break comes off (untick it under More options if you worked through)` : 'every hour is charged'}. Pick the <b>client</b> and their own rate is used${cs.some(c => +c.rate > 0) ? '' : ' (add clients on the 📑 Invoices page)'}. Weekend or evening work? Pick that <b>rate</b>.</p>
       <p><b>Day rate, price job or call-out:</b> just the amount. Put the job or customer in the note – it goes on the invoice.</p>
       <p><b>More options</b> on hours: no break today, a <b>minimum charge</b> (e.g. 4 hours) or set the hours charged yourself.</p>
@@ -5204,7 +5208,7 @@ function guideCard(){
       ${GUIDE_HOME}`)}
     ${sub('days', '📅 Adding your days', `
       <p>On the <b>📅 Week</b> page, <b>tap a day</b> and choose what kind of day it was:</p>
-      <p>${dayTypes().map(t => `${esc(t.icon)} <b>${esc(t.name)}</b>${t.hint ? ' – ' + esc(t.hint) : ''}`).join('<br>')}${isSelf() ? '' : '<br>🎉 <b>Bank holiday</b> – added for you automatically, so it isn\'t in the list.'}</p>
+      <p>${dayTypes().map(t => `${entryIco(t)} <b>${esc(t.name)}</b>${t.hint ? ' – ' + esc(t.hint) : ''}`).join('<br>')}${isSelf() ? '' : '<br>🎉 <b>Bank holiday</b> – added for you automatically, so it isn\'t in the list.'}</p>
       <p><b>Make the list your own:</b> ⚙️ Settings › 🗂️ <b>Kinds of day</b> (or tap <b>✏️ Change this list</b> under the buttons). Add your own (e.g. 🌙 Night shift with its times already filled in), rename, reorder or delete any. <b>Reset to the standard list</b> puts it back. Deleting one doesn't change days you've already logged.</p>
       <p><b>Logged the wrong kind?</b> Tap the entry and open <b>Change the kind of day</b>.</p>
       <p><b>More options</b> on a shift: no break today, half-day holiday, minimum paid hours (e.g. 8 or 12 hour minimum) or set the paid hours yourself.</p>
