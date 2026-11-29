@@ -25,7 +25,8 @@ header small{opacity:.8;font-size:11.5px;overflow:hidden;text-overflow:ellipsis}
 main{max-width:640px;margin:0 auto;padding:calc(14px*var(--sg)) 14px 130px;zoom:var(--tz)}
 nav{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;z-index:6;box-shadow:0 -2px 8px rgba(0,0,0,.08);padding-bottom:max(14px, env(safe-area-inset-bottom))}
 nav button{flex:1;border:0;border-radius:0;background:none;min-height:calc(60px*var(--nz));padding:8px 1px;font-size:calc(11.5px*var(--nz));color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;-webkit-tap-highlight-color:rgba(15,118,110,.15);touch-action:manipulation;cursor:pointer}
-nav button b{font-size:calc(24px*var(--nz));line-height:1}
+nav button b{font-size:calc(24px*var(--nz));line-height:1;display:flex}nav button b .ico{width:calc(24px*var(--nz));height:calc(24px*var(--nz))}
+.ico{display:inline-block;vertical-align:-5px;flex:none}h2 .ico,h3 .ico{color:var(--acc);margin-right:6px}button .ico{vertical-align:-6px;margin-right:4px}.mechip b .ico{color:inherit;margin:0}
 nav button.on{color:var(--acc);font-weight:700;background:var(--acc2);box-shadow:inset 0 3px 0 var(--acc)}
 .card{background:var(--card);border-radius:var(--r);padding:calc(16px*var(--sg));margin-bottom:calc(14px*var(--sg));box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .card h2{font-size:16px;margin:0 0 10px}
@@ -108,7 +109,7 @@ html[data-theme=dark] .day .dh .dsum{color:#3b4250}
 html[data-theme=dark] .day .dh .addmore{color:var(--accd)}
 html[data-theme=dark] .day.today .dh{background:var(--accl);color:#111}
 html[data-theme=dark] .day .dh .pill{background:#fff;color:var(--accd)}
-html[data-nav=icons] nav button{font-size:0;gap:0}html[data-nav=icons] nav button b{font-size:calc(28px*var(--nz))}
+html[data-nav=icons] nav button{font-size:0;gap:0}html[data-nav=icons] nav button b{font-size:calc(28px*var(--nz))}html[data-nav=icons] nav button b .ico{width:calc(28px*var(--nz));height:calc(28px*var(--nz))}
 html[data-nav=words] nav button b{display:none}html[data-nav=words] nav button{font-size:calc(14px*var(--nz))}
 html[data-header=plain] header{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line)}
 html[data-header=plain] header h1{color:var(--acc)}
@@ -184,7 +185,7 @@ html[data-noanim] *{animation:none !important;transition:none !important}
 @media (prefers-reduced-motion:reduce){#app.enter>*,details[open]>.dropbody,.modal .sheet{animation:none !important}}
 /* ---- Nov 2026 (b): phone polish – bigger touch targets, centred confirms, dates in words, hour + minute picker, calmer Settings ---- */
 button,.btn,select,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]){min-height:44px}
-.btn-s{min-height:40px}.ib{min-height:0}.chips button,.dchips button,.seg button{min-height:44px}input[type=checkbox]{min-width:20px;min-height:20px}
+.btn-s{min-height:44px}.ib{min-height:0}.chips button,.dchips button,.seg button{min-height:44px}input[type=checkbox]{min-width:20px;min-height:20px}
 .modal,.modal .sheet{overscroll-behavior:contain}
 .modal.center{align-items:center;padding:16px}.modal.center .sheet{border-radius:18px;max-width:420px;animation:popIn .18s ease;padding:20px 18px}
 @keyframes popIn{from{transform:scale(.94);opacity:.4}to{transform:none;opacity:1}}
@@ -193,13 +194,14 @@ button,.btn,select,input:not([type=checkbox]):not([type=radio]):not([type=range]
 .tpick{display:flex;gap:6px;align-items:center}.tpick select{flex:1;min-width:0;font-variant-numeric:tabular-nums}.tpick span{font-weight:700;color:var(--mute)}
 .btn-teal{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600;display:block;width:100%;text-align:center;margin-top:10px}
 .usual{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:0 0 6px;border:2px solid var(--acc);color:var(--acc);font-weight:600;background:var(--acc2)}
-.sgrp{margin:18px 0 6px}.sgh{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 4px 8px;font-weight:700}
+.sgrp{margin:18px 0 6px}.sgh{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 4px 8px;font-weight:700;display:flex;align-items:center;gap:8px}.sgh .ico{color:var(--acc);margin:0}
 .sgrp .card{margin-bottom:8px}.ssub{display:block;font-size:12.5px;font-weight:500;color:var(--mute);margin-top:2px;white-space:normal}
 details.smore{margin:4px 0 10px}details.smore>summary{list-style:none;color:var(--acc);font-weight:600;font-size:14px;padding:10px 6px;min-height:44px;display:flex;align-items:center;gap:6px}
 details.smore>summary::-webkit-details-marker{display:none}details.smore>summary::before{content:'＋';font-size:15px}details.smore[open]>summary::before{content:'－'}
 .wiz .prog{display:flex;gap:4px;margin:0 0 10px}.wiz .prog i{flex:1;height:5px;border-radius:99px;background:var(--line)}.wiz .prog i.on{background:var(--acc)}
 .wiz .stepn{font-size:12.5px;color:var(--mute);font-weight:600;margin:0 0 4px}.wiz .wnav{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:16px}
-.pfscr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:8px 0 12px}.pfscr button{padding:6px 2px;font-size:12px;line-height:1.2}.pfscr button.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+.pfscr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:8px 0 12px}.pfscr button{padding:6px 2px;font-size:12px;line-height:1.2}
+.pfscr.pills{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.pfscr.pills::-webkit-scrollbar{display:none}.pfscr.pills button{flex:1 0 auto;min-width:64px;min-height:44px;white-space:nowrap;border-radius:99px;padding:8px 12px;font-size:14px}.pfscr button.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
 .pfblk{border-top:1px solid var(--line);padding-top:6px;margin-top:10px}.pfblk>h3{font-size:15px;margin:8px 0 4px;color:var(--ink)}
 .rag{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.rag:last-child{border-bottom:0}.rag>i{flex:0 0 14px;height:14px;border-radius:99px;margin-top:4px;font-style:normal}
 .rag.g>i{background:#16a34a}.rag.a>i{background:#d97706}.rag.r>i{background:var(--bad)}
@@ -215,8 +217,8 @@ details.smore>summary::-webkit-details-marker{display:none}details.smore>summary
 <script>
 /* Watchdog: if the main code below is broken or cut short (e.g. incomplete paste), say so instead of hanging */
 window.__hpStarted = false;
-window.addEventListener('error', function (e) { if (!window.__hpStarted) { var a = document.getElementById('app'); var near = ''; try { var L = document.documentElement.outerHTML.split('\n'); for (var i = Math.max(0, e.lineno - 3); i < Math.min(L.length, e.lineno + 1); i++) near += (i + 1) + ': ' + L[i].slice(0, 160) + '\n'; } catch (x) {} if (a) a.innerHTML = '<div class="card"><h2>⚠️ The app code didn\'t load</h2><p class="small">' + String(e.message || 'Script error').replace(/[<>&]/g, '') + ' (line ' + e.lineno + ')</p><pre style="white-space:pre-wrap;font-size:11px;background:#f8fafc;padding:8px;border-radius:8px">' + near.replace(/[<>&]/g, function (c) { return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c]; }) + '</pre><p>This nearly always means <b>Index.html was not pasted in full</b>. In Apps Script, open Index.html: the very last line must be <code>&lt;/html&gt;</code> and it should have about 1,380 lines. Paste it again from the setup kit (easiest on a laptop), Save, then New version.</p></div>'; } });
-setTimeout(function () { if (!window.__hpStarted) { var a = document.getElementById('app'); if (a && /Starting/.test(a.textContent)) a.innerHTML = '<div class="card"><h2>⚠️ The app code didn\'t start</h2><p>Usually <b>Index.html was not pasted in full</b>. In Apps Script, check Index.html ends with <code>&lt;/html&gt;</code> (about 1,380 lines). Paste it again from the setup kit, Save, then Deploy › Manage deployments › ✏️ › New version.</p></div>'; } }, 8000);
+window.addEventListener('error', function (e) { if (!window.__hpStarted) { var a = document.getElementById('app'); var near = ''; try { var L = document.documentElement.outerHTML.split('\n'); for (var i = Math.max(0, e.lineno - 3); i < Math.min(L.length, e.lineno + 1); i++) near += (i + 1) + ': ' + L[i].slice(0, 160) + '\n'; } catch (x) {} if (a) a.innerHTML = '<div class="card"><h2>⚠️ The app code didn\'t load</h2><p class="small">' + String(e.message || 'Script error').replace(/[<>&]/g, '') + ' (line ' + e.lineno + ')</p><pre style="white-space:pre-wrap;font-size:11px;background:#f8fafc;padding:8px;border-radius:8px">' + near.replace(/[<>&]/g, function (c) { return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c]; }) + '</pre><p>This nearly always means <b>Index.html was not pasted in full</b>. In Apps Script, open Index.html: the very last line must be <code>&lt;/html&gt;</code> (it is one long block of letters and numbers in between – that\'s normal). Paste it again from the setup kit (easiest on a laptop), Save, then New version.</p></div>'; } });
+setTimeout(function () { if (!window.__hpStarted) { var a = document.getElementById('app'); if (a && /Starting/.test(a.textContent)) a.innerHTML = '<div class="card"><h2>⚠️ The app code didn\'t start</h2><p>Usually <b>Index.html was not pasted in full</b>. In Apps Script, check Index.html ends with <code>&lt;/html&gt;</code>. Paste it again from the setup kit, Save, then Deploy › Manage deployments › ✏️ › New version.</p></div>'; } }, 8000);
 </script>
 <div class="toast" id="toast"></div>
 <input type="file" id="importFile" accept=".json,application/json" style="display:none">
@@ -250,7 +252,7 @@ setTimeout(function () { if (!window.__hpStarted) { var a = document.getElementB
    § 🚀 SIDE HUSTLES – money in / out, items bought & sold, time, miles,
    § MENU EDITOR – hold the bottom menu
    § HOW-TO GUIDES & TOUR
-   § SETTINGS PAGE – plus share, pay rate & rules form, special rates
+   § SETTINGS PAGE – plus share, pay rate & rules form, extra rates
    § IMPORT TIMESHEETS & PAYSLIPS (PDF or screenshot) – read ON THE PHONE
 
    Rules: all maths goes through calcWeek() (PAY ENGINE) – tests in tests/app/test_math.py check it.
@@ -637,7 +639,7 @@ function hideExtraPagesOnce(d, fresh){
 }
 /* One-time step 2 (Nov 2026 b) – look.navV = 2. Not a schema change: it only fills in look options that are new.
    • Swipe between pages is now OFF for new accounts – people who already had the app keep it how it was (it was on).
-   • Self-employed get the new menu (Home · Week · Invoices · Costs & tax · Settings); the Accountant and Job cards pages start hidden
+   • Self-employed get the new menu (Home · Week · Invoices · Money & Tax · Settings); the Accountant and Job cards pages start hidden
      (they're reached from buttons, and can be added to the menu in Settings › Look & menu). */
 function navStep2(d, fresh){
   if (!d || !d.look || !(d.look.navV >= 1) || d.look.navV >= 2) return;
@@ -1002,10 +1004,10 @@ function holWhatIfHtml(){
   const o = holAvgSet(), t = today(), P = periodFor(t);
   const ty = taxYearStart(t), hy = holidayYearStart(t), later = d => d > o.from ? d : o.from;
   const sc = [['Your settings (what the app shows)', {}]];
-  if (o.sp) sc.push(['Without on-call &amp; special rates', { sp:false }]);
+  if (o.sp) sc.push(['Without on-call &amp; extra rates', { sp:false }]);
   if (o.ot && !noOT(P)) sc.push(['Without overtime', { ot:false }]);
   if (o.bh) sc.push(['Without bank holidays (paid at basic)', { bh:false }]);
-  if (o.sp && o.bh) sc.push(['Without on-call, special rates or bank holidays', { sp:false, bh:false }]);
+  if (o.sp && o.bh) sc.push(['Without on-call, extra rates or bank holidays', { sp:false, bh:false }]);
   sc.push(['Only 20 days a year at the average, bank holidays at basic (allowed by law)', { bh:false, cap:20 }]);
   if (hy > o.from) sc.push([`Only this holiday year (from ${fmtLong(hy)})`, { from:later(hy) }]);
   if (ty > o.from && ty !== hy) sc.push([`Only this tax year (from ${fmtLong(ty)})`, { from:later(ty) }]);
@@ -1093,7 +1095,7 @@ function holAvgSettings(o){
     <div id="haDaysBox" style="${o.per === 'day' ? '' : 'display:none'}"><label>Days you normally work a week</label><input type="number" id="haDays" min="1" max="7" step="0.5" inputmode="decimal" value="${+o.days || 5}"></div>
     <p class="small" style="margin:12px 0 4px"><b>Count in the average:</b> (basic pay and holiday pay always count – sick pay never does)</p>
     ${tick('haOt', o.ot, 'Overtime')}
-    ${tick('haSp', o.sp, 'Special rates, call-outs &amp; fixed amounts (weekend, on-call, breakdown, away days)')}
+    ${tick('haSp', o.sp, 'Extra rates, call-outs &amp; fixed amounts (weekend, on-call, breakdown, away days)')}
     ${isMayday() || D.showDrove || o.lift ? tick('haLift', o.lift, 'Pick-up pay') : ''}
     <p class="small" style="margin:12px 0 4px"><b>Also:</b></p>
     ${tick('haBh', o.bh, 'Pay bank holidays the same way')}
@@ -1413,20 +1415,66 @@ function applyLook(){
   try { let m = document.querySelector('meta[name=theme-color]'); if (!m){ m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m) }
     m.content = L.header === 'plain' ? (dark ? '#1a1d23' : '#ffffff') : L.header === 'dark' ? '#111827' : L.header === 'soft' ? mixHex(acc, '#ffffff', .88) : acc } catch(e){}
 }
+/* ✏️ One small set of line icons (Lucide-style, 24×24, stroke = the text colour) – the same on iPhone and Android, and they
+   follow light / dark mode and the main colour by themselves. ico('calendar') → <svg …>. Unknown names give ''. */
+const ICONS = {
+  home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
+  calendar:'<rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/>',
+  briefcase:'<rect x="2.5" y="7" width="19" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2.5 13h19"/>',
+  pound:'<path d="M17 20H6c1.5-1 2.5-2.7 2.5-5V8.5a4 4 0 0 1 7.6-1.7"/><path d="M5.5 13h8"/>',
+  file:'<path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h7"/>',
+  rocket:'<path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  receipt:'<path d="M5 2.5v19l2.5-1.5 2.5 1.5 2-1.5 2 1.5 2.5-1.5 2.5 1.5v-19L16.5 4 14 2.5 12 4l-2-1.5L7.5 4z"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>',
+  wallet:'<rect x="2.5" y="5.5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19"/><circle cx="16.5" cy="14.5" r="1.2"/>',
+  calculator:'<rect x="4.5" y="2.5" width="15" height="19" rx="2"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15v3M8 18h4"/>',
+  book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+  toolbox:'<rect x="2.5" y="8" width="19" height="12" rx="2"/><path d="M9 8V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V8M2.5 13h19M10 13v2h4v-2"/>',
+  settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
+  flag:'<path d="M4 22V3.5M4 4h13l-2 4.5 2 4.5H4"/>',
+  pause:'<circle cx="12" cy="12" r="9.5"/><path d="M10 9v6M14 9v6"/>',
+  phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+  clock:'<circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/>',
+  thermo:'<path d="M14 14.8V4.5a2 2 0 0 0-4 0v10.3a4 4 0 1 0 4 0z"/>',
+  bed:'<path d="M2.5 4v16M2.5 9h16a3 3 0 0 1 3 3v8M2.5 16h19M6.5 9v-1.5a2 2 0 0 1 4 0V9"/>',
+  box:'<path d="M21 8v8.5a2 2 0 0 1-1 1.7l-7 4a2 2 0 0 1-2 0l-7-4a2 2 0 0 1-1-1.7V8a2 2 0 0 1 1-1.7l7-4a2 2 0 0 1 2 0l7 4A2 2 0 0 1 21 8z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/>',
+  bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
+  palette:'<path d="M12 21.5a9.5 9.5 0 1 1 9.5-9.5c0 2.8-2.2 4-4 4h-2a2 2 0 0 0-1.5 3.3c.6.7.2 2.2-2 2.2z"/><circle cx="7.5" cy="11" r="1"/><circle cx="11" cy="7" r="1"/><circle cx="16" cy="8.5" r="1"/>',
+  lock:'<rect x="4" y="11" width="16" height="10.5" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  pin:'<path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+  alarm:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 3 2 6M22 6l-3-3"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  car:'<path d="M5 17h14M3.5 17v-4.5l2-5A2 2 0 0 1 7.4 6h9.2a2 2 0 0 1 1.9 1.5l2 5V17"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M3.5 12.5h17"/>',
+  heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
+  cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2.5 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21.5 8H6.2"/>',
+  laptop:'<rect x="4" y="4" width="16" height="11" rx="2"/><path d="M2 19.5h20"/>',
+  sparkle:'<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/>',
+  moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+  info:'<circle cx="12" cy="12" r="9.5"/><path d="M12 16v-4.5M12 8h.01"/>'
+};
+function ico(name, size){ const d = ICONS[name]; if (!d) return '';
+  return `<svg class="ico" viewBox="0 0 24 24" width="${size || 22}" height="${size || 22}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>` }
+/* the emoji people see in their own lists (kinds of day…) → the matching line icon; anything else (their own pick) stays as it is */
+const EMOJI_ICO = { '🔧':'wrench', '🏖️':'sun', '🎉':'flag', '⏸️':'pause', '📟':'phone', '💷':'pound', '⏱️':'clock', '🤒':'thermo', '📅':'calendar', '🧱':'box', '🛌':'bed', '🌙':'moon', '🚗':'car', '🏠':'home', '🧾':'receipt', '🎓':'book', '🩺':'heart', '🛍️':'cart', '💻':'laptop', '🏭':'toolbox', '🎁':'gift', '✨':'sparkle' };
+const emojiIco = (e, size) => EMOJI_ICO[e] ? ico(EMOJI_ICO[e], size) : esc(e);
 /* Every page that can sit in the bottom menu. Week and Settings always stay; the rest can be hidden or moved (hold the menu). */
-const PAGES = { home:['🏠','Home'], week:['📅','Week'], earnings:['💷','Earnings'], invoices:['📑','Invoices'], hustles:['🚀','Hustles'], holidays:['🏖️','Holidays'],
-  get expenses(){ return isSelf() ? ['🧾','Costs & tax'] : ['🧾','Expenses'] }, accountant:['🧑‍💼','Accountant'], jobs:['🧰','Jobs'], settings:['⚙️','Settings'] };
+/* [emoji for plain-text places (drop-down lists), name, line icon]. Self-employed see a calm Home · Work · Invoices · Money menu (Nov 2026 c). */
+const PAGES = { home:['🏠','Home','home'], get week(){ return isSelf() ? ['📅','Work','briefcase'] : ['📅','Week','calendar'] }, earnings:['💷','Earnings','pound'], invoices:['📑','Invoices','file'], hustles:['🚀','Hustles','rocket'], holidays:['🏖️','Holidays','sun'],
+  get expenses(){ return isSelf() ? ['💷','Money','wallet'] : ['🧾','Expenses','receipt'] }, get accountant(){ return isSelf() ? ['📒','Tax','book'] : ['🧑‍💼','Accountant','calculator'] }, jobs:['🧰','Jobs','toolbox'], settings:['⚙️','Settings','settings'] };
+const pageTxt = t => PAGES[t][0] + ' ' + PAGES[t][1];   // for plain-text places
 const FREE_TABS = ['accountant', 'jobs'];   // can be opened from a button even when they're not in the menu
 const pageKeys = () => Object.keys(PAGES).filter(t => t !== 'home' || isSelf());   // 🏠 Home is for self-employed
 const MUST_TABS = ['week', 'settings'];
 const tabOn = t => MUST_TABS.includes(t) || (!!PAGES[t] && !look().hideTabs.includes(t) && (t !== 'invoices' || xOn('inv')) && (t !== 'home' || isSelf()));
 const navTabs = () => { const o = (look().navOrder || []).filter(t => PAGES[t]); return [...o, ...pageKeys().filter(t => !o.includes(t))].filter(tabOn) };
 const startTab = () => { const t = look().start; return PAGES[t] && tabOn(t) && t !== 'settings' ? t : 'week' };
-function markNav(){ const t = TAB === 'invoice' ? 'invoices' : TAB; document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.t === t)) }
+function markNav(){ const t = TAB === 'invoice' ? 'invoices' : TAB === 'accountant' && isSelf() && !tabOn('accountant') ? 'expenses' : TAB; document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.t === t)) }
 function renderNav(){
   const nav = $('#nav'); if (!nav) return;
-  const list = navTabs(), sig = list.join(',');
-  if (nav.dataset.sig !== sig){ nav.dataset.sig = sig; nav.innerHTML = list.map(t => `<button data-t="${t}"><b>${PAGES[t][0]}</b>${PAGES[t][1]}</button>`).join('') }
+  const list = navTabs(), sig = list.map(t => t + ':' + PAGES[t][1]).join(',');
+  if (nav.dataset.sig !== sig){ nav.dataset.sig = sig; nav.innerHTML = list.map(t => `<button data-t="${t}" aria-label="${PAGES[t][1]}"><b>${ico(PAGES[t][2], 24)}</b>${PAGES[t][1]}</button>`).join('') }
   markNav();
 }
 // Privacy mode: tap a blurred amount to show all amounts for 20 seconds
@@ -1485,7 +1533,7 @@ function lookCard(){
     <div class="ends"><span>${lo}</span><span>${hi}</span></div></div>`;
   const sub = (id, title, body) => `<details class="sub" data-sub="${id}"${LOOK_SUB === id ? ' open' : ''}><summary><b>${title}</b></summary><div>${body}</div></details>`;
   const custom = !ACCENTS.some(([c]) => c === L.accent);
-  const tabs = navTabs().filter(t => t !== 'settings').map(t => [t, PAGES[t].join(' ')]);
+  const tabs = navTabs().filter(t => t !== 'settings').map(t => [t, pageTxt(t)]);
   return `<div class="card"><h2>🎨 Make it yours</h2>
     <p class="small mute" style="margin-top:0">Only changes the app for you – saved with your account, so it follows you to any phone.</p>
     ${sub('col', '🎨 Colours', `
@@ -1508,7 +1556,7 @@ function lookCard(){
       ${tick('anim', 'Smooth animations')}
       ${tick('swipe', 'Swipe left / right across the screen to change page')}`)}
     ${sub('tabs', '🧭 Menu & start', `
-      <p class="small" style="margin-top:0">In your menu: ${navTabs().map(t => PAGES[t].join(' ')).join(' · ')}</p>
+      <p class="small" style="margin-top:0">In your menu: ${navTabs().map(t => esc(PAGES[t][1])).join(' · ')}</p>
       <button class="full" id="lkMenu">✏️ Change the bottom menu</button>
       <p class="small mute" style="margin:6px 0 0">Or just <b>hold your finger on the bottom menu</b>. Hidden pages keep everything in them.</p>
       <label>Open the app on</label>${seg('start', tabs)}
@@ -1555,8 +1603,9 @@ function render(){
   if (PAGES[TAB] && !tabOn(TAB) && !FREE_TABS.includes(TAB)) TAB = 'week';
   if (TAB === 'invoice' && !INV) TAB = tabOn('invoices') ? 'invoices' : 'earnings';
   a.innerHTML = ({ home:viewHome, accountant:viewAccountant, jobs:viewJobs, week:viewWeek, add:viewAdd, earnings:viewEarnings, holidays:viewHolidays, expenses:viewExpenses, settings:viewSettings, invoice:viewInvoice, invoices:viewInvoices, hustles:viewHustles })[TAB]();
+  if (D.recCode && TAB === startTab() && TAB !== 'home' && TAB !== 'week' && !$('#wRec')) a.insertAdjacentHTML('afterbegin', recCard());
   ({ home:bindHome, accountant:bindAccountant, jobs:bindJobs, week:bindWeek, add:bindAdd, earnings:bindEarnings, holidays:bindHolidays, expenses:bindExpenses, settings:bindSettings, invoice:bindInvoice, invoices:bindInvoices, hustles:bindHustles })[TAB]();
-  bindDrops(); bindRecButtons();
+  bindDrops(); bindRecButtons(); bindRecCard();
 }
 
 /* ---------- SIGN IN / CREATE ACCOUNT / FORGOT PASSWORD ---------- */
@@ -2098,15 +2147,15 @@ function bindSetup(){
 }
 function finishSetup(){
   const fresh = !(D.look && D.look.navV >= 1); D.setupDone = true; hideExtraPagesOnce(D, fresh); SETUP_WHO = null; SU = null; save(); setWho(); applyLook(); toast('All set! 👍'); setTimeout(takeShared, 600);
-  EDIT = null; WEEK = mondayOf(today()); go('week');
-  setTimeout(() => tourSheet(), 500);   // quick tour (the "I don't give permission" statement is in ⚙️ Settings › 🔒 Privacy)
+  EDIT = null; WEEK = mondayOf(today()); go(isSelf() && tabOn('home') && !look().start ? 'home' : startTab());
+  // no pop-up tour any more – a calm page with one obvious next step; the tour is in ⚙️ Settings › 📖 Guide (and on the Home "You're all set" card)
 }
 
 /* --- Mayday: just name & pay; everything else uses the company defaults --- */
 function viewSetupMayday(){
   const P = periodFor(today());   // the pay rule in use now (redo setup must not change an old rate)
   return `<div class="card"><h2>👋 Let's get you set up</h2>
-    <div class="help" style="margin-top:10px">Just two things. Everything else – usual shift times, ${P.breakMins} min break, overtime after ${P.threshold}h, holidays, bank holidays, tax, pension and special rates – is already set up for Mayday. You can change any of it later in ⚙️ Settings.</div>
+    <div class="help" style="margin-top:10px">Just two things. Everything else – usual shift times, ${P.breakMins} min break, overtime after ${P.threshold}h, holidays, bank holidays, tax, pension and extra rates – is already set up for Mayday. You can change any of it later in ⚙️ Settings.</div>
     <label>Your full name *</label><input id="wName" value="${esc(D.profile.name)}" placeholder="First and last name">
     <div class="small mute">Goes on your timesheets and PDFs.</div>
     <label>Your basic hourly rate £ *</label><input id="wBasic" type="number" step="0.01" inputmode="decimal" value="${P.basic || ''}" placeholder="On your payslip or contract">
@@ -2180,7 +2229,10 @@ function viewSetupOther(){
   const H = {
     about:`<div class="card"><h2>About you</h2>
     <label>Your full name *</label><input id="suName" value="${esc(s.name)}" placeholder="First and last name">${hint(self ? 'Goes on your invoices, quotes and PDFs.' : 'Goes on your timesheets and PDFs.')}
-    <label>${self ? 'Your business name (optional)' : 'Where you work (optional)'}</label><input id="suEmp" value="${esc(s.employer)}" placeholder="${self ? 'e.g. J Smith Plumbing' : 'e.g. Tesco, NHS, ABC Ltd'}">${hint(self ? 'Shown at the top of your invoices and quotes. Leave it blank to use your own name.' : 'Shown on your timesheets and proof of income.')}</div>`,
+    <label>How do you work?</label>
+    ${seg('type', [['full','Employed<br>full-time'],['part','Employed<br>part-time'],['zero','Zero-hours /<br>agency / casual'],['self','Self-<br>employed']])}
+    <div class="help" style="margin-top:10px">${typeHelp}</div>
+    ${self ? '' : `<label>Where you work (optional)</label><input id="suEmp" value="${esc(s.employer)}" placeholder="e.g. Tesco, NHS, ABC Ltd">${hint('Shown on your timesheets and proof of income.')}`}</div>`,
     how:`<div class="card"><h2>How do you work?</h2>
     ${seg('type', [['full','Employed<br>full-time'],['part','Employed<br>part-time'],['zero','Zero-hours /<br>agency / casual'],['self','Self-<br>employed']])}
     <div class="help" style="margin-top:10px">${typeHelp}</div></div>`,
@@ -2222,7 +2274,9 @@ function viewSetupOther(){
       ${hint(self ? 'E.g. on short days you work straight through.' : 'E.g. on half days you don\'t get a break.')}` : ''}
     ${c.b ? hint(self ? `A normal day = <b>${hrs(c.dayH)}</b> charged = <b>${money(c.dayH * c.b)}</b>.` : `A normal day = <b>${hrs(c.dayH)}</b> paid = <b>${money(c.dayH * c.b)}</b> before tax.`) : ''}</div>`,
     hol:`${self ? '' : `<div class="card"><h2>Holidays</h2>
-    ${s.type === 'zero' ? hint('Zero-hours and casual work: holiday builds up as you work – about <b>12.07%</b> of the hours you work. Put the days you\'ve been told, or leave 0 and add holiday as you take it.') : ''}<label>Paid holiday days you choose each year</label><input id="suHol" type="number" step="0.5" min="0" inputmode="decimal" value="${s.hol}" placeholder="${part ? 'e.g. 16.8' : 'e.g. 20'}">
+    ${s.type === 'zero' ? `<label class="chk"><input type="checkbox" id="suAcc" ${s.acc !== false ? 'checked' : ''}> My holiday builds up as I work – <b>12.07%</b> of my hours</label>
+      ${hint('Already on for zero-hours, agency and casual work: the app adds up the holiday you\'ve earned (12.07% of the hours you work, up to 28 days a year) and you can see it on 🏖️ Holidays. Paid it with every payday instead (rolled-up holiday pay)? Turn that on later in ⚙️ Settings › 💷 Pay rate &amp; rules.')}` : ''}
+    ${s.type === 'zero' && s.acc !== false ? '' : `<label>Paid holiday days you choose each year</label><input id="suHol" type="number" step="0.5" min="0" inputmode="decimal" value="${s.hol}" placeholder="${part ? 'e.g. 16.8' : 'e.g. 20'}">`}
     <label class="chk" style="margin-top:12px"><input type="checkbox" id="suBH" ${s.bh ? 'checked' : ''}> I get bank holidays off, paid, on top</label>
     <div class="help small" style="margin-top:8px">The law gives everyone at least <b>5.6 weeks</b> of paid holiday a year.<br>
       • <b>Full-time</b> (5 days a week): 28 days, usually including the 8 bank holidays → put <b>20</b> and tick bank holidays.<br>
@@ -2243,15 +2297,15 @@ function viewSetupOther(){
     ${self ? `<div class="help">Nobody takes tax off for you, so the app works out roughly <b>how much to put aside</b> each week:<br>
       • <b>20% income tax</b> and <b>6% National Insurance</b> (Class 4) on your profit over <b>£12,570 a year</b> (2026/27 rates).<br>
       • You pay it through a <b>Self Assessment</b> tax return – by <b>31 January</b> after the tax year ends.<br>
-      • Your <b>profit</b> is what you earn minus business costs (materials, tools, van, fuel, phone…), so log them in 🧾 Costs &amp; tax.<br>
-      • The 🧮 <b>Tax pot</b> on 🧾 Costs &amp; tax keeps a running total, takes off CIS already deducted, and shows the key dates.</div>`
+      • Your <b>profit</b> is what you earn minus business costs (materials, tools, van, fuel, phone…), so log them in 💷 Money &amp; Tax.<br>
+      • The 🧮 <b>Tax to put aside</b> on 💷 Money &amp; Tax keeps a running total, takes off CIS already deducted, and shows the key dates.</div>`
     : `<label>Your tax code</label><input id="suCode" value="${esc(s.code)}" autocapitalize="characters" placeholder="1257L">
       ${hint('It\'s on your payslip, near your name. Not sure? Leave <b>1257L</b> – most people have it. The app uses it to work out your tax and NI.')}
       <label class="chk" style="margin-top:12px"><input type="checkbox" id="suPen" ${s.pen ? 'checked' : ''}> A workplace pension comes off my pay</label>
       ${s.pen ? `<label>How much you pay in (%)</label><input id="suPenR" type="number" step="0.5" min="0" max="100" inputmode="decimal" value="${s.penRate}">
         ${hint('Most jobs take <b>5%</b> (the legal minimum). Your payslip shows it. You can turn it off later if it\'s wrong.')}` : ''}`}</div>`
   };
-  const dflt = { rates:!self, hol:true, tax:!self }[k], skip = !['about','how','pay'].includes(k) && !last;
+  const dflt = { rates:!self, hol:true, tax:!self }[k], skip = !['about','how','pay','charge'].includes(k) && (!last || self);   // self-employed can skip the last question (CIS) too
   const prog = `<div class="prog">${steps.map((x, i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div><p class="stepn">Step ${n + 1} of ${steps.length}</p>`;
   return `<div class="wiz">${n === 0 ? `<div class="card"><h2>👋 Let's get you set up</h2><div class="help" style="margin-top:10px">One question at a time – anything you're not sure of, skip it. You can change all of it later in ⚙️ Settings. Your answers stay locked on your phone.</div></div>` : ''}
     ${H[k].replace('<h2>', prog + '<h2>')}
@@ -2260,7 +2314,9 @@ function viewSetupOther(){
     ${skip ? '<button class="full" id="suSkip" style="margin:8px 0 24px;background:none;border:0;color:var(--mute)">Skip this for now</button>' : '<div style="height:24px"></div>'}</div>`;
 }
 /* the setup questions, one per screen (self-employed get customers / CIS / VAT instead of overtime, holidays and pension) */
-function suSteps(s){ return s.type === 'self' ? ['about','how','job','charge','pay','rates','day','cis','vat','biz','cust','other','travel','tax'] : ['about','how','job','pay','rates','day','hol','tax'] }
+/* Self-employed: just 4 essentials (Nov 2026 c) – name & how you work, what you do, how you charge (+ your rate), CIS. Bank details, VAT number,
+   business name and van / mileage are asked the first time they're needed (first invoice, first trip) and stay editable in ⚙️ Settings. */
+function suSteps(s){ return s.type === 'self' ? ['about','job','charge','cis'] : ['about','job','pay','rates','day','hol','tax'] }
 function bindSetupOther(){
   const q = id => document.getElementById(id), s = suState();
   const keep = () => {   // copy what's typed into SU before redrawing
@@ -2268,30 +2324,31 @@ function bindSetupOther(){
     v('suName','name'); v('suEmp','employer'); v('suBasic','basic'); v('suFreq','freq'); v('suAnchor','anchor'); v('suSal','sal'); v('suSalPer','salPer'); v('suSalH','salH'); v('suDayRate','dayRate');
     v('suOtAfter','otAfter'); v('suOtMode','otMode'); v('suDayThr','dayThr'); v('suOtKind','otKind'); v('suOtOwn','otOwn'); v('suS','s'); v('suE','e'); v('suBrk','brk', x => +x); v('suBrkAt','brkAt');
     ['suVatNo:vatNo','suBAddr:bAddr','suBPhone:bPhone','suBEmail:bEmail','suBSort:bSort','suBAcc:bAcc','suPayeInc:payeInc','suLastBill:lastBill','suSeDay:seDay'].forEach(x => { const [id, k] = x.split(':'); v(id, k) });
-    v('suHol','hol'); v('suBH','bh'); v('suYS','ys'); v('suCode','code'); v('suPen','pen'); v('suPenR','penRate');
+    v('suHol','hol'); v('suAcc','acc'); v('suBH','bh'); v('suYS','ys'); v('suCode','code'); v('suPen','pen'); v('suPenR','penRate');
   };
   const redraw = () => { keep(); const y = window.scrollY; render(); window.scrollTo(0, y) };
   document.querySelectorAll('[data-su]').forEach(b => b.onclick = () => { keep(); const k = b.dataset.su, v = b.dataset.v;
     s[k] = k === 'ot' ? v === 'true' : v;
     if (k === 'type' && v === 'part' && !s.ot) s.hol = s.hol === 20 ? '' : s.hol;
+    if (k === 'type' && v === 'zero'){ s.acc = true; s.bh = false; s.hol = 0 }   // zero-hours: holiday builds up at 12.07% of the hours worked
     const y = window.scrollY; render(); window.scrollTo(0, y) });
-  ['suFreq','suOtMode','suOtKind','suBrk','suPen','suS','suE','suBrkAt','suSalPer'].forEach(id => { const e = q(id); if (e) e.onchange = redraw });
+  ['suFreq','suOtMode','suOtKind','suBrk','suPen','suAcc','suS','suE','suBrkAt','suSalPer'].forEach(id => { const e = q(id); if (e) e.onchange = redraw });
   // (no redraw when the rate changes – it would swallow a tap on Done straight after typing)
   const steps = suSteps(s), cur = () => steps[Math.min(s.step || 0, steps.length - 1)];
   const goStep = i => { s.step = Math.max(0, Math.min(steps.length - 1, i)); render(); window.scrollTo(0, 0) };
   const stepOk = () => { const k = cur(), c = suCalc(s), self = s.type === 'self';
     if (k === 'about' && !s.name.trim()) return toast('Please enter your name'), q('suName').focus(), false;
-    if (k === 'pay'){
+    if (k === 'pay' || k === 'charge'){
       if (!self && c.pt === 'salary' && !(+s.sal > 0 && +s.salH > 0)) return toast('Enter your salary and hours a week'), (q('suSal') || q('suSalH')).focus(), false;
       if (!self && c.pt === 'day' && !(+s.dayRate > 0)) return toast('Enter your day rate'), q('suDayRate').focus(), false;
       if (!(c.b > 0)) return toast('Enter your hourly rate'), (q('suBasic') || q('suSal') || q('suDayRate')).focus(), false }
     return true };
   const nx = q('suNext'); if (nx) nx.onclick = () => { keep(); if (stepOk()) goStep((s.step || 0) + 1) };
   const bk = q('suBack'); if (bk) bk.onclick = () => { keep(); goStep((s.step || 0) - 1) };
-  const sk = q('suSkip'); if (sk) sk.onclick = () => { keep(); goStep((s.step || 0) + 1) };
+  const sk = q('suSkip'); if (sk) sk.onclick = () => { keep(); if ((s.step || 0) >= steps.length - 1 && q('suDone')) return q('suDone').click(); goStep((s.step || 0) + 1) };
   const df = q('suDefault'); if (df) df.onclick = () => { keep(); const k = cur();   // the usual UK starting points
     if (k === 'rates'){ s.ot = false }
-    if (k === 'hol'){ s.hol = s.type === 'full' ? 20 : s.type === 'part' ? 16.8 : 0; s.bh = s.type === 'full'; s.ys = '01-01' }
+    if (k === 'hol'){ s.hol = s.type === 'full' ? 20 : s.type === 'part' ? 16.8 : 0; s.bh = s.type === 'full'; s.ys = '01-01'; s.acc = s.type === 'zero' }
     if (k === 'tax'){ s.code = '1257L'; s.pen = true; s.penRate = 5 }
     toast('UK defaults used – change them any time in ⚙️ Settings'); if (s.step < steps.length - 1) goStep(s.step + 1); else render() };
   if (!q('suDone')) return;
@@ -2300,7 +2357,7 @@ function bindSetupOther(){
     const self = s.type === 'self';
     if (self) s.ot = false;                       // self-employed: one rate (extra rates are separate)
     const c = suCalc(s);
-    const back = (st, msg) => { toast(msg); goStep(steps.indexOf(st)) };
+    const back = (st, msg) => { toast(msg); goStep(Math.max(0, steps.indexOf(st === 'pay' && self ? 'charge' : st))) };
     if (!s.name.trim()) return back('about', 'Please enter your name');
     if (!self && c.pt === 'salary' && !(+s.sal > 0 && +s.salH > 0)) return back('pay', 'Enter your salary and hours a week');
     if (!self && c.pt === 'day' && !(+s.dayRate > 0)) return back('pay', 'Enter your day rate');
@@ -2331,7 +2388,8 @@ function bindSetupOther(){
     D.profile.name = s.name.trim(); D.profile.employer = s.employer.trim() || (self ? 'Self-employed' : '');
     if (self && s.employer.trim()) biz().trading = s.employer.trim();
     D.shiftDefault = { s:s.s, e:s.e };
-    D.holiday = { allowanceDays:self ? 0 : (+s.hol || 0), yearStart:s.ys || '01-01' };
+    const acc = s.type === 'zero' && s.acc !== false;   // zero-hours / agency / casual: holiday builds up at 12.07% (on by default)
+    D.holiday = { allowanceDays:self || acc ? 0 : (+s.hol || 0), yearStart:s.ys || '01-01', ...(acc ? { accrue:true } : {}) };
     D.autoBH = !self && !!s.bh;
     D.pension = { on:!self && !!s.pen && +s.penRate > 0, rate:+s.penRate || 5, lower:120, upper:967 };
     D.taxCodes = [];
@@ -2654,7 +2712,7 @@ function viewWeek(){
   const pct = Math.min(100, w.normalH / w.thr * 100);
   const breakdown = [
     ...w.rateLines.map(x => `<div class="row"><span>${esc(x.label)}<br><span class="small mute">${rlTxt(x)}</span></span><span style="${x.ot?'color:var(--ot)':''}">${money(rlAmt(x))}</span></div>`),
-    ...w.special.map(x => `<div class="row"><span>${esc(x.label)}<br><span class="small mute">${x.allow ? 'allowance this week' + (x.nt ? ' – not taxed' : '') : x.rolled ? '12.07% of this week\'s pay for work, instead of pay when you take holiday' : fmtDate(x.d) + (noOT(w.P0) ? '' : x.prem ? ' · paid on its own (doesn\'t count to ' + w.thr + 'h)' : ` · special rate (doesn't count to ${w.thr}h)`)}</span></span><span style="color:var(--sp)">${money(x.amount)}</span></div>`)
+    ...w.special.map(x => `<div class="row"><span>${esc(x.label)}<br><span class="small mute">${x.allow ? 'allowance this week' + (x.nt ? ' – not taxed' : '') : x.rolled ? '12.07% of this week\'s pay for work, instead of pay when you take holiday' : fmtDate(x.d) + (noOT(w.P0) ? '' : x.prem ? ' · paid on its own (doesn\'t count to ' + w.thr + 'h)' : ` · extra rate (doesn't count to ${w.thr}h)`)}</span></span><span style="color:var(--sp)">${money(x.amount)}</span></div>`)
   ].join('');
   const sent = !!D.sent[WEEK];
   return `
@@ -2694,7 +2752,7 @@ function viewWeek(){
     ${w.sl ? `<div class="row"><span>Student loan (${slPlans().map(k => SL_PLANS[k].n).join(' + ')})</span><span class="neg">−${money(w.sl)}</span></div>` : ''}
     ${w.other ? `<div class="row"><span>Other deductions</span><span class="neg">−${money(w.other)}</span></div>` : ''}
     <div class="row"><b>${netWord()} (estimate)</b><b style="color:var(--acc)">${money(w.net)}</b></div>
-    ${isSelf() ? `<p class="small mute">Nothing is taken off what you're paid – this is roughly what to put aside for your Self Assessment bill. Your rate is ${money(P.basic)} an hour (⚙️ Settings › 💷 Your rates). The 🧮 Tax pot in 💷 Earnings works it out on your profit for the whole year, which is more accurate.</p>`
+    ${isSelf() ? `<p class="small mute">Nothing is taken off what you're paid – this is roughly what to put aside for your Self Assessment bill. Your rate is ${money(P.basic)} an hour (⚙️ Settings › 💷 Your rates). The 🧮 Tax to put aside card on 💷 Money &amp; Tax works it out on your profit for the whole year, which is more accurate.</p>`
     : `<p class="small mute">${payType(P) === 'salary' ? `Salary ${money(+P.salary || 0)} ${({ year:'a year', month:'a month', week:'a week' })[P.salaryPer || 'year']} (about ${money(P.basic)} an hour)` : payType(P) === 'day' ? `Day rate ${money(+P.dayRate || 0)}` : 'Rates used: basic ' + money(P.basic)}, ${noOT(P) ? 'no overtime' : 'overtime ' + money(P.ot)} (from your pay structure starting ${fmtLong(P.from)}). Tax is a weekly estimate – your payslip may differ slightly.</p>`}
   </div>
   ${isSelf() ? `<div class="card"><h2>📑 Invoice &amp; timesheet</h2>
@@ -2933,7 +2991,7 @@ function viewAdd(){
   }
   const l = EDIT || PREFILL || { ...def, ...(def.amt != null ? { amt:def.amt } : {}) }; PREFILL = null; const k = EDIT ? EDIT.k : T.base; const d = l.d || ADDDATE; const P = periodFor(d);
   const curId = EDIT ? (EDIT.t || EDIT.k) : T.id;
-  const typeBtns = dayTypes().map(t => `<button data-tid="${esc(t.id)}" class="${t.id === curId ? 'on' : ''}"><b>${esc(t.icon)} ${esc(t.name)}</b><span>${esc(t.hint || baseName(t.base))}</span></button>`).join('');
+  const typeBtns = dayTypes().map(t => `<button data-tid="${esc(t.id)}" class="${t.id === curId ? 'on' : ''}"><b>${emojiIco(t.icon, 20)} ${esc(t.name)}</b><span>${esc(t.hint || baseName(t.base))}</span></button>`).join('');
   let f = '';
   if (k === 'work'){
     const presetOpts = `<option value="">${isSelf() ? `My normal rate (${money(P.basic)}/h${clients().some(c => +c.rate > 0) ? ', or the client\'s' : ''})` : noOT(P) ? `Normal (${money(P.basic)}/h)` : `Normal (basic, then overtime after ${P.threshold}h)`}</option>` + D.presets.map(p => `<option value="${p.id}" ${l.pre===p.id?'selected':''}>${esc(p.name)}</option>`).join('');
@@ -2961,7 +3019,7 @@ function viewAdd(){
       ${isSelf() && clients().length ? `<label>Client</label><select id="fCl"><option value="">– none –</option>${clients().map(c => `<option value="${c.id}"${(EDIT ? l.client : D.lastClient) === c.id ? ' selected' : ''}>${esc(c.name)}${c.rate ? ' (' + money(+c.rate) + '/h)' : ''}</option>`).join('')}</select>` : ''}
       <label>${isSelf() ? 'Rate' : 'Pay rate for this shift'}</label><select id="fPre">${presetOpts}</select>
       <div class="help">${isSelf() ? `Charged at your rate – or the client's own rate if they have one. Weekend or evening work? Pick that rate above (change them in ⚙️ Settings › ⭐ Rates you pick on a day). ${P.breakMins ? breakTxt(P) + '.' : ''}`
-        : `${noOT(P) ? 'Every hour is paid at your normal rate.' : (P.otMode === 'day' ? `Hours over ${dayLimitTxt(P)} are overtime.` : `Normal hours count towards your ${P.threshold}h – after that it's overtime.${P.otMode === 'both' ? ` Hours over ${dayLimitTxt(P)} are overtime too.` : ''}`)} Special rates (weekend${isMayday() ? ', breakdown' : ''}, etc.) are paid on their own${noOT(P) ? '' : " and <b>don't</b> count"}. ${breakTxt(P)}.`}</div>
+        : `${noOT(P) ? 'Every hour is paid at your normal rate.' : (P.otMode === 'day' ? `Hours over ${dayLimitTxt(P)} are overtime.` : `Normal hours count towards your ${P.threshold}h – after that it's overtime.${P.otMode === 'both' ? ` Hours over ${dayLimitTxt(P)} are overtime too.` : ''}`)} Extra rates (weekend${isMayday() ? ', breakdown' : ''}, etc.) are paid on their own${noOT(P) ? '' : " and <b>don't</b> count"}. ${breakTxt(P)}.`}</div>
       <details ${adv?'open':''}><summary>More options</summary>
         <label class="chk"><input type="checkbox" id="fNoBreak" ${l.nobreak?'checked':''}> No break taken off today</label>
         ${isSelf() && !l.holH ? '' : `<label>Holiday used today (hours) – e.g. left early on a half-day holiday</label><input type="number" step="0.25" min="0" id="fHolH" value="${l.holH||''}" placeholder="0">`}
@@ -3206,7 +3264,7 @@ function viewInsights(T, R){
     <h3>Your true hourly rate</h3>
     <div class="grid2">${big('Per hour at work', per(pay, I.atWorkH), `everything earned ÷ every hour on site (incl. ${isSelf() ? '' : 'unpaid '}breaks)`)}${big(isSelf() ? 'Per hour charged' : 'Per paid hour', per(pay, I.paidWorkH + I.leaveH), isSelf() ? 'everything earned ÷ hours you charged for' : 'everything earned ÷ hours you were paid for')}</div>
     ${isSelf() ? row('Your hourly rate now', money(periodFor(today()).basic), 'for comparison – day rates, price jobs and better-paying clients push your true rate up')
-      : row('Your basic rate now', money(periodFor(today()).basic) + (net ? ' gross' : ''), 'for comparison – extras like overtime &amp; special rates push your true rate up')}
+      : row('Your basic rate now', money(periodFor(today()).basic) + (net ? ' gross' : ''), 'for comparison – extras like overtime &amp; extra rates push your true rate up')}
 
     <h3>Hours</h3>
     ${row('Time at work', hm(I.atWorkH), `${I.days.size} days · average day ${I.days.size ? hm(I.atWorkH / I.days.size) : '–'}`)}
@@ -3217,8 +3275,8 @@ function viewInsights(T, R){
 
     <h3>Where the extra money comes from</h3>
     ${isSelf() ? row('Day rates, price jobs &amp; extra rates', money(extraPay), T.gross ? `${Math.round(extraPay / T.gross * 100)}% of what you earned` : '')
-      : row('Overtime + special rates', money(extraPay), T.gross ? `${Math.round(extraPay / T.gross * 100)}% of your gross pay` : '')}
-    ${isSelf() ? row('Tax &amp; NI to put aside', effRate.toFixed(1) + '%', `about ${money(deductions)} of ${money(T.gross)} – see 🧮 Tax pot for the figure on your profit`)
+      : row('Overtime + extra rates', money(extraPay), T.gross ? `${Math.round(extraPay / T.gross * 100)}% of your gross pay` : '')}
+    ${isSelf() ? row('Tax &amp; NI to put aside', effRate.toFixed(1) + '%', `about ${money(deductions)} of ${money(T.gross)} – see 🧮 Tax to put aside for the figure on your profit`)
       : row('Taken off (tax, NI, pension)', effRate.toFixed(1) + '%', `${money(deductions)} of ${money(T.gross)} gross${T.pension ? ` · pension ${money(T.pension)} goes into your ${isMayday() ? 'NEST ' : ''}pot` : ''}`)}
     ${projected != null ? row(EMODE === 'cal' ? 'On track for this year' : 'On track for this tax year', money(projected), `${word}, if the rest of the year is like your average so far`) : ''}
 
@@ -3308,7 +3366,7 @@ function remindersCard(){
     ${tick('rmTap', R.tapOut === true, '⏱ Show a "Remind me to tap out" button when I am tapped in')}
     <h3>Extras – switch off anything you don't use</h3>
     ${[['other', '➕ Other income (Earnings tab)'], ['proj', '📈 "On track for" this year (Earnings tab)'], ['goal', '🎯 Earnings goal (Earnings tab)'], ['proof', '📄 Proof of income button (Earnings tab)'],
-       ['inv', '📑 Invoices, quotes &amp; clients (own page)'], ...(isSelf() ? [['pot', '🧮 Tax pot &amp; CIS (Earnings tab)']] : [['slips', '⚠️ Payslip checks (Week &amp; Earnings)']]), ['miles', '🚗 Mileage log (Expenses tab)']]
+       ['inv', '📑 Invoices, quotes &amp; clients (own page)'], ...(isSelf() ? [['pot', '🧮 Tax to put aside &amp; CIS (Earnings tab)']] : [['slips', '⚠️ Payslip checks (Week &amp; Earnings)']]), ['miles', '🚗 Mileage log (Expenses tab)']]
       .map(([k, t]) => `<label class="chk"><input type="checkbox" data-xtra="${k}" ${xOn(k) ? 'checked' : ''}> ${t}</label>`).join('')}
     ${isSelf() ? '' : `<label class="chk"><input type="checkbox" id="xPay" ${payday().on !== false ? 'checked' : ''}> 💷 Next payday (Week page)</label>`}
     <p class="small mute" style="margin:4px 0 0">Switching one off just hides it – nothing you've entered is deleted.</p>
@@ -3325,7 +3383,7 @@ function bindReminders(){
   if (g('rmSaOn')) g('rmSaOn').onchange = e => put('sa', e.target.checked, true);
   const saRem = (md, title, desc) => { const y = +today().slice(0, 4); let due = `${y}-${md}`; if (due <= today()) due = `${y + 1}-${md}`;
     calendarSheet({ title, date:addDays(due, -14), time:'09:00', rrule:'FREQ=YEARLY', desc, what:`Every year on ${fmtLong(addDays(due, -14)).replace(/ \d{4}$/, '')} at 9:00 – two weeks before the deadline.` }) };
-  if (g('rmSaJan')) g('rmSaJan').onclick = () => saRem('01-31', '🧮 Tax return due 31 January (Hours & Pay)', 'Send your Self Assessment tax return online and pay what you owe by 31 January. Open Hours & Pay › Earnings › 🧮 Tax pot for your totals.');
+  if (g('rmSaJan')) g('rmSaJan').onclick = () => saRem('01-31', '🧮 Tax return due 31 January (Hours & Pay)', 'Send your Self Assessment tax return online and pay what you owe by 31 January. Open Hours & Pay › Money &amp; Tax › 🧮 Tax to put aside for your totals.');
   if (g('rmSaJul')) g('rmSaJul').onclick = () => saRem('07-31', '🧮 Payment on account due 31 July (Hours & Pay)', 'Second payment on account towards your tax bill is due by 31 July (only if HMRC asked you to make payments on account).');
   g('rmTap').onchange = e => put('tapOut', e.target.checked);
   document.querySelectorAll('[data-xtra]').forEach(c => c.onchange = () => { putX(c.dataset.xtra, c.checked); const y = window.scrollY; render(); window.scrollTo(0, y) });
@@ -3566,7 +3624,7 @@ function viewEarnings(){
     ${T.sl ? `<div class="row"><span>Student loan</span><span class="neg">−${money(T.sl)}</span></div>` : ''}
     ${T.other ? `<div class="row"><span>Other</span><span class="neg">−${money(T.other)}</span></div>` : ''}
     <div class="row"><b>${netWord()}</b><b style="color:var(--acc)">${money(T.net)}</b></div>`)}
-  ${!tabOn('expenses') ? '' : SE ? drop('e-exp', '🧾 Business costs', money(T.expTotal), `<div class="row"><span>Costs logged in 🧾 Expenses</span><span>${money(T.expTotal)}</span></div><p class="small mute" style="margin-bottom:0">They come off your profit, so you pay less tax – the 🧮 Tax pot above already takes them off${xOn('miles') ? ', along with your business mileage' : ''}.</p>`)
+  ${!tabOn('expenses') ? '' : SE ? drop('e-exp', '🧾 Business costs', money(T.expTotal), `<div class="row"><span>Costs logged in 🧾 Expenses</span><span>${money(T.expTotal)}</span></div><p class="small mute" style="margin-bottom:0">They come off your profit, so you pay less tax – the 🧮 Tax to put aside above already takes them off${xOn('miles') ? ', along with your business mileage' : ''}.</p>`)
     : drop('e-exp', '🧾 Expenses', money(T.expTotal), `<div class="row"><span>Spent</span><span>${money(T.expTotal)}</span></div><div class="row"><span>Still owed to you</span><span>${money(T.expOwed)}</span></div>`)}
   ${T.weeks ? viewInsights(T, R) : ''}
   ${(() => { if (!payPeriodOf(today())) return ''; const g = {};
@@ -3667,7 +3725,7 @@ function expenseGuide(){
   const sec = (t, b) => `<h3 style="margin-top:16px">${t}</h3>${b}`;
   const ul = items => `<ul style="margin:6px 0 0;padding-left:20px;line-height:1.5">${items.map(x => `<li style="margin-bottom:5px">${x}</li>`).join('')}</ul>`;
   if (isSelf()) return drop('x-help', '❓ What business costs can I claim?', '', `
-    <p style="margin-top:4px">Money you spend <b>only for your business</b> comes off your profit on your <b>Self Assessment</b>, so you pay less tax and NI on it. Log it here with a photo of the receipt – the 🧮 Tax pot in 💷 Earnings takes it off for you.</p>
+    <p style="margin-top:4px">Money you spend <b>only for your business</b> comes off your profit on your <b>Self Assessment</b>, so you pay less tax and NI on it. Log it here with a photo of the receipt – the 🧮 Tax to put aside card above takes it off for you.</p>
     ${sec('💷 Work it out', `<div class="grid2"><div><label>You spent £</label><input type="number" id="xgAmt" inputmode="decimal" value="100"></div>
       <div><label>Your profit for the year</label><select id="xgRate"><option value="26">£12,570 – £50,270 (26%)</option><option value="42">Over £50,270 (42%)</option><option value="0">Under £12,570 (0%)</option></select></div></div>
       <div class="preview" id="xgOut"></div>
@@ -3755,10 +3813,11 @@ function viewExpenses(){
   const owed = r2(ex.filter(e => !e.reimbursed).reduce((s,e) => s + (+e.amount||0), 0)), SE = isSelf();
   const e = EXPEDIT || { date:today(), category:expCats()[0] };
   const ty = nowTaxYear(), tyEnd = addDays(`${+ty.slice(0,4)+1}-04-06`, -1), tyCost = r2(ex.filter(x => x.date >= ty && x.date <= tyEnd).reduce((a, x) => a + (+x.amount || 0), 0));
-  return `${SE ? `<div class="card"><div class="small mute">Business costs ${tyLabel(ty)}</div><div class="big">${money(tyCost)}</div>
+  return `${SE ? `<div class="card"><h2>${ico('wallet')}Money &amp; Tax</h2><div class="small mute">Business costs ${tyLabel(ty)}</div><div class="big">${money(tyCost)}</div>
     <p class="small mute" style="margin:4px 0 0">They come off your profit, so you pay less tax – roughly <b>${money(r2(tyCost * .26))}</b> less at the usual 26% (tax + NI).</p></div>`
     : `<div class="card"><div class="small mute">Waiting to be paid back</div><div class="big">${money(owed)}</div></div>`}
   ${seTaxCards()}
+  ${SE ? `<div class="card" id="seHub"><h2>${ico('book')}Tax &amp; Year-End</h2><p class="small mute" style="margin-top:0">Tax health check, deadlines, Making Tax Digital, VAT watch, money you could claim, tax-return helper, what-ifs and your year-end pack – all in one place.</p><button class="btn-p full" id="seHubGo">Open Tax &amp; Year-End</button></div>` : ''}
   ${expenseGuide()}
   ${mileageBlock()}
   <div class="card"><h2>${EXPEDIT ? 'Edit ' + (SE ? 'cost' : 'expense') : (SE ? 'Add a business cost' : 'Add an expense')}</h2>
@@ -3788,7 +3847,7 @@ function compressImage(file){
   });
 }
 function bindExpenses(){
-  bindExpenseGuide(); bindMileage(); bindSeTax();
+  bindExpenseGuide(); bindMileage(); bindSeTax(); const hg = $('#seHubGo'); if (hg) hg.onclick = () => go('accountant');
   const ec = $('#eC'), es = $('#eSa'); if (ec && es) ec.onchange = () => { es.textContent = 'Tax return: ' + saBoxTxt(saBox({ category:ec.value })) };
   EXPPHOTO = undefined;
   $('#eP').onchange = async ev => { const f = ev.target.files[0]; if (!f) return; $('#ePs').textContent = 'Preparing photo…'; EXPPHOTO = await compressImage(f); $('#ePs').textContent = '📎 New photo ready'; const ob = $('#eOcr'); if (ob) ob.hidden = false };
@@ -4023,8 +4082,15 @@ function openInvoice(I, type){
 }
 function viewInvoice(){
   const I = INV, B = biz(), c = clientById(I.client), saved = invoices().some(x => x.id === I.id), Q = I.type === 'quote';
-  const word = Q ? 'quote' : 'invoice';
-  return `<div class="card"><div class="row" style="padding:0"><a href="#" id="ivBack">‹ Back</a>${saved ? invPill(I) : ''}</div>
+  const word = Q ? 'quote' : 'invoice', se = D.se || {};
+  const jit = isSelf() && !saved && !se.jitX && (!(B.sort && B.acc) || (se.vat && !B.vatNo));   // asked once, the first time they make an invoice or quote
+  return `${jit ? `<div class="card" id="ivJit" style="border:2px solid var(--acc)"><h2>🏦 How should customers pay you?</h2>
+    <p class="small mute" style="margin-top:0">Printed on your ${word}s. Asked once – change it any time in 📑 Invoices › 🎨 Your details.</p>
+    ${B.trading ? '' : `<label>Business name (optional)</label><input id="ivJT" placeholder="e.g. J Smith Plumbing – or leave blank for your name">`}
+    ${B.sort && B.acc ? '' : `<div class="grid2"><div><label>Sort code</label><input id="ivJS" inputmode="numeric" placeholder="00-00-00"></div><div><label>Account number</label><input id="ivJA" inputmode="numeric"></div></div>`}
+    ${se.vat && !B.vatNo ? `<label>Your VAT number</label><input id="ivJV" placeholder="e.g. GB123456789">` : ''}
+    <div class="grid2" style="margin-top:10px"><button id="ivJX">Not now</button><button class="btn-p" id="ivJSave">Save</button></div></div>` : ''}
+  <div class="card"><div class="row" style="padding:0"><a href="#" id="ivBack">‹ Back</a>${saved ? invPill(I) : ''}</div>
     <h2 style="margin-top:10px">${Q ? '📝' : '🧾'} ${I.no ? (Q ? 'Quote ' : 'Invoice ') + esc(I.no) : 'New ' + word}</h2>
     ${saved ? '' : `<div class="seg" style="margin-bottom:6px"><button data-ivtype="invoice" class="${!Q ? 'on' : ''}">🧾 Invoice<br><span class="small">ask to be paid</span></button><button data-ivtype="quote" class="${Q ? 'on' : ''}">📝 Quote<br><span class="small">price before the job</span></button></div>`}
     <label>Who's it for?</label><select id="ivC"><option value="">– pick a client –</option>${clients().map(x => `<option value="${x.id}"${x.id === I.client ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}<option value="__new">＋ New client…</option></select>
@@ -4070,7 +4136,7 @@ function invTotalsHtml(I){
     ${S.vat ? `<div class="row"><span>VAT ${I.vat}%</span><span>${money(S.vat)}</span></div>` : ''}
     ${S.cis ? `<div class="row"><span>Less CIS ${I.cis}% on the work</span><span class="neg">−${money(S.cis)}</span></div>` : ''}
     <div class="row"><b>${Q ? 'Quote total' : 'Amount due'}</b><b style="color:var(--acc)">${money(S.total)}</b></div>
-    ${S.cis ? `<p class="small mute" style="margin:4px 0 0">The ${money(S.cis)} CIS goes to HMRC as tax you've already paid – it's counted in your 🧮 Tax pot once you mark the invoice paid.</p>` : ''}`;
+    ${S.cis ? `<p class="small mute" style="margin:4px 0 0">The ${money(S.cis)} CIS goes to HMRC as tax you've already paid – it's counted in your 🧮 Tax to put aside once you mark the invoice paid.</p>` : ''}`;
 }
 function invStyleDrop(){
   const B = biz(), col = invColour();
@@ -4170,6 +4236,10 @@ function bindInvStyle(after){
 }
 function bindInvoice(){
   const I = INV, q = id => document.getElementById(id);
+  const jx = q('ivJX'); if (jx) jx.onclick = () => { D.se = { ...(D.se || {}), jitX:true }; save(); q('ivJit').remove() };
+  const js = q('ivJSave'); if (js) js.onclick = () => { const B = biz(), t = id => q(id) ? q(id).value.trim() : '';
+    if (t('ivJT')) B.trading = t('ivJT'); if (t('ivJS')) B.sort = t('ivJS'); if (t('ivJA')) B.acc = t('ivJA'); if (t('ivJV')) B.vatNo = t('ivJV');
+    D.se = { ...(D.se || {}), jitX:true }; save(); q('ivJit').remove(); toast('Saved – it\'s on your invoices now') };
   const sync = () => { I.date = q('ivD').value || I.date; I.due = q('ivDue').value || I.due; I.from = q('ivF').value || I.from; I.to = q('ivT').value || I.to; I.notes = q('ivN').value;
     I.cis = q('ivCis') ? +q('ivCis').value : 0; I.vat = q('ivVat') ? +q('ivVat').value : 0; I.disc = { type:q('ivDiscT').value, v:q('ivDisc').value === '' ? '' : +q('ivDisc').value } };
   const redraw = noSync => { if (noSync !== true) sync(); const y = window.scrollY; render(); window.scrollTo(0, y) };   // noSync: I was already updated after a sync()
@@ -4350,7 +4420,7 @@ function taxPotCard(R, T){
   const avgWk = T.weeks ? T.gross / T.weeks : 0, costWk = T.weeks ? (costs + mil) / T.weeks : 0;
   const pProfit = R.current && T.weeks ? Math.max(0, r2((avgWk - costWk) * 52)) : 0, PS = pProfit ? saTax(pProfit) : null;
   const pCis = T.weeks ? cis.total / T.weeks * 52 : 0, pLeft = PS ? Math.max(0, r2(PS.total - pCis)) : 0, perWk = r2(pLeft / 52), pct = avgWk ? Math.round(perWk / avgWk * 100) : 0;
-  return `<div class="card"><h2>🧮 Tax pot – ${tyLabel(ty)}${R.current ? ' so far' : ''}</h2>
+  return `<div class="card"><h2>🧮 Tax to put aside – ${tyLabel(ty)}${R.current ? ' so far' : ''}</h2>
     <div class="row"><span>Money in from work</span><span>${money(T.gross)}</span></div>
     <div class="row"><span>Business costs <span class="small mute">(🧾 Expenses)</span></span><span class="neg">−${money(costs)}</span></div>
     ${mil ? `<div class="row"><span>Mileage <span class="small mute">(55p/25p a mile)</span></span><span class="neg">−${money(mil)}</span></div>` : ''}
@@ -4397,10 +4467,15 @@ function mileSheet(t){
     ${isNew ? '<label class="chk"><input type="checkbox" id="mRet"> Return trip (double the miles)</label>' : ''}
     <label>From → to</label><input id="mW" value="${esc(t.where)}" placeholder="${isMayday() ? 'e.g. Unit → Walkers Coventry' : 'e.g. Home → client site'}">
     <label>Why (optional)</label><input id="mN" value="${esc(t.note || '')}" placeholder="e.g. breakdown call-out">
+    ${isSelf() && !(D.se || {}).veh ? `<div class="help" id="mJit" style="margin-top:12px"><b>First trip – quick question</b>
+      <div class="grid2"><div><label>Vehicle</label><select id="mJV"><option value="van">🚐 Van</option><option value="car">🚗 Car</option></select></div>
+      <div><label>Claim it as</label><select id="mJH"><option value="mileage">Mileage (55p a mile)</option><option value="real">Real costs</option></select></div></div>
+      <div class="small mute" style="margin-top:4px">Mileage is simplest. Real costs = fuel, insurance, repairs as costs (then don't claim miles for it). Change it in ⚙️ Settings.</div></div>` : ''}
     <button class="btn-p full" id="mSave" style="margin-top:14px">Save</button>${isNew ? '' : '<button class="full btn-d" id="mDel" style="margin-top:8px">Delete</button>'}<button class="full" id="mX" style="margin-top:8px">Cancel</button>`);
   const q = x => m.querySelector(x);
   q('#mX').onclick = () => m.remove();
   q('#mSave').onclick = () => { let mi = +q('#mM').value; if (!(mi > 0)) return toast('Enter the miles'); if (q('#mRet') && q('#mRet').checked) mi *= 2;
+    if (q('#mJV')){ D.se = { ...(D.se || {}), veh:q('#mJV').value, vehHow:q('#mJH').value }; D.mileVeh = 'car' }
     Object.assign(t, { d:q('#mD').value || today(), mi:r2(mi), where:q('#mW').value.trim(), note:q('#mN').value.trim() }); if (isNew) milesList().push(t); save(); m.remove(); toast('Journey saved'); render() };
   const dl = q('#mDel'); if (dl) dl.onclick = () => { D.miles = milesList().filter(x => x !== t); save(); m.remove(); render() };
 }
@@ -4410,7 +4485,7 @@ function mileageBlock(){
   return drop('x-miles', '🚗 Mileage (own car or van)', S.miles ? `${S.miles} mi` : '', `
     <div class="grid2"><div><div class="small mute">Business miles ${tyLabel(ty)}</div><div class="big">${S.miles}</div></div><div><div class="small mute">HMRC allows</div><div class="big">${money(S.hmrc)}</div></div></div>
     <p class="small mute" style="margin:6px 0 10px">${Math.round(S.hi * 100)}p a mile${S.hi !== S.lo ? ` for the first 10,000 miles this tax year, then ${Math.round(S.lo * 100)}p` : ''} (HMRC rates).</p>
-    ${self ? `<div class="help">Self-employed: <b>${money(S.hmrc)}</b> comes off your profit, so you pay less tax – it's included in your 🧮 Tax pot. If you use this, don't also claim fuel or running costs for the same vehicle.</div>`
+    ${self ? `<div class="help">Self-employed: <b>${money(S.hmrc)}</b> comes off your profit, so you pay less tax – it's included in your 🧮 Tax to put aside. If you use this, don't also claim fuel or running costs for the same vehicle.</div>`
       : `<label>Work pays me (pence a mile, 0 if nothing)</label><input id="mEmp" type="number" step="1" min="0" inputmode="numeric" value="${+D.mileEmp || 0}">
         ${S.miles ? (gap > 0 ? `<div class="help">Work paid ${money(S.paid)}. You can claim <b>tax relief</b> on the difference of ${money(gap)} – that's about <b>${money(r2(gap * .2))} back</b> at 20% (${money(r2(gap * .4))} at 40%). Claim on GOV.UK ("Claim tax relief for your job expenses").</div>`
           : `<div class="help">Work pays at least the HMRC rate, so there's nothing extra to claim.${gap < 0 ? ` The ${money(-gap)} over the HMRC rate is taxable.` : ''}</div>`) : ''}`}
@@ -4504,7 +4579,7 @@ function slipAlert(w){
   const c = slipCheck(w); if (!c || c.lvl === 'ok') return '';
   if (c.lvl === 'bad') return `<div class="help" style="border-color:var(--bad)">⚠️ <b>You may have been underpaid ${money(-c.dg)}</b> this week – your payslip gross is ${money(c.s.gross)}, the app worked out ${money(w.gross)}.
     <details style="margin-top:6px"><summary class="small"><b>What to check</b></summary><div class="small" style="margin-top:6px">
-      • Hours: compare the payslip hours with the days below (missing day, wrong start/finish, break).<br>• Overtime: did hours over ${w.thr}h get the overtime rate?<br>• Special rates, call-outs, holiday and bank holidays.<br>• The pay rate date in ⚙️ Settings › 💷 Pay rate & rules.<br><br>If the app's right, ask payroll – send them this week's 📄 PDF timesheet.</div></details></div>`;
+      • Hours: compare the payslip hours with the days below (missing day, wrong start/finish, break).<br>• Overtime: did hours over ${w.thr}h get the overtime rate?<br>• Extra rates, call-outs, holiday and bank holidays.<br>• The pay rate date in ⚙️ Settings › 💷 Pay rate & rules.<br><br>If the app's right, ask payroll – send them this week's 📄 PDF timesheet.</div></details></div>`;
   if (c.lvl === 'info') return `<div class="help">ℹ️ Your payslip gross is <b>${money(c.dg)} more</b> than the app worked out – maybe back pay, a bonus, or hours missing from the app.</div>`;
   return `<div class="help" style="border-color:var(--warn)">⚠️ Your gross pay matches, but take-home is <b>${money(Math.abs(c.dn))} ${c.dn < 0 ? 'less' : 'more'}</b> than expected – usually a <b>tax code</b> change (⚙️ Settings › 🧾 Tax code), pension % or another deduction. Check the payslip's deductions.</div>`;
 }
@@ -4903,7 +4978,7 @@ function menuEditor(){
   };
   function draw(){
     const order = navTabs(), hidden = pageKeys().filter(t => !order.includes(t));
-    const chip = t => `<button class="mechip${pick === t ? ' pick' : ''}" data-me="${t}"><b>${PAGES[t][0]}</b><span>${PAGES[t][1]}</span>${MUST_TABS.includes(t) ? '<i>🔒</i>' : ''}</button>`;
+    const chip = t => `<button class="mechip${pick === t ? ' pick' : ''}" data-me="${t}"><b>${ico(PAGES[t][2], 22)}</b><span>${PAGES[t][1]}</span>${MUST_TABS.includes(t) ? '<i>🔒</i>' : ''}</button>`;
     m.querySelector('#meBody').innerHTML = `<h2>✏️ Your bottom menu</h2>
       <p class="small mute" style="margin-top:0"><b>Drag</b> a page to move it, swap it, or drop it in Hidden – or <b>tap</b> one, then tap where it should go. Week and Settings always stay.</p>
       <div class="mezone" data-mez="in">${order.map(chip).join('')}</div>
@@ -4979,18 +5054,18 @@ function guideCardSelf(){
       <p>Or on the <b>📑 Invoices</b> page tap <b>＋ Invoice</b> or <b>＋ Quote</b>. Lines can be per hour, per day, a fixed price, per item, per mile or materials. <b>⤵️ Fill in from the days I logged</b> and <b>＋ My expenses (as materials)</b> do the typing for you. Things you charge often go in your <b>📋 Price list</b>.</p>
       <p><b>Getting paid:</b> the top of the Invoices page shows what you're <b>owed</b>. Mark one ✅ <b>paid</b> when the money arrives – overdue ones are flagged red. A quote turns into an invoice in one tap.</p>
       <p><b>Make it look yours:</b> logo, colour, title, bank details, payment terms, footer and numbering – 📑 Invoices › 🎨 Your details &amp; invoice style.</p>
-      <p><b>CIS:</b> set a client's CIS rate (20%, or 30% if you're not registered) and it's taken off the invoice total and counted in your 🧮 Tax pot.</p>`) : ''}
+      <p><b>CIS:</b> set a client's CIS rate (20%, or 30% if you're not registered) and it's taken off the invoice total and counted in your 🧮 Tax to put aside.</p>`) : ''}
     ${sub('pay', '💷 How your money is worked out', `
       <p><b>Hours</b> × your rate (${money(cur.basic)}) – or the client's own rate. <b>Extra rates</b> (weekend, evening…) work it out from your rate. <b>Day rates, price jobs and call-outs</b> are just the amount you put in. Weeks run Monday to Sunday${freq ? `, and 💷 Earnings › By ${D.work.payFreq === 'month' ? 'month' : 'invoicing period'} adds them up ${freq}` : ''}.</p>
-      <p><b>Tax to put aside:</b> nothing is taken off what you're paid, so each week shows roughly what to keep back for your Self Assessment bill (20% tax + 6% NI on profit over £12,570 a year). The 🧮 <b>Tax pot</b> in Earnings works it out properly for the whole year, after your costs.</p>
+      <p><b>Tax to put aside:</b> nothing is taken off what you're paid, so each week shows roughly what to keep back for your Self Assessment bill (20% tax + 6% NI on profit over £12,570 a year). The 🧮 <b>Tax to put aside</b> card on 💷 Money &amp; Tax works it out properly for the whole year, after your costs.</p>
       <p><b>Putting your prices up?</b> ⚙️ Settings › 💷 Your rates › <b>I've changed my rate</b> and pick the date – older weeks keep the old rate. Tap a rate there to charge <b>by the day</b>, add <b>automatic weekend / evening / bank holiday rates</b>, a break you don't charge for, or a <b>minimum charge</b> – the <b>i</b> buttons explain each one.</p>`)}
-    ${xOn('pot') ? sub('tax', '🧮 Tax pot, CIS &amp; deadlines', `
-      <p>💷 <b>Earnings › 🧮 Tax pot</b> shows, for the tax year so far: what you earned, minus business costs and mileage = your <b>profit</b>, then the <b>income tax and Class 4 NI</b> on it, minus any <b>CIS</b> already taken off. That's roughly what to have put aside – or what you might get back.</p>
+    ${xOn('pot') ? sub('tax', '🧮 Tax to put aside, CIS &amp; deadlines', `
+      <p>💷 <b>Money &amp; Tax › 🧮 Tax to put aside</b> shows, for the tax year so far: what you earned, minus business costs and mileage = your <b>profit</b>, then the <b>income tax and Class 4 NI</b> on it, minus any <b>CIS</b> already taken off. That's roughly what to have put aside – or what you might get back.</p>
       <p><b>CIS:</b> add each monthly statement from a contractor with ＋ <b>Add a CIS statement</b> (or mark CIS invoices paid).</p>
       <p><b>Key dates:</b> tax return and payment by <b>31 January</b> after the tax year ends; if your bill is over £1,000 you'll usually also make "payments on account" (31 January and 31 July). ⏰ Reminders can put both in your calendar.</p>
       <p><b>Making Tax Digital:</b> if your income is over £50,000 (£30,000 from April 2027, £20,000 from April 2028) you'll need HMRC-recognised software for quarterly updates – this app keeps your totals tidy but doesn't send them.</p>`) : ''}
     ${sub('exp', '🧾 Business costs &amp; mileage', `
-      <p>Bought something for the business? Add it on the <b>🧾 Expenses</b> page with a <b>photo of the receipt</b>. Costs come off your <b>profit</b>, so you pay less tax – the Tax pot takes them off for you.</p>
+      <p>Bought something for the business? Add it on the <b>🧾 Expenses</b> page with a <b>photo of the receipt</b>. Costs come off your <b>profit</b>, so you pay less tax – the Tax to put aside takes them off for you.</p>
       <p>Not sure what counts? Open <b>❓ What business costs can I claim?</b> on that page.</p>
       ${xOn('miles') ? `<p>🚗 <b>Mileage</b> – log business journeys in your own car or van. The HMRC rate (55p a mile for the first 10,000, then 25p) comes off your profit. Use either this <b>or</b> your real van costs, not both.</p>` : ''}
       ${xOn('inv') ? `<p>Charging materials on to a customer? On the invoice tap <b>＋ My expenses on these dates</b>.</p>` : ''}`)}
@@ -5001,7 +5076,7 @@ function guideCardSelf(){
       <p>Main contractor wants a weekly timesheet? At the bottom of any week: <b>📄 Make PDF timesheet</b> or <b>📋 Copy</b> the text – it shows the days, hours and amounts (never your tax or costs). Add their email in ⚙️ Settings › 👤 You to send it in one tap. Tick <b>Timesheet sent</b> once it's gone.</p>
       <p>PDFs are made <b>on your phone</b> – nothing is uploaded.</p>`)}
     ${sub('earn', '📊 Earnings, goals &amp; proof of income', `
-      <p>The <b>💷 Earnings</b> page shows what you've made by <b>tax year, Jan–Dec or lifetime</b>, with the 🧮 Tax pot, where it came from (hours, day rates, price jobs…), <b>By month</b> and <b>Every week</b>. <b>📊 More insights</b> shows your true hourly rate and how long your weeks are.</p>
+      <p>The <b>💷 Earnings</b> page shows what you've made by <b>tax year, Jan–Dec or lifetime</b>, with the 🧮 Tax to put aside, where it came from (hours, day rates, price jobs…), <b>By month</b> and <b>Every week</b>. <b>📊 More insights</b> shows your true hourly rate and how long your weeks are.</p>
       ${xOn('goal') ? '<p>🎯 <b>Earnings goal</b> – a target for the week or month, and how many more hours it would take.</p>' : ''}
       ${xOn('proof') ? '<p>📄 <b>Proof of income</b> – a tidy PDF or spreadsheet of your earnings for a mortgage, renting or finance (lenders usually also want your SA302s from HMRC).</p>' : ''}
       ${xOn('proj') ? '<p>📈 <b>On track for</b> – what you\'ll earn this year if the rest is like your average so far.</p>' : ''}
@@ -5011,7 +5086,7 @@ function guideCardSelf(){
     ${guideHustles()}
     ${sub('rem', '⏰ Reminders &amp; extras', `
       <p>All <b>off</b> until you turn them on in ⚙️ Settings › ⏰ Reminders &amp; extras: a weekly "send your invoices" reminder, your <b>tax return deadlines</b> (31 January and 31 July), and a reminder to tap out. They go into your phone's own calendar, so they pop up even when the app is closed.</p>
-      <p><b>Don't need something?</b> Invoices, Tax pot, mileage, other income, goal, proof of income – each can be switched off there. Nothing you entered is deleted.</p>`)}
+      <p><b>Don't need something?</b> Invoices, Tax to put aside, mileage, other income, goal, proof of income – each can be switched off there. Nothing you entered is deleted.</p>`)}
     ${sub('look', '🎨 Make it yours', `
       <p>In 🎨 Make it yours you can change the colours, dark mode, text and button sizes, corners, which pages are in the bottom menu (or just hold the menu), which page it opens on, swiping, and blur £ amounts on screen (handy if customers can see it). It follows you to any phone you sign in on.</p>`)}
     ${sub('priv', '🔒 Privacy, backups &amp; your account', `
@@ -5023,7 +5098,7 @@ function guideCardSelf(){
       <p><b>Forgot my password?</b> On the sign-in screen tap <b>Forgot password</b> and enter your Recovery Code. Without the password or the code, nobody can open your data – not even the app owner.</p>
       <p><b>New phone?</b> Open the app link you were first sent and sign in with your name and password. <b>Lost your phone?</b> Sign in somewhere else and change your password – that turns off the old phone's icon.${PHONE_ONLY ? ' (In phone-only mode, bring a backup file across first.)' : ''}</p>
       <p><b>A day's amount looks wrong?</b> Check ⚙️ Settings › 💷 Your rates (right rate from the right date?), the client's rate in 👥 Clients, and whether a break came off.</p>
-      <p><b>Is the tax figure what I'll actually pay?</b> It's a guide. Your real bill comes from your tax return – the 🧮 Tax pot gets close if you log your costs and mileage.</p>
+      <p><b>Is the tax figure what I'll actually pay?</b> It's a guide. Your real bill comes from your tax return – the 🧮 Tax to put aside gets close if you log your costs and mileage.</p>
       <p><b>Made a big mistake?</b> 💾 Backups › Restore a backup.</p>
       <p><b>Want to give the app to someone?</b> Use <b>📤 Share the app</b> at the bottom of Settings – <b>📋 Copy link</b>, or <b>📤 Send setup steps</b> for iPhone or Android. ${IS_WEB ? 'The app\'s address never has your password in it, so a shared link only ever opens the sign-in screen.' : 'Never send the link from your own address bar or Home Screen icon, as that one opens <b>your</b> account.'}</p>`)}
   </div>`;
@@ -5051,7 +5126,7 @@ function guideCard(){
       <p>Change the rounding (15 min, 30 min or 1 hour; nearest, up or down) under <b>⚙️ Advanced</b> in the same section. Don't want the buttons on the Week page? Untick them there.</p>`)}
     ${sub('pay', '💷 How your pay is worked out', `
       <p>${noOT(cur) ? `Every hour you work, and every paid holiday, is paid at <b>${money(cur.basic)}</b> an hour. Weeks run Monday to Sunday.` : `Normal shift hours, holidays, bank holidays and stand-down days add up through the week (Mon–Sun). The first <b>${cur.threshold}h</b> are paid at basic (<b>${money(cur.basic)}</b>), anything over at overtime (<b>${money(cur.ot)}</b>).`}${!noOT(cur) && cur.otMode === 'day' ? ` <b>Your overtime is daily instead:</b> hours worked over ${dayLimitTxt(cur)} are overtime, whatever the week adds up to.` : !noOT(cur) && cur.otMode === 'both' ? ` <b>Daily too:</b> hours worked over ${dayLimitTxt(cur)} are overtime straight away (they don't count towards the ${cur.threshold}h as well).` : ''} Change it in ⚙️ Settings › 💷 Pay rate &amp; rules (weekly, daily or both).</p>
-      <p><b>Special rates</b> (weekend, ${isMayday() ? 'breakdown, ' : ''}call-outs, fixed amounts, SSP, pick-up money) are paid on top${noOT(cur) ? '' : ` and <b>don't</b> count towards the ${cur.threshold}h`}. Add your own in ⭐ Special rates.</p>
+      <p><b>Extra rates</b> (weekend, ${isMayday() ? 'breakdown, ' : ''}call-outs, fixed amounts, SSP, pick-up money) are paid on top${noOT(cur) ? '' : ` and <b>don't</b> count towards the ${cur.threshold}h`}. Add your own in ⭐ Extra rates.</p>
       ${payType(cur) === 'salary' ? `<p><b>💼 You're on a salary</b> (${money(+cur.salary || 0)} ${({ year:'a year', month:'a month', week:'a week' })[cur.salaryPer || 'year']} = ${money(salaryWeek(cur))} a week). It's paid every week – holidays and bank holidays are part of it, an unpaid day off takes a day's salary off${noOT(cur) ? '' : ', and hours over your ' + cur.threshold + 'h are overtime'}.</p>` : payType(cur) === 'day' ? `<p><b>📅 You're on a day rate</b> (${money(+cur.dayRate || 0)}): each day you work pays that once, however long${noOT(cur) ? '' : ' – hours over your overtime limit are paid on top'}.</p>` : ''}
       ${premRules(cur).length ? `<p><b>🌙 Automatic rates:</b> ${premRules(cur).map(premLabel).map(esc).join(', ')} – paid for the hours you work at those times, without you picking anything.</p>` : ''}
       <p><b>More ways to be paid:</b> tap your pay in ⚙️ Settings › 💷 Pay rate &amp; rules to set a <b>salary or day rate</b>, <b>daily overtime</b> or a second overtime rate, <b>automatic weekend, night &amp; bank holiday rates</b>, breaks only on longer shifts, minimum hours, <b>allowances</b> and rolled-up holiday pay. Every option has an <b>i</b> button that explains it, and "🧮 What a week would pay" shows the result before you save. 🎓 Student loan and 🏦 pension (before or after tax, salary sacrifice) have their own sections.</p>
@@ -5070,7 +5145,7 @@ function guideCard(){
       <p><b>📲 Straight from Xero Me (Android / Samsung):</b> with the app added to your Home Screen from the website, open a payslip PDF in Xero Me, your email or Files, tap <b>Share</b> and pick <b>Hours &amp; Pay</b> – it opens in Import. iPhones don't allow this for web apps: save the PDF to Files, then use 📥 Import.</p>
       <p>PDFs are made, and imports are read, <b>on your phone</b> – nothing is uploaded.</p>`)}
     ${sub('earn', '📊 Earnings, goals &amp; proof of income', `
-      <p>The <b>💷 Earnings</b> page shows what you've made by <b>tax year, Jan–Dec or lifetime</b>, split into basic, overtime, holidays and special rates. Open <b>By month</b> or <b>Every week</b> for detail, and <b>📊 More insights</b> for your true hourly rate and work-life stats.</p>
+      <p>The <b>💷 Earnings</b> page shows what you've made by <b>tax year, Jan–Dec or lifetime</b>, split into basic, overtime, holidays and extra rates. Open <b>By month</b> or <b>Every week</b> for detail, and <b>📊 More insights</b> for your true hourly rate and work-life stats.</p>
       <p>🎯 <b>Earnings goal</b> – set a target for the week or month and see how many extra overtime hours you'd need.</p>
       <p>📄 <b>Proof of income</b> – a tidy PDF or spreadsheet of your earnings for a mortgage, renting or car finance.</p>
       <p>📈 <b>On track for</b> – what you'll earn this year if the rest is like your average so far.</p>
@@ -5090,7 +5165,7 @@ function guideCard(){
       <p><b>Lines:</b> charge per hour, per day, a fixed price, per item, per mile, or materials. Self-employed? <b>Fill in from the days I logged</b> does it for you. Save things you charge often in your <b>📋 Price list</b>.</p>
       <p><b>Make it yours:</b> add your logo, pick a colour, change the title, add bank details, a footer and your numbering – at the bottom of the 📑 Invoices page › 🎨 Your details &amp; invoice style.</p>
       <p><b>Send it:</b> 📄 Make PDF, then share it by email or WhatsApp. Mark it ✅ paid when the money arrives – overdue ones are flagged. A quote can be turned into an invoice in one tap.</p>
-      <p><b>Self-employed:</b> add 👥 clients (on the 📑 Invoices page) with their own rate and CIS. The 🧮 Tax pot shows your profit, roughly how much tax to put aside, CIS already taken off, key dates and Making Tax Digital.</p>
+      <p><b>Self-employed:</b> add 👥 clients (on the 📑 Invoices page) with their own rate and CIS. The 🧮 Tax to put aside shows your profit, roughly how much tax to put aside, CIS already taken off, key dates and Making Tax Digital.</p>
       <p><b>Employed with a side job?</b> When you mark an invoice paid it's added to ➕ Other income for you.</p>`)}
     ${guideHustles()}
     ${sub('rem', '⏰ Reminders', `
@@ -5116,7 +5191,7 @@ function guideCard(){
 }
 const TOUR = [
   ['📅', 'Log your days in seconds', 'Tap a day, or tap in and out as you start and finish – even from a button on your Lock Screen.', 'week'],
-  ['💷', 'See your pay before payday', 'Basic, overtime, special rates, tax, NI and pension worked out for every week.', ''],
+  ['💷', 'See your pay before payday', 'Basic, overtime, extra rates, tax, NI and pension worked out for every week.', ''],
   ['📄', 'Timesheets done for you', 'Make a PDF or email it to the office in one tap. Import payslips to check you were paid right.', ''],
   ['🏖️', 'Holidays tracked', "Days left, booked and taken – bank holidays added for you.", 'holidays'],
   ['🧾', 'Expenses &amp; receipts', "Snap receipts, see what you're owed, and learn what you can claim.", 'expenses'],
@@ -5130,7 +5205,7 @@ const TOUR_SELF = [
   ['📅', 'Log your work in seconds', 'Hours, day rates or price jobs – tap a day, or tap in and out as you start and finish.', ''],
   ['📑', 'Invoices &amp; quotes', 'Professional PDFs with your logo, filled in from the days you logged. See who still owes you.', 'invoices'],
   ['👥', 'Clients with their own rates', 'Each client can have their own hourly rate and CIS – used automatically.', 'invoices'],
-  ['🧮', 'Tax pot', 'Your profit, roughly how much tax and NI to put aside, CIS already taken off and the key dates.', ''],
+  ['🧮', 'Tax to put aside', 'Your profit, roughly how much tax and NI to put aside, CIS already taken off and the key dates.', ''],
   ['🧾', 'Costs, receipts &amp; mileage', 'Snap receipts and log business miles – they come off your profit, so you pay less tax.', 'expenses'],
   ['📊', 'Earnings &amp; proof of income', 'Totals by tax year, a goal, and proof of income for a mortgage, rent or finance.', 'earnings'],
   ['🚀', 'Side hustles', 'Track money on the side separately – with the profit on each thing you sell.', 'hustles'],
@@ -5258,7 +5333,7 @@ function seCsv(ty = nowTaxYear()){
   const ms = mileageSummary(ty); if (ms.hmrc) out.push([to, '', 'Cost', `Mileage ${ms.miles} miles (simplified)`, 'Mileage', 'Box 20', ms.hmrc].map(csvCell).join(','));
   fileSheet('📊 Spreadsheet for your accountant', new Blob(['\ufeff' + out.join('\r\n')], { type:'text/csv' }), `Business ${tyLabel(ty).replace('/', '-')}.csv`, 'Every money-in week and cost with its quarter and SA103 box. This app does NOT send anything to HMRC.');
 }
-// The extra cards on 🧾 Costs & tax (self-employed)
+// The extra cards on 💷 Money & Tax (self-employed)
 function seTaxCards(){
   if (!isSelf()) return '';
   const T = seTax(), Q = mtdQuarters(T.ty), ms = mtdStatus(), V = vatWatch(), vatReg = (D.se || {}).vat;
@@ -5268,8 +5343,13 @@ function seTaxCards(){
     ${T.cis ? `<div class="row"><span>CIS already taken off</span><span style="color:var(--acc)">−${money(T.cis)}</span></div>` : ''}
     <div class="row"><b>Put aside</b><b style="color:var(--warn)">${money(T.bill)}</b></div>
     ${T.perWeek ? `<p class="small mute" style="margin:4px 0 0">About <b>${money(T.perWeek)}</b> a week so far.</p>` : ''}
-    <div class="help small" style="margin-top:8px">📅 <b>31 January ${T.y2}</b>: about <b>${money(Math.max(0, T.jan))}</b>${T.poaNext ? ` (this year's balance + the 1st payment on account for next year, ${money(T.poaNext)})` : ''}.${T.jul ? ` <b>31 July ${T.y2}</b>: about <b>${money(T.jul)}</b> (2nd payment on account).` : ''}${T.poaThis ? ` You should already be paying ${money(T.poaThis)} twice towards this year (from last year's bill of ${money(T.lastBill)}).` : ''} <a href="https://www.gov.uk/understand-self-assessment-bill/payments-on-account" target="_blank">Payments on account</a></div></div>
-  <div class="card"><h2>💻 Making Tax Digital – quarters</h2>
+    <div class="help small" style="margin-top:8px">📅 <b>31 January ${T.y2}</b>: about <b>${money(Math.max(0, T.jan))}</b>${T.poaNext ? ` (this year's balance + the 1st payment on account for next year, ${money(T.poaNext)})` : ''}.${T.jul ? ` <b>31 July ${T.y2}</b>: about <b>${money(T.jul)}</b> (2nd payment on account).` : ''}${T.poaThis ? ` You should already be paying ${money(T.poaThis)} twice towards this year (from last year's bill of ${money(T.lastBill)}).` : ''} <a href="https://www.gov.uk/understand-self-assessment-bill/payments-on-account" target="_blank">Payments on account</a></div></div>`;
+}
+// 💻 Making Tax Digital quarters + 💷 VAT watch – on 📒 Tax & Year-End (self-employed)
+function seMtdVatCards(){
+  if (!isSelf()) return '';
+  const T = seTax(), Q = mtdQuarters(T.ty), ms = mtdStatus(), V = vatWatch(), vatReg = (D.se || {}).vat;
+  return `<div class="card"><h2>💻 Making Tax Digital – quarters</h2>
     ${Q.map(q => { const M = seMoney(q.from, q.to); return `<div class="row"><span><b>Q${q.n}</b> ${fmtDate(q.from)} – ${fmtDate(q.to)}<br><span class="small mute">Update due ${fmtLong(q.due)}</span></span><span style="text-align:right">${money(M.takings)} in<br><span class="small mute">${money(r2(M.costs + M.miles))} costs</span></span></div>` }).join('')}
     <p class="small" style="margin:8px 0 4px">${ms.inNow ? '⚠️ Your income means MTD applies to you now – you need HMRC-recognised software to send the quarterly updates.' : ms.next ? `⚠️ On your income, MTD will apply from <b>${fmtLong(ms.next.start)}</b>.` : 'On what\'s logged, MTD doesn\'t apply to you yet.'}
       It covers income over <b>£50,000</b> from April 2026, over <b>£30,000</b> from April 2027 and over <b>£20,000</b> from April 2028 (judged on the tax year two years before). <a href="https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax" target="_blank">GOV.UK</a></p>
@@ -5530,7 +5610,7 @@ function healthChecks(Y){
     else add('g', `Tax code ${esc(code || '1257L')}`, 'Looks like a normal code. Your payslip and the HMRC app should show the same one.', GOV.codes);
     const pn = pensionSettings(); add(pn.on ? 'g' : 'a', pn.on ? `Pension ${pn.rate}%` : 'No workplace pension', pn.on ? 'Your employer adds money too – and you get tax relief on what you pay in.' : 'Most employees aged 22+ earning over £10,000 should be enrolled, and the employer must pay in. Worth asking.', GOV.pen);
   } else {
-    const S = Y.se; add(S.costs > 0 ? 'g' : 'a', 'Business costs', S.costs > 0 ? `${money(S.costs)} logged this tax year – keep the receipts for 5 years after the 31 January deadline.` : 'No costs logged this tax year. Materials, tools, fuel and phone all cut your tax bill – add them on 🧾 Costs & tax.', 'https://www.gov.uk/expenses-if-youre-self-employed');
+    const S = Y.se; add(S.costs > 0 ? 'g' : 'a', 'Business costs', S.costs > 0 ? `${money(S.costs)} logged this tax year – keep the receipts for 5 years after the 31 January deadline.` : 'No costs logged this tax year. Materials, tools, fuel and phone all cut your tax bill – add them on 💷 Money & Tax.', 'https://www.gov.uk/expenses-if-youre-self-employed');
     const over = invoices().filter(I => invStatus(I) === 'overdue'); add(over.length ? 'r' : 'g', 'Late payers', over.length ? `${over.length} invoice${over.length === 1 ? '' : 's'} overdue – chase from 🏠 Home.` : 'Nobody owes you late. 👍', 'https://www.gov.uk/late-commercial-payments-interest-debt-recovery');
     const V = vatWatch(); add(V.pct >= 80 && !(D.se || {}).vat ? 'r' : 'g', 'VAT threshold', `${V.pct}% of £90,000 in the last 12 months.`, 'https://www.gov.uk/vat-registration/when-to-register');
     const ms = mtdStatus(); add(ms.inNow || ms.next ? 'a' : 'g', 'Making Tax Digital', ms.inNow ? 'Applies to you now – you need MTD software for quarterly updates.' : ms.next ? `Will apply from ${fmtLong(ms.next.start)}.` : 'Doesn\'t apply to you yet.', 'https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax');
@@ -5601,7 +5681,9 @@ function aiText(prov, j){
   return (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
 }
 function aiFriendly(m){ m = String(m || ''); return m.includes('AI_CREDIT') ? 'Not enough AI credit – ask the app owner to top you up (bank transfer).' : m.includes('AI_CAP') ? 'That\'s today\'s limit of questions – try again tomorrow.' : m.includes('AI_OFF') ? 'The app\'s AI isn\'t switched on – you can use your own key instead.' : m.includes('AI_FAILED') ? 'The AI service didn\'t answer – nothing was charged. Try again in a minute.' : m.includes('BUSY') ? 'Lots of questions just now – wait a few minutes.' : m }
+const aiShown = () => { const A = acct(); return A.aiOn != null ? !!A.aiOn : !!A.aiKey };   // off by default – people who already pasted their own key keep it
 function aiCard(){
+  if (!aiShown()) return `<div class="card" id="accAiOff"><h2>💬 AI helper <span class="small mute" style="font-weight:400">(optional)</span></h2><p class="small mute" style="margin-top:0">Ask a tax question in plain English. It's off unless you want it.</p><button class="full" id="aiOnBtn">Turn on the AI helper</button></div>`;
   const A = acct(), mode = A.aiMode || 'app', I = ACC_INFO, own = A.aiKey ? aiProvOf(A.aiKey) : '', show = A.aiShare !== false, ctx = JSON.stringify(aiContext(), null, 1);
   return `<div class="card" id="accAi"><h2>💬 Ask the accountant</h2>
     <div class="seg">${[['app', '🤖 The app\'s AI'], ['own', '🔑 My own key']].map(([k, t]) => `<button type="button" data-aim="${k}" class="${mode === k ? 'on' : ''}">${t}</button>`).join('')}</div>
@@ -5613,24 +5695,36 @@ function aiCard(){
     <details class="adv"${show ? '' : ' hidden'}><summary>👀 See exactly what's sent</summary><pre class="small" style="white-space:pre-wrap;margin:6px 0" id="aiCtx">${esc(ctx)}</pre><p class="small mute" style="margin:0">Rounded to £100. No name, address, employer or anything you've logged day by day.</p></details>
     <button class="btn-p full" id="aiGo" style="margin-top:10px"${ACC_BUSY ? ' disabled' : ''}>${ACC_BUSY ? 'Thinking…' : 'Ask'}</button>
     ${ACC_ANS ? `<div class="help" style="margin-top:10px"><div class="aians">${esc(ACC_ANS)}</div></div>` : ''}
-    <p class="small mute" style="margin:8px 0 0">⚠️ General information, not advice – AI can be wrong. For anything big, <b>see an accountant</b> or call HMRC. Questions and answers aren't saved.</p></div>`;
+    <p class="small mute" style="margin:8px 0 0">⚠️ General information, not advice – AI can be wrong. For anything big, <b>see an accountant</b> or call HMRC. Questions and answers aren't saved.</p>
+    <button class="full btn-s" id="aiOffBtn" style="margin-top:8px;background:none;border:0;color:var(--mute)">Hide the AI helper</button></div>`;
 }
 function viewAccountant(){
-  const Y = accYear(), H = healthChecks(Y), dl = seDeadlines().slice(0, 8), [sl, st] = saCheck(), a = acct().saq || {};
-  return `<div class="card"><h2>🧑‍💼 Your accountant</h2><p class="small mute" style="margin:0">Checks and tips using ${tyLabel(Y.ty)} rules. It's a guide – not a replacement for a real accountant.</p></div>
-  <div class="card"><h2>🩺 Tax health check</h2>${H.map(x => `<div class="rag ${x.lvl}"><i></i><div><b>${x.title}</b>${rule(x.url)}<br><span class="small">${x.txt}</span></div></div>`).join('')}</div>
-  <div class="card"><h2>💰 Money you could claim</h2>${claimsHtml(Y)}</div>
+  const Y = accYear(), H = healthChecks(Y), dl = seDeadlines().slice(0, 8), [sl, st] = saCheck(), a = acct().saq || {}, SE = isSelf();
+  const health = `<div class="card"><h2>🩺 Tax health check</h2>${H.map(x => `<div class="rag ${x.lvl}"><i></i><div><b>${x.title}</b>${rule(x.url)}<br><span class="small">${x.txt}</span></div></div>`).join('')}</div>`;
+  const claims = `<div class="card"><h2>💰 Money you could claim</h2>${claimsHtml(Y)}</div>`;
+  /* 📒 Self-employed: one Tax & Year-End hub inside 💷 Money & Tax – the checks first, then MTD / VAT, the year-end tools, claims and the (optional) AI */
+  return `${SE ? `<div class="card"><a href="#" id="accBack">‹ Money &amp; Tax</a><h2 style="margin-top:8px">${ico('book')}Tax &amp; Year-End</h2><p class="small mute" style="margin:0">Everything for your Self Assessment in one place, using ${tyLabel(Y.ty)} rules. It's a guide – not a replacement for a real accountant.</p></div>`
+    : `<div class="card"><h2>${ico('calculator')}Your accountant</h2><p class="small mute" style="margin:0">Checks and tips using ${tyLabel(Y.ty)} rules. It's a guide – not a replacement for a real accountant.</p></div>`}
+  ${health}
+  ${SE ? '' : claims}
   <div class="card"><h2>📅 Deadlines &amp; penalties</h2>${dl.map((x, i) => `<div class="row" style="align-items:flex-start"><span><b>${fmtLong(x.d)}</b> – ${esc(x.what)}${rule(x.url)}<br><span class="small mute">Miss it: ${esc(x.pen)}</span></span><a class="btn btn-s" href="${gcalUrl(x)}" target="_blank" style="text-decoration:none;white-space:nowrap">＋ Google</a></div>`).join('')}
     <button class="full" id="accIcs" style="margin-top:10px">📅 Add them all to my calendar (.ics)</button></div>
   <div class="card"><h2>❓ Do I need a tax return?</h2>${SA_QS.map(([k, t]) => `<label class="chk"><input type="checkbox" data-saq="${k}" ${a[k] ? 'checked' : ''}> ${t}</label>`).join('')}
     <div class="rag ${sl}" style="margin-top:6px"><i></i><div><b>${st}</b>${rule(GOV.sa)}</div></div></div>
+  ${seMtdVatCards()}
   ${businessToolsHtml()}
+  ${SE ? claims : ''}
   ${aiCard()}`;
 }
 function bindAccountant(){
-  const dl = seDeadlines().slice(0, 8); bindBusinessTools();
+  const dl = seDeadlines().slice(0, 8); bindBusinessTools(); bindSeTax();
+  const bk = $('#accBack'); if (bk) bk.onclick = e => { e.preventDefault(); go('expenses') };
+  const redraw = () => { const y = window.scrollY; render(); window.scrollTo(0, y) };
   $('#accIcs').onclick = () => fileSheet('📅 Tax deadlines', new Blob([deadlineIcs(dl)], { type:'text/calendar' }), 'Tax deadlines.ics', 'Opens in your phone\'s calendar – with a reminder 2 weeks before each one.');
   document.querySelectorAll('[data-saq]').forEach(c => c.onchange = () => { acct().saq = { ...(acct().saq || {}), [c.dataset.saq]:c.checked }; save(); const y = window.scrollY; render(); window.scrollTo(0, y) });
+  const on = $('#aiOnBtn'); if (on) on.onclick = () => { acct().aiOn = true; save(); redraw() };
+  if (!aiShown()) return;   // the AI helper is tucked away until they turn it on
+  $('#aiOffBtn').onclick = () => { acct().aiOn = false; save(); redraw(); toast('AI helper hidden – turn it back on here or in ⚙️ Settings › More options') };
   document.querySelectorAll('[data-aim]').forEach(b => b.onclick = () => { acct().aiMode = b.dataset.aim; save(); const y = window.scrollY; render(); window.scrollTo(0, y) });
   const k = $('#aiKey'); if (k) k.onchange = () => { const v = k.value.trim(); if (v && !aiProvOf(v)) toast('That doesn\'t look like a Claude, ChatGPT or Gemini key'); acct().aiKey = v; save(); const y = window.scrollY; render(); window.scrollTo(0, y) };
   $('#aiShare').onchange = e => { acct().aiShare = e.target.checked; save(); const d = document.querySelector('#accAi details.adv'); if (d) d.hidden = !e.target.checked };
@@ -5680,27 +5774,32 @@ function viewHome(){
   const nx = (D.jobs || []).filter(j => j.date && j.date >= today() && j.status !== 'done').sort((a, b) => a.date < b.date ? -1 : 1)[0];
   const nl = !nx && (D.lines || []).filter(l => l.d > today()).sort((a, b) => a.d < b.d ? -1 : 1)[0], dl = seDeadlines()[0];
   const tile = (go2, label, val, sub, col) => `<div class="htile" data-hgo="${go2}"><span>${label}</span><b${col ? ` style="color:${col}"` : ''}>${val}</b><span>${sub}</span></div>`;
-  return `<div class="card"><div class="small mute">Hello${D.profile.name ? ' ' + esc(D.profile.name.split(' ')[0]) : ''} 👋</div><div class="hgrid" style="margin-top:8px">
+  const empty = !inv.length && !(D.lines || []).length && !(D.jobs || []).length && !(D.expenses || []).length;
+  return `${recCard()}
+  ${empty ? `<div class="card" id="hEmpty"><h2>${ico('sparkle')}You're all set</h2><p style="margin:0 0 10px">Tap the <b>＋</b> button to log a day's work, send an invoice or add a cost. Everything adds up here.</p><button class="full btn-s" id="hTour">${ico('info')}Take a quick tour</button></div>` : ''}
+  <div class="card"><div class="small mute">Hello${D.profile.name ? ' ' + esc(D.profile.name.split(' ')[0]) : ''}</div><div class="hgrid" style="margin-top:8px">
       ${tile('invoices', 'Owed to you', money(sum(owed)), owed.length + ' unpaid', owed.length ? 'var(--warn)' : '')}
-      ${tile('invoices', 'Overdue', money(sum(over)), over.length ? over.length + ' to chase' : 'none 👍', over.length ? 'var(--bad)' : '')}
+      ${tile('invoices', 'Overdue', money(sum(over)), over.length ? over.length + ' to chase' : 'none', over.length ? 'var(--bad)' : '')}
       ${tile('expenses', 'Tax to put aside', money(T.bill), tyLabel(T.ty) + ' so far')}
       ${tile('earnings', 'This month', money(M.takings), 'profit ' + money(M.profit))}</div></div>
-  ${over.length ? `<div class="card"><h2>⏰ Chase late payers</h2>${over.map(I => `<div class="row"><span><b>${esc(I.clientName || I.no)}</b><br><span class="small mute">${money(invTotal(I))} · due ${fmtLong(I.due)}${(I.chased || []).length ? ' · chased ' + I.chased.length + '×' : ''}</span></span><button class="btn-s btn-p" data-chase="${I.id}">Chase ${Math.min((I.chased || []).length, 2) + 1}/3</button></div>`).join('')}</div>` : ''}
-  <div class="card"><h2>📌 Coming up</h2>
+  ${over.length ? `<div class="card"><h2>${ico('alarm')}Chase late payers</h2>${over.map(I => `<div class="row"><span><b>${esc(I.clientName || I.no)}</b><br><span class="small mute">${money(invTotal(I))} · due ${fmtLong(I.due)}${(I.chased || []).length ? ' · chased ' + I.chased.length + '×' : ''}</span></span><button class="btn-s btn-p" data-chase="${I.id}">Chase ${Math.min((I.chased || []).length, 2) + 1}/3</button></div>`).join('')}</div>` : ''}
+  <div class="card"><h2>${ico('pin')}Coming up</h2>
     <div class="row"><span>Next job</span><span style="text-align:right">${nx ? `<b>${esc(nx.title || 'Job')}</b><br><span class="small mute">${fmtLong(nx.date)}</span>` : nl ? `${fmtLong(nl.d)}` : '<span class="mute">Nothing booked</span>'}</span></div>
     <div class="row"><span>Next deadline</span><span style="text-align:right">${dl ? `<b>${fmtLong(dl.d)}</b><br><span class="small mute">${esc(dl.what)}</span>` : '–'}</span></div></div>
-  <div class="grid2"><button id="hAcc">🧑‍💼 Accountant</button><button id="hJobs">🧰 Job cards</button></div>
-  <button class="fab" id="hPlus" aria-label="Add">＋</button>`;
+  <div class="grid2"><button id="hAcc">${ico('book')}Tax &amp; Year-End</button><button id="hJobs">${ico('toolbox')}Job cards</button></div>
+  <button class="fab" id="hPlus" aria-label="Add">${ico('plus', 30)}</button>`;
 }
 function bindHome(){
   document.querySelectorAll('[data-hgo]').forEach(t => t.onclick = () => go(t.dataset.hgo));
   document.querySelectorAll('[data-chase]').forEach(b => b.onclick = () => chaseSheet(invoices().find(I => I.id === b.dataset.chase)));
+  bindRecCard();
   $('#hAcc').onclick = () => go('accountant'); $('#hJobs').onclick = () => go('jobs');
+  const ht = $('#hTour'); if (ht) ht.onclick = () => tourSheet();
   $('#hPlus').onclick = () => { const m = sheet(`<h2>＋ Add</h2>
-      <button class="full btn-p" data-pl="work">📅 Log today's work</button><button class="full" data-pl="job" style="margin-top:8px">🧰 New job card</button>
-      <button class="full" data-pl="inv" style="margin-top:8px">📑 Invoice</button><button class="full" data-pl="quote" style="margin-top:8px">📝 Quote</button>
-      <button class="full" data-pl="cost" style="margin-top:8px">🧾 Receipt / business cost</button><button class="full" data-pl="trip" style="margin-top:8px">🚗 Trip (business miles)</button>
-      <button class="full" data-pl="pay" style="margin-top:8px">💷 Payment in</button><button class="full" data-pl="rec" style="margin-top:8px">🧾 Receipt to give someone</button><button class="full" id="plX" style="margin-top:8px">Cancel</button>`);
+      <button class="full btn-p" data-pl="work">${ico('briefcase')}Log today's work</button><button class="full" data-pl="job" style="margin-top:8px">${ico('toolbox')}New job card</button>
+      <button class="full" data-pl="inv" style="margin-top:8px">${ico('file')}Invoice</button><button class="full" data-pl="quote" style="margin-top:8px">${ico('file')}Quote</button>
+      <button class="full" data-pl="cost" style="margin-top:8px">${ico('receipt')}Receipt / business cost</button><button class="full" data-pl="trip" style="margin-top:8px">${ico('car')}Trip (business miles)</button>
+      <button class="full" data-pl="pay" style="margin-top:8px">${ico('pound')}Payment in</button><button class="full" data-pl="rec" style="margin-top:8px">${ico('receipt')}Receipt to give someone</button><button class="full" id="plX" style="margin-top:8px">Cancel</button>`);
     m.querySelector('#plX').onclick = () => m.remove();
     m.querySelectorAll('[data-pl]').forEach(b => b.onclick = () => { m.remove(); const k = b.dataset.pl;
       if (k === 'work'){ EDIT = null; ADDTYPE = 'work'; ADDTID = 'work'; ADDDATE = today(); go('add') }
@@ -5988,13 +6087,14 @@ const SE_WHAT_JOB = { trade:'trades', cis:'trades', clean:'care', freelance:'off
 function seSetupState(){
   const se = D.se || {}, B = D.biz || {};
   return { what:se.what || '', charge:se.charge || 'hour', seDay:se.dayRate || '', vatNo:B.vatNo || '', bAddr:B.addr || '', bPhone:B.phone || '', bEmail:B.email || '', bSort:B.sort || '', bAcc:B.acc || '',
-    terms:String(B.terms || 14), payeJob:se.payeJob ? 'yes' : 'no', payeInc:se.payeIncome || '', lastBill:se.lastBill || '', veh:se.veh || 'none', vehHow:se.vehHow || 'mileage', wfh:se.wfh ? 'yes' : 'no' };
+    terms:String(B.terms || 14), payeJob:se.payeJob ? 'yes' : 'no', payeInc:se.payeIncome || '', lastBill:se.lastBill || '', veh:se.veh || '', vehHow:se.vehHow || 'mileage', wfh:se.wfh ? 'yes' : 'no' };
 }
 function seSetupScreens(s, seg, hint){
   return {
     charge:`<div class="card"><h2>How do you charge?</h2>${seg('charge', [['hour','⏱️ By the<br>hour'],['day','📅 By the<br>day'],['job','🧱 By the<br>job'],['mix','A mix']])}
       ${s.charge === 'day' || s.charge === 'mix' ? `<label>Your usual day rate £ (optional)</label><input id="suSeDay" type="number" step="0.01" inputmode="decimal" value="${s.seDay}" placeholder="e.g. 200">${hint('Filled in for you when you add a 📅 Day rate day.')}` : ''}
-      ${hint(s.charge === 'job' ? 'Pick 🧱 Price job when you add a day and type the price. You\'ll still be asked for an hourly rate next, for odd hours.' : 'You can mix them any day – hours, a day rate or a fixed price for a job.')}</div>`,
+      <label>${s.charge === 'hour' || !s.charge ? 'What you charge per hour £ *' : 'Your hourly rate £ * (for odd hours)'}</label><input id="suBasic" type="number" step="0.01" inputmode="decimal" value="${s.basic}" placeholder="e.g. 25">
+      ${hint(s.charge === 'job' ? 'Pick 🧱 Price job when you add a day and type the price – the hourly rate is just for odd hours.' : 'Before any tax. You can mix them any day – hours, a day rate or a fixed price for a job.')}</div>`,
     biz:`<div class="card"><h2>Your details for invoices</h2>
       <label>Business address</label><textarea id="suBAddr" rows="3" placeholder="Street, town, postcode">${esc(s.bAddr)}</textarea>
       <div class="grid2"><div><label>Phone</label><input id="suBPhone" type="tel" value="${esc(s.bPhone)}"></div><div><label>Email</label><input id="suBEmail" type="email" value="${esc(s.bEmail)}"></div></div>
@@ -6005,7 +6105,7 @@ function seSetupScreens(s, seg, hint){
       <label>Last year's Self Assessment bill £ (optional)</label><input id="suLastBill" type="number" step="0.01" inputmode="decimal" value="${s.lastBill}" placeholder="Income tax + Class 4 NI, after CIS">
       ${hint('If it was over <b>£1,000</b> you usually pay <b>payments on account</b> – half of it by 31 January and half by 31 July. Leave it blank if this is your first year.')}</div>`,
     travel:`<div class="card"><h2>Getting to work</h2><label>Do you use a van or car for work?</label>${seg('veh', [['none','No'],['van','🚐 Van'],['car','🚗 Car']])}
-      ${s.veh !== 'none' ? `<label>How do you want to claim it?</label>${seg('vehHow', [['mileage','Mileage<br>(55p a mile)'],['real','Real costs<br>(fuel, insurance…)']])}
+      ${s.veh && s.veh !== 'none' ? `<label>How do you want to claim it?</label>${seg('vehHow', [['mileage','Mileage<br>(55p a mile)'],['real','Real costs<br>(fuel, insurance…)']])}
         ${hint(s.vehHow === 'real' ? 'Log fuel, insurance, repairs and so on as costs – only the business share counts. You can\'t also claim mileage for the same vehicle.' : 'Log business trips with 🚗 Trip – 55p a mile for the first 10,000 miles, then 25p. Don\'t add fuel as a cost as well.')}` : ''}
       <label>Do you work from home (paperwork, quotes…)?</label>${seg('wfh', [['no','No'],['yes','Yes']])}
       ${s.wfh === 'yes' ? hint('You can claim a flat £10–£26 a month (by hours worked at home) – add it as a 🏠 Working from home cost.') : ''}</div>`
@@ -6018,8 +6118,8 @@ function seSetupSave(s){
   se.charge = s.charge || 'hour'; if (num(s.seDay)) se.dayRate = num(s.seDay); else delete se.dayRate;
   se.payeJob = s.payeJob === 'yes'; if (se.payeJob && num(s.payeInc)) se.payeIncome = num(s.payeInc); else delete se.payeIncome;
   if (num(s.lastBill)) se.lastBill = num(s.lastBill); else delete se.lastBill;
-  se.veh = s.veh || 'none'; se.vehHow = s.vehHow || 'mileage'; se.wfh = s.wfh === 'yes';
-  if (se.veh !== 'none') D.mileVeh = 'car';   // vans use the same HMRC mileage rates as cars
+  if (s.veh){ se.veh = s.veh; se.vehHow = s.vehHow || 'mileage'; if (se.veh !== 'none') D.mileVeh = 'car' }
+  if (s.wfh === 'yes' || se.wfh != null) se.wfh = s.wfh === 'yes';   // vans use the same HMRC mileage rates as cars
   const B = biz(), t = x => String(x || '').trim();
   [['vatNo', 'vatNo'], ['bAddr', 'addr'], ['bPhone', 'phone'], ['bEmail', 'email'], ['bSort', 'sort'], ['bAcc', 'acc']].forEach(([k, f]) => { if (t(s[k])) B[f] = t(s[k]) });
   if (+s.terms > 0) B.terms = +s.terms;
@@ -6044,7 +6144,7 @@ const putAsideFor = (earned, cis = 0, vat = 0) => Math.max(0, r2(earned * seRate
 function putAsideSheet(amt, what){
   const m = sheet(`<h2>💰 Put ${money(amt)} aside</h2>
     <p>${esc(what)}. Move <b>${money(amt)}</b> into a separate savings pot for your tax bill.</p>
-    <p class="small mute">About ${Math.round(seRate() * 100)}% of what you earned – income tax and Class 4 NI for the year (2026/27 rates, after your costs${(D.se || {}).payeJob ? ' and your other job' : ''})${(D.se || {}).vat ? ', plus the VAT you charged' : ''}, less any CIS already taken off. The running total is on 🧾 Costs &amp; tax.</p>
+    <p class="small mute">About ${Math.round(seRate() * 100)}% of what you earned – income tax and Class 4 NI for the year (2026/27 rates, after your costs${(D.se || {}).payeJob ? ' and your other job' : ''})${(D.se || {}).vat ? ', plus the VAT you charged' : ''}, less any CIS already taken off. The running total is on 💷 Money &amp; Tax.</p>
     <button class="btn-p full" id="paOk">Done 👍</button>`);
   m.querySelector('#paOk').onclick = () => m.remove();
   return m;
@@ -6071,19 +6171,22 @@ function paymentInSheet(){
 }
 const hint0 = t => `<div class="small mute" style="margin-top:4px">${t}</div>`;
 /* =====================================================================
-   § SETTINGS PAGE – plus share, pay rate & rules form, special rates
+   § SETTINGS PAGE – plus share, pay rate & rules form, extra rates
    ===================================================================== */
 /* 🧮 Self-employed: customers / CIS / VAT (asked in setup) + shortcuts to the tax pot and the accountant page */
 function seSettingsCard(){
-  const se = D.se || {}, seg = (k, opts) => `<div class="seg">${opts.map(([v, t]) => `<button type="button" data-sek="${k}" data-v="${v}" class="${String(se[k] ?? (k === 'cust' ? 'public' : 'false')) === String(v) ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+  const se = D.se || {}, seg = (k, opts) => `<div class="seg">${opts.map(([v, t]) => `<button type="button" data-sek="${k}" data-v="${v}" class="${String(se[k] ?? (k === 'cust' ? 'public' : k === 'veh' ? 'none' : k === 'vehHow' ? 'mileage' : 'false')) === String(v) ? 'on' : ''}">${t}</button>`).join('')}</div>`;
   return `<div class="card"><h2>🧮 Your business &amp; tax</h2>
     <label>Your customers are mostly</label>${seg('cust', [['public','The public'],['business','Businesses'],['both','Both']])}
     <div class="small mute" style="margin-top:4px">Late-paying <b>businesses</b> owe you interest and a fixed fee by law – the app adds it when you chase them.</div>
     <label>Contractors take CIS off your pay</label>${seg('cis', [['false','No'],['true','Yes']])}
     <label>VAT registered</label>${seg('vat', [['false','No'],['true','Yes']])}
+    ${se.vat ? `<label>Your VAT number</label><input id="seVN" value="${esc((D.biz || {}).vatNo || '')}" placeholder="e.g. GB123456789">` : ''}
+    <label>Van or car for work</label>${seg('veh', [['none','None'],['van','🚐 Van'],['car','🚗 Car']])}
+    ${se.veh && se.veh !== 'none' ? `<label>Claim it as</label>${seg('vehHow', [['mileage','Mileage (55p a mile)'],['real','Real costs']])}` : ''}
     <label>Last year's Self Assessment bill £ (for payments on account)</label><input id="seLB" type="number" step="0.01" inputmode="decimal" value="${se.lastBill || ''}" placeholder="Income tax + Class 4 NI, after CIS">
     <label>Pay a year from a job with a payslip £ (if any)</label><input id="sePI" type="number" step="1" inputmode="numeric" value="${se.payeJob && se.payeIncome ? se.payeIncome : ''}" placeholder="Leave blank if none">
-    <div class="grid2" style="margin-top:12px"><button id="seTaxGo">🧾 Costs &amp; tax</button><button id="seAccGo">🧑‍💼 Accountant</button></div></div>`;
+    <div class="grid2" style="margin-top:12px"><button id="seTaxGo">${ico('wallet')}Money &amp; Tax</button><button id="seAccGo">${ico('book')}Tax &amp; Year-End</button></div></div>`;
 }
 function viewSettings(){
   const ps = periodsSorted().reverse(); const cur = periodFor(today()), SE = isSelf();
@@ -6188,7 +6291,9 @@ function viewSettings(){
   const own = OWNER ? `<div class="card" style="border:2px solid var(--acc)"><h2>🛠️ Owner tools</h2><p class="small mute" style="margin:0 0 10px">Only your account sees this: how much the app is used, sign-ups, a message to everyone and account help. Totals and login names only – never anyone's hours or pay.</p>
     <button class="btn-p full" id="sOwner">Open owner tools</button></div>` : '';
   C.setax = SE ? seSettingsCard() : '';
-  C.acc = SE ? '' : `<div class="card"><h2>🧑‍💼 Accountant</h2><p class="small mute" style="margin-top:0">Tax health check, money you could claim back, deadlines and Ask the accountant.</p><button class="btn-p full" id="sAccGo">Open the Accountant page</button></div>`;
+  C.ai = `<div class="card"><h2>💬 AI helper (optional)</h2><label class="chk"><input type="checkbox" id="sAiOn" ${aiShown() ? 'checked' : ''}> Show "Ask the accountant" on the ${SE ? 'Tax &amp; Year-End' : 'Accountant'} page</label>
+    <p class="small mute" style="margin:4px 0 0">Ask tax questions in plain English – with the app's AI (paid from credit) or your own Claude, ChatGPT or Gemini key. Off unless you turn it on.</p></div>`;
+  C.acc = SE ? '' : `<div class="card"><h2>🧑‍💼 Accountant</h2><p class="small mute" style="margin-top:0">Tax health check, money you could claim back and deadlines.</p><button class="btn-p full" id="sAccGo">Open the Accountant page</button></div>`;
   /* Calmer Settings (Nov 2026 b): 5 groups, each card shows a one-line summary of what it's set to, and the rarely
      used ones sit under "More options". Owner tools and the guide stay at the top. */
   const sb = (html, txt) => html ? html.replace('</h2>', `<span class="ssub">${txt}</span></h2>`) : '';
@@ -6201,14 +6306,14 @@ function viewSettings(){
     types:`${dayTypes().length} kinds`, tap:`Rounds to the ${tapRuleText('In')}`, rem:nRem ? 'On' : 'Off – nudges to log your day', hol:`${D.holiday.allowanceDays || 0} days a year${D.autoBH !== false ? ' + bank holidays' : ''}`,
     pen:pn.on ? pn.rate + '% of your pay' : 'Off', tax:esc((cur.tax || {}).code || '1257L'), sloan:'Plan, if you have one', ssp:'Statutory Sick Pay',
     look:'Colours, text size, menu order', acct:'Password, Recovery Code, sign out', back:D.lastExport ? 'Last saved ' + fmtLong(D.lastExport) : 'Save a copy to your phone',
-    share:'Send the app to a friend', priv:'What\'s kept and who can see it', setax:'Customers, CIS, VAT – and your tax pot' };
+    share:'Send the app to a friend', priv:'What\'s kept and who can see it', setax:'Customers, CIS, VAT, van – and your tax' };
   const order = [own, guideCard(),
-    grp('💷 Your job &amp; pay', [sb(C.you, subs.you), sb(C.pay, subs.pay), sb(C.usual, subs.usual)], [sb(C.special, subs.special), sb(dayTypesCard(), subs.types), SE ? '' : sb(paydayCardSettings(), 'When you get paid')]),
-    grp('⏱ Time clock &amp; reminders', [sb(C.tap, subs.tap), sb(remindersCard(), subs.rem)]),
-    SE ? grp('🧮 Tax &amp; holidays', [sb(C.setax, subs.setax), tabOn('holidays') ? sb(C.hol, subs.hol) : ''])
-       : grp('🧾 Tax, pension &amp; holidays', [sb(C.acc, 'Health check, claims, deadlines, ask a question'), sb(C.hol, subs.hol), sb(C.pension, subs.pen), sb(C.taxcode, subs.tax)], [sb(C.sloan, subs.sloan), sb(C.ssp, subs.ssp)]),
-    grp('🎨 Look &amp; menu', [sb(lookCard(), subs.look)]),
-    grp('🔐 Account &amp; backups', [sb(C.account, subs.acct), sb(C.backups, subs.back)], [sb(C.share, subs.share), sb(privacyCard(), subs.priv)])];
+    grp(ico('pound', 18) + 'Your job &amp; pay', [sb(C.you, subs.you), sb(C.pay, subs.pay), sb(C.usual, subs.usual)], [sb(C.special, subs.special), sb(dayTypesCard(), subs.types), SE ? '' : sb(paydayCardSettings(), 'When you get paid')]),
+    grp(ico('clock', 18) + 'Time clock &amp; reminders', [sb(C.tap, subs.tap), sb(remindersCard(), subs.rem)]),
+    SE ? grp(ico('calculator', 18) + 'Money, tax &amp; holidays', [sb(C.setax, subs.setax), tabOn('holidays') ? sb(C.hol, subs.hol) : ''], [sb(C.ai, aiShown() ? 'On' : 'Off')])
+       : grp(ico('calculator', 18) + 'Tax, pension &amp; holidays', [sb(C.acc, 'Health check, claims, deadlines, ask a question'), sb(C.hol, subs.hol), sb(C.pension, subs.pen), sb(C.taxcode, subs.tax)], [sb(C.sloan, subs.sloan), sb(C.ssp, subs.ssp), sb(C.ai, aiShown() ? 'On' : 'Off')]),
+    grp(ico('palette', 18) + 'Look &amp; menu', [sb(lookCard(), subs.look)]),
+    grp(ico('lock', 18) + 'Account &amp; backups', [sb(C.account, subs.acct), sb(C.backups, subs.back)], [sb(C.share, subs.share), sb(privacyCard(), subs.priv)])];
   return order.join('\n  ');
 }
 /* ---------- 📤 Share the app – the short sign-up link (never anyone's own #hp= link) + code + setup steps ---------- */
@@ -6263,7 +6368,7 @@ async function shareSheet(){
 }
 function editPreset(p, isNew){
   const SE = isSelf();
-  const m = sheet(`<h2>${isNew ? (SE ? 'New extra rate' : 'New special rate') : (SE ? 'Extra rate' : 'Special rate')}</h2>
+  const m = sheet(`<h2>${isNew ? (SE ? 'New extra rate' : 'New extra rate') : (SE ? 'Extra rate' : 'Extra rate')}</h2>
     <label>Name</label><input id="rN" value="${esc(p.name)}" placeholder="${SE ? 'e.g. Emergency call-out' : 'e.g. Breakdown call-in'}">
     <label>How it's paid</label><select id="rT"><option value="mult" ${p.type==='mult'?'selected':''}>${SE ? 'Multiple of my rate' : 'Multiple of basic'} (e.g. 1.5×)</option><option value="hourly" ${p.type==='hourly'?'selected':''}>Fixed £ per hour</option><option value="day" ${p.type==='day'?'selected':''}>Fixed £ for the whole ${SE ? 'day' : 'shift'}</option></select>
     <label id="rVl">Value</label><input type="number" step="0.01" id="rV" value="${p.value ?? ''}">
@@ -6273,7 +6378,7 @@ function editPreset(p, isNew){
   const lbl = () => q('#rVl').textContent = { mult:'Multiplier (e.g. 1.5)', hourly:'£ per hour', day:SE ? '£ for the day' : '£ per shift' }[q('#rT').value]; q('#rT').onchange = lbl; lbl();
   q('#rCancel').onclick = () => m.remove();
   const del = q('#rDel'); if (del) del.onclick = () => { if (D.lines.some(l => l.pre === p.id)) return toast(SE ? 'Used on past days – rename it instead' : 'Used on past shifts – rename it instead'); D.presets = D.presets.filter(x => x.id !== p.id); save(); m.remove(); render() };
-  q('#rSave').onclick = () => { const n = { id:p.id, name:q('#rN').value.trim() || (SE ? 'Extra rate' : 'Special rate'), type:q('#rT').value, value:+q('#rV').value };
+  q('#rSave').onclick = () => { const n = { id:p.id, name:q('#rN').value.trim() || (SE ? 'Extra rate' : 'Extra rate'), type:q('#rT').value, value:+q('#rV').value };
     if (!(n.value > 0)) return toast('Enter a value');
     if (isNew) D.presets.push(n); else D.presets[D.presets.findIndex(x => x.id === p.id)] = n; save(); m.remove(); render() };
 }
@@ -6294,7 +6399,7 @@ const otMul = v => v === '1.33' ? 4/3 : +v;
 function otKindOf(rate, basic){ for (const [v] of OT_KINDS) if (v !== 'own' && basic > 0 && r2(basic * otMul(v)) === r2(+rate)) return v; return 'own' }
 const NLW = d => d >= '2027-04-01' ? 13.21 : d >= '2026-04-01' ? 12.71 : d >= '2025-04-01' ? 12.21 : 11.44;   // National Living Wage (21 and over) – £13.21 from April 2027 (GOV.UK, Oct 2026)
 const PF_OPEN = new Set(['pay']);
-const PF_SCREENS = SE => SE ? ['💷 Your rate', '🌙 Automatic rates', '☕ Breaks', '🧾 Tax'] : ['💷 Pay & overtime', '🌙 Automatic rates', '☕ Breaks & holiday', '🧾 Tax & NI'];
+const PF_SCREENS = SE => ['Pay', 'Rates', 'Breaks', 'Tax'];   // short, so the pill bar never wraps on a 360px phone (the step line under it says what each one is)
 function pfBasic(PF){ const t = payType(PF); return t === 'salary' ? (+PF.salH > 0 ? salaryWeek(PF) / +PF.salH : 0) : t === 'day' ? (+PF.dayRate || 0) / (+PF.holHours || 8) : +PF.basic || 0 }
 function pfRates(PF){ const B = r2(pfBasic(PF)) || 0; return { B, ot:PF._otk === 'own' ? +PF.ot || 0 : r2(B * otMul(PF._otk || '1.5')), ot2:PF._ot2k === 'own' ? +PF.ot2 || 0 : r2(B * otMul(PF._ot2k || '2')) } }
 function pfToPeriod(PF){
@@ -6455,7 +6560,7 @@ function periodForm(PF, isNew){
     ${SE ? '' : `${labI('Other weekly deductions £', 'Anything else taken off every week, e.g. union fees, a loan or a charity. Pension and student loan have their own settings (⚙️ Settings › 🏦 Pension / 🎓 Student loan).')}<input type="number" step="0.01" id="tOther" value="${T.otherWeek || 0}">`}`;
   return `<h2>${isNew ? (SE ? 'New rate' : 'New pay rate / rules') : (SE ? 'Your rates' : 'Pay rate & rules')}</h2>
     ${labI('Starts from (first day it applies)', 'When your pay changes, make a new one from the date it changed – older weeks keep the old rules automatically.')}<input type="date" id="pFrom" value="${PF.from}">
-    <div class="pfscr">${PF_SCREENS(SE).map((x, i) => `<button type="button" data-pfscr="${i}" class="${scr === i ? 'on' : ''}">${x}</button>`).join('')}</div>
+    <div class="pfscr pills" role="tablist">${PF_SCREENS(SE).map((x, i) => `<button type="button" data-pfscr="${i}" class="${scr === i ? 'on' : ''}">${x}</button>`).join('')}</div>
     <p class="small mute" style="margin:0 0 8px"><b>Step ${scr + 1} of 4</b> – ${[SE ? 'what you charge' : 'how you\'re paid and overtime', 'rates paid automatically by the day and time', SE ? 'breaks and minimum charge' : 'breaks and holiday pay', SE ? 'tax and NI to put aside' : 'tax and National Insurance'][scr]}</p>
     ${scr ? '' : `<p class="small mute" style="margin:10px 0 4px">Not sure? Start from:</p>
     <div class="chips">${PAY_TEMPLATES.filter(([k]) => !SE || k === 'hourly' || k === 'day').map(([k, x]) => `<button type="button" class="btn-s" data-pftpl="${k}">${SE && k === 'hourly' ? '⏱️ By the hour' : x}</button>`).join('')}</div>`}
@@ -6566,12 +6671,14 @@ function foldCards(key){
 }
 function bindSettings(){
   const so = $('#sOwner'); if (so) so.onclick = ownerTools;
-  document.querySelectorAll('[data-sek]').forEach(b => b.onclick = () => { const k = b.dataset.sek, v = b.dataset.v; D.se = { ...(D.se || {}), [k]:k === 'cust' ? v : v === 'true' }; save(); const y = window.scrollY; render(); window.scrollTo(0, y) });
+  document.querySelectorAll('[data-sek]').forEach(b => b.onclick = () => { const k = b.dataset.sek, v = b.dataset.v; D.se = { ...(D.se || {}), [k]:['cust', 'veh', 'vehHow'].includes(k) ? v : v === 'true' }; if (k === 'veh' && v !== 'none') D.mileVeh = 'car'; save(); const y = window.scrollY; render(); window.scrollTo(0, y) });
   const stg = $('#seTaxGo'); if (stg) stg.onclick = () => go('expenses');
+  const svn = $('#seVN'); if (svn) svn.onchange = () => { biz().vatNo = svn.value.trim(); save() };
   const slb = $('#seLB'); if (slb) slb.onchange = e => { D.se = { ...(D.se || {}) }; if (+e.target.value > 0) D.se.lastBill = r2(+e.target.value); else delete D.se.lastBill; save() };
   const spi = $('#sePI'); if (spi) spi.onchange = e => { D.se = { ...(D.se || {}) }; if (+e.target.value > 0){ D.se.payeJob = true; D.se.payeIncome = r2(+e.target.value) } else { D.se.payeJob = false; delete D.se.payeIncome } save() };
   const sag = $('#seAccGo'); if (sag) sag.onclick = () => go('accountant');
   const sag2 = $('#sAccGo'); if (sag2) sag2.onclick = () => go('accountant');
+  const sai = $('#sAiOn'); if (sai) sai.onchange = () => { acct().aiOn = sai.checked; save(); toast(sai.checked ? 'AI helper on – it\'s at the bottom of the ' + (isSelf() ? 'Tax & Year-End' : 'Accountant') + ' page' : 'AI helper hidden') };
   foldCards('settings');
   bindLook();
   bindReminders(); bindPayday(); bindDayTypes();
