@@ -195,7 +195,22 @@ button,.btn,select,input:not([type=checkbox]):not([type=radio]):not([type=range]
 .btn-teal{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600;display:block;width:100%;text-align:center;margin-top:10px}
 .usual{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:0 0 6px;border:2px solid var(--acc);color:var(--acc);font-weight:600;background:var(--acc2)}
 .sgrp{margin:18px 0 6px}.sgh{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 4px 8px;font-weight:700;display:flex;align-items:center;gap:8px}.sgh .ico{color:var(--acc);margin:0}
-.sgrp .card{margin-bottom:8px}.ssub{display:block;font-size:12.5px;font-weight:500;color:var(--mute);margin-top:2px;white-space:normal}
+.sgrp .card{margin-bottom:8px}
+.set-search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px;margin:0 0 14px;color:var(--mute)}
+.set-search input{border:0;background:none;box-shadow:none;outline:none;flex:1;min-width:0;min-height:46px;padding:0;margin:0;font-size:16px;color:var(--ink)}
+.set-list{background:var(--card);border-radius:var(--r);overflow:hidden;margin:0 0 16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.set-own{box-shadow:0 0 0 2px var(--acc)}
+.set-row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 12px 8px 14px;margin:0;border:0;border-radius:0;background:none;text-align:left;color:var(--ink);font:inherit;cursor:pointer;position:relative}
+.set-row+.set-row::before{content:'';position:absolute;top:0;left:56px;right:0;border-top:1px solid var(--line)}
+.set-row:active{background:var(--acc2)}
+.set-ico{flex:none;width:32px;height:32px;border-radius:9px;background:var(--acc2);color:var(--acc);display:flex;align-items:center;justify-content:center}.set-ico .ico{width:19px;height:19px;margin:0;vertical-align:0}
+.set-txt{flex:1;min-width:0;display:flex;flex-direction:column}.set-txt b{font-size:15.5px;font-weight:600;line-height:1.25}
+.set-sub{font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.set-chev{flex:none;color:var(--mute);font-size:22px;line-height:1;opacity:.7}
+.set-bar{display:flex;align-items:center;gap:6px;margin:-4px 0 10px;padding:4px 0}
+.set-back{min-height:44px;padding:0 10px 0 4px;border:0;background:none;color:var(--acc);font-size:16px;font-weight:600;flex:none}
+.set-bar h2{margin:0;font-size:17px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.set-card{margin-bottom:12px}.ssub{display:block;font-size:12.5px;font-weight:500;color:var(--mute);margin-top:2px;white-space:normal}
 details.smore{margin:4px 0 10px}details.smore>summary{list-style:none;color:var(--acc);font-weight:600;font-size:14px;padding:10px 6px;min-height:44px;display:flex;align-items:center;gap:6px}
 details.smore>summary::-webkit-details-marker{display:none}details.smore>summary::before{content:'＋';font-size:15px}details.smore[open]>summary::before{content:'－'}
 .wiz .prog{display:flex;gap:4px;margin:0 0 10px}.wiz .prog i{flex:1;height:5px;border-radius:99px;background:var(--line)}.wiz .prog i.on{background:var(--acc)}
@@ -1346,7 +1361,7 @@ async function doSave(){
    ===================================================================== */
 /* The top bar stays put when you scroll. (It used to slide away – but on iPhone (iOS 26) Safari blurs a strip just under
    the clock, and with the bar gone your figures scrolled into that strip. Now only the bar ever sits there.) */
-function go(t){ if (t !== 'add') BOOKING = false; if (t !== 'invoice') INV = null; TAB = t; markNav(); render(); window.scrollTo(0,0);
+function go(t){ if (t !== 'settings'){ SET_PAGE = null; SET_Q = '' } if (t !== 'add') BOOKING = false; if (t !== 'invoice') INV = null; TAB = t; markNav(); render(); window.scrollTo(0,0);
   const ap = $('#app'); if (ap){ ap.classList.remove('enter', 'sw-l', 'sw-r'); void ap.offsetWidth; ap.classList.add('enter'); if (SWIPE_DIR) ap.classList.add('sw-' + SWIPE_DIR); SWIPE_DIR = ''; clearTimeout(go._t); go._t = setTimeout(() => ap.classList.remove('enter'), 450) } }
 /* Bottom menu: tap = go to the page · hold = edit the menu (drag pages in, out and around) */
 (() => { const nav = $('#nav'); let t = null, sx = 0, sy = 0, held = false;
@@ -1358,6 +1373,7 @@ function go(t){ if (t !== 'add') BOOKING = false; if (t !== 'invoice') INV = nul
   nav.addEventListener('contextmenu', e => e.preventDefault());
   nav.addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if (!b) return;
     if (held){ held = false; return }
+    if (b.dataset.t === 'settings' && TAB === 'settings'){ SET_PAGE = null; SET_Q = '' }   // like iOS: tap Settings again → back to the list
     go(b.dataset.t) });
 })();
 
@@ -1452,7 +1468,12 @@ const ICONS = {
   sparkle:'<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/>',
   moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
   gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
-  info:'<circle cx="12" cy="12" r="9.5"/><path d="M12 16v-4.5M12 8h.01"/>'
+  info:'<circle cx="12" cy="12" r="9.5"/><path d="M12 16v-4.5M12 8h.01"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/>',
+  help:'<circle cx="12" cy="12" r="9.5"/><path d="M9.2 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5M12 17.5h.01"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/>',
+  shield:'<path d="M12 21.5s8-3.5 8-10V5l-8-3-8 3v6.5c0 6.5 8 10 8 10z"/>'
 };
 function ico(name, size){ const d = ICONS[name]; if (!d) return '';
   return `<svg class="ico" viewBox="0 0 24 24" width="${size || 22}" height="${size || 22}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>` }
@@ -1775,7 +1796,8 @@ function setHash(h){
 function parseDevice(h){ const m = /^hp=([^.]+)\.([^.]+)\.([^.]+)\.([A-Za-z0-9_-]+)(?:\.([A-Za-z0-9_-]*))?$/.exec(h || ''); let name = ''; try { name = m && m[5] ? td.decode(b64ud(m[5])) : '' } catch(e){} return m ? { uid:m[1], id:m[2], dtoken:m[3], secret:m[4], name } : null }
 let RAWDEK = null;   // kept briefly after sign-in so a PIN can be set
 const DEVPIN = 'remembered-device';   // no PIN – the device key in the Home Screen link is enough
-async function rememberDevice(next){
+/* showTips: only when they tap 📱 Remember this phone in Settings – signing in goes straight into the app (no "Signed in" stop, Nov 2026 c) */
+async function rememberDevice(next, showTips){
   if (!RAWDEK) return next();
   $('#nav').style.display = 'none';
   $('#app').innerHTML = '<div class="loading">Remembering this phone…</div>';
@@ -1783,6 +1805,7 @@ async function rememberDevice(next){
     const secret = crypto.getRandomValues(new Uint8Array(24)), k = await deriveKeys(DEVPIN, 'hours-pay-device|' + b64u(secret));
     const r = await call('apiDeviceCreate', S, k.proof, await aesEnc(k.kek, RAWDEK));
     setHash(`hp=${S.uid}.${r.id}.${r.dtoken}.${b64u(secret)}.${b64u(te.encode(S.name || ''))}`); ls.set('hp3-device', r.id); RAWDEK = null;
+    if (!showTips) return next();
     $('#app').innerHTML = `<div class="card"><h2>✅ Signed in</h2>
       ${INSTALLED ? '' : `<div class="help"><b>Add the app to your Home Screen now:</b><br>• <b>iPhone</b> (Safari): <b>Share › Add to Home Screen</b><br>• <b>Android</b> (Chrome): <b>⋮ › Add to Home screen</b><br>If you already have an icon, delete it and add it again.<br><br>Opening the app from that icon signs you straight in, in about 2 seconds.</div>`}
       ${IS_WEB ? '<div class="help">🔒 This phone stays signed in. The app\'s address has <b>no password in it</b>, so sharing the link or a screenshot is safe – anyone else still needs their own name and password. Lost your phone? Sign in on another one and change your password – that signs the lost one out.</div>' : ''}
@@ -2951,7 +2974,7 @@ function bindWeek(){
   const wbk = $('#wBk'); if (wbk) wbk.onclick = e => downloadBackup(e.target);
   const wi = $('#wImp'); if (wi) wi.onclick = startImport;
   const whp = $('#wHolPay'); if (whp) whp.onclick = e => { e.preventDefault(); DROP_OPEN.add('h-weeks'); go('holidays') };
-  const tg = $('#wTipGuide'); if (tg){ tg.onclick = () => { LOOK_SUB = 'g-start'; OPEN_CARDS.add('settings:📖 How to use the app'); go('settings') }; $('#wTipX').onclick = () => { D.tipDone = true; save(); render() } }
+  const tg = $('#wTipGuide'); if (tg){ tg.onclick = () => { LOOK_SUB = 'g-start'; openSettingsSub('help', 'guide') }; $('#wTipX').onclick = () => { D.tipDone = true; save(); render() } }
   const cb = $('#clkBtn'); if (cb) cb.onclick = () => clockTap('tap');
   const ca = $('#clkAt'); if (ca) ca.onchange = () => clockTap('tap', ca.value);
   const crm = $('#clkRem'); if (crm) crm.onclick = tapOutReminder;
@@ -3138,7 +3161,7 @@ function bindAdd(){
       const keep = { id:EDIT.id, d:EDIT.d, note:EDIT.note, site:EDIT.site }; EDIT = { ...keep, ...(t.def || {}), k:t.base };
       if (t.id !== t.base) EDIT.t = t.id; Object.keys(EDIT).forEach(x => EDIT[x] === undefined && delete EDIT[x]); TYPE_OPEN = false; return render() }
     ADDTID = t.id; ADDTYPE = t.base; render() });
-  const te = $('#fTypesEdit'); if (te) te.onclick = e => { e.preventDefault(); EDIT = null; OPEN_CARDS.add('settings:🗂️ Kinds of day'); go('settings') };
+  const te = $('#fTypesEdit'); if (te) te.onclick = e => { e.preventDefault(); EDIT = null; openSettingsSub('pay', 'types') };
   const tb = $('#fTypeBox'); if (tb) tb.ontoggle = () => { TYPE_OPEN = tb.open };
   document.querySelectorAll('[data-hh]').forEach(b => b.onclick = () => { $('#fH').value = b.dataset.hh; upd() });
   const upd = () => { try { $('#fPrev').innerHTML = previewText(readForm()) } catch(e){ $('#fPrev').textContent = '' } };
@@ -6294,27 +6317,83 @@ function viewSettings(){
   C.ai = `<div class="card"><h2>💬 AI helper (optional)</h2><label class="chk"><input type="checkbox" id="sAiOn" ${aiShown() ? 'checked' : ''}> Show "Ask the accountant" on the ${SE ? 'Tax &amp; Year-End' : 'Accountant'} page</label>
     <p class="small mute" style="margin:4px 0 0">Ask tax questions in plain English – with the app's AI (paid from credit) or your own Claude, ChatGPT or Gemini key. Off unless you turn it on.</p></div>`;
   C.acc = SE ? '' : `<div class="card"><h2>🧑‍💼 Accountant</h2><p class="small mute" style="margin-top:0">Tax health check, money you could claim back and deadlines.</p><button class="btn-p full" id="sAccGo">Open the Accountant page</button></div>`;
-  /* Calmer Settings (Nov 2026 b): 5 groups, each card shows a one-line summary of what it's set to, and the rarely
-     used ones sit under "More options". Owner tools and the guide stay at the top. */
-  const sb = (html, txt) => html ? html.replace('</h2>', `<span class="ssub">${txt}</span></h2>`) : '';
-  const R0 = D.remind || {}, pn = pensionSettings(), sd = D.shiftDefault || {}, nRem = ['tsDay','tapOut','holWeeks','daily'].filter(k => R0[k]).length;
-  const grp = (title, main, more) => { const m = main.filter(Boolean), x = (more || []).filter(Boolean); if (!m.length && !x.length) return '';
-    return `<div class="sgrp"><h3 class="sgh">${title}</h3>${m.join('\n')}${x.length ? `<details class="smore"><summary>More options</summary>${x.join('\n')}</details>` : ''}</div>` };
-  const subs = {
-    you:D.profile.name ? esc(D.profile.name) + (D.profile.employer && !SE ? ' · ' + esc(D.profile.employer) : '') : 'Add your name',
-    pay:esc(periodSummary(cur)).slice(0, 90), usual:sd.s && sd.e ? `${esc(sd.s)}–${esc(sd.e)}` : 'Not set', special:`${(D.presets || []).length} set up`,
-    types:`${dayTypes().length} kinds`, tap:`Rounds to the ${tapRuleText('In')}`, rem:nRem ? 'On' : 'Off – nudges to log your day', hol:`${D.holiday.allowanceDays || 0} days a year${D.autoBH !== false ? ' + bank holidays' : ''}`,
-    pen:pn.on ? pn.rate + '% of your pay' : 'Off', tax:esc((cur.tax || {}).code || '1257L'), sloan:'Plan, if you have one', ssp:'Statutory Sick Pay',
-    look:'Colours, text size, menu order', acct:'Password, Recovery Code, sign out', back:D.lastExport ? 'Last saved ' + fmtLong(D.lastExport) : 'Save a copy to your phone',
-    share:'Send the app to a friend', priv:'What\'s kept and who can see it', setax:'Customers, CIS, VAT, van – and your tax' };
-  const order = [own, guideCard(),
-    grp(ico('pound', 18) + 'Your job &amp; pay', [sb(C.you, subs.you), sb(C.pay, subs.pay), sb(C.usual, subs.usual)], [sb(C.special, subs.special), sb(dayTypesCard(), subs.types), SE ? '' : sb(paydayCardSettings(), 'When you get paid')]),
-    grp(ico('clock', 18) + 'Time clock &amp; reminders', [sb(C.tap, subs.tap), sb(remindersCard(), subs.rem)]),
-    SE ? grp(ico('calculator', 18) + 'Money, tax &amp; holidays', [sb(C.setax, subs.setax), tabOn('holidays') ? sb(C.hol, subs.hol) : ''], [sb(C.ai, aiShown() ? 'On' : 'Off')])
-       : grp(ico('calculator', 18) + 'Tax, pension &amp; holidays', [sb(C.acc, 'Health check, claims, deadlines, ask a question'), sb(C.hol, subs.hol), sb(C.pension, subs.pen), sb(C.taxcode, subs.tax)], [sb(C.sloan, subs.sloan), sb(C.ssp, subs.ssp), sb(C.ai, aiShown() ? 'On' : 'Off')]),
-    grp(ico('palette', 18) + 'Look &amp; menu', [sb(lookCard(), subs.look)]),
-    grp(ico('lock', 18) + 'Account &amp; backups', [sb(C.account, subs.acct), sb(C.backups, subs.back)], [sb(C.share, subs.share), sb(privacyCard(), subs.priv)])];
-  return order.join('\n  ');
+  /* ⚙️ Settings, iOS-style (Nov 2026 c): a search box, one short grouped list (icon · name · what it's set to · ›) and a
+     sub-screen for each row with its controls already open. Every card is still drawn (hidden unless its sub-screen is open),
+     so every box keeps its id and binding exactly as before. SET_PAGE = the open sub-screen (null = the list). */
+  const R0 = D.remind || {}, pn = pensionSettings(), sd = D.shiftDefault || {}, nRem = ['tsDay','tapOut','holWeeks','daily'].filter(k => R0[k]).length, se = D.se || {};
+  const EMO = /(>)(\s*)[\p{Extended_Pictographic}][\p{Extended_Pictographic}\uFE0F\u200D\u20E3]*\s?/gu;   // a leading emoji in any heading / button / label → gone (icons are SVG now)
+  const card = (key, ic, html) => { if (!html) return ''; html = html.replace(/<h2>\s*(?:[\p{Extended_Pictographic}][\p{Extended_Pictographic}\uFE0F\u200D]*\s*)?/u, `<h2>${ico(ic)}`);
+    if (key !== 'types') html = html.replace(EMO, '$1$2');   // (kinds of day keep the person's own emoji – it's their data)
+    return `<div class="set-card" data-sc="${key}">${html}</div>` };
+  const theme = ({ light:'Light', dark:'Dark', auto:'Match phone' })[look().theme] || 'Light';
+  const pages = setPages(SE).map(([id, ic, title]) => [id, ic, title, {
+    profile:`${D.profile.name ? esc(D.profile.name) : 'Add your name'}${sd.s && sd.e ? ` · ${esc(sd.s)}–${esc(sd.e)}` : ''}`,
+    pay:`${esc(periodSummary(cur))} · ${(D.presets || []).length} extra rates`,
+    clock:`Rounds to the ${tapRuleText('In')} · reminders ${nRem ? 'on' : 'off'}`,
+    tax:SE ? `CIS ${se.cis ? 'on' : 'off'} · ${se.vat ? 'VAT registered' : 'not VAT registered'}${se.veh && se.veh !== 'none' ? ' · ' + esc(se.veh) : ''}`
+      : `Tax code ${esc((cur.tax || {}).code || '1257L')} · pension ${pn.on ? pn.rate + '%' : 'off'} · ${D.holiday.accrue ? '12.07% holiday' : (D.holiday.allowanceDays || 0) + ' days holiday'}`,
+    look:`${theme} · ${navTabs().length} pages in the menu`,
+    account:`${S && S.name ? 'Login ' + esc(S.name) : 'Password, Recovery Code'} · ${D.lastExport ? 'saved ' + fmtLong(D.lastExport) : 'backups'}`,
+    share:'Send the app to a friend · who can see what',
+    help:'How to use the app · quick tour' }[id], {
+    profile:[card('you', 'user', C.you), card('usual', 'pin', C.usual)],
+    pay:[card('pay', 'pound', C.pay), card('special', 'sparkle', C.special), card('types', 'calendar', dayTypesCard()), SE ? '' : card('payday', 'wallet', paydayCardSettings())],
+    clock:[card('tap', 'clock', C.tap), card('rem', 'bell', remindersCard())],
+    tax:SE ? [card('setax', 'calculator', C.setax), tabOn('holidays') ? card('hol', 'sun', C.hol) : '', card('ai', 'info', C.ai)]
+      : [card('acc', 'calculator', C.acc), card('hol', 'sun', C.hol), card('pension', 'shield', C.pension), card('taxcode', 'receipt', C.taxcode), card('sloan', 'book', C.sloan), card('ssp', 'thermo', C.ssp), card('ai', 'info', C.ai)],
+    look:[card('look', 'palette', lookCard())],
+    account:[card('account', 'lock', C.account), card('backups', 'box', C.backups)],
+    share:[card('share', 'share', C.share), card('priv', 'shield', privacyCard())],
+    help:[card('guide', 'help', guideCard())] }[id]]);
+  if (SET_PAGE && !pages.some(x => x[0] === SET_PAGE)) SET_PAGE = null;
+  const row = (id, ic, title, sub, extra = '') => `<button type="button" class="set-row" ${extra || `data-sp="${id}"`}><span class="set-ico">${ico(ic)}</span><span class="set-txt"><b>${title}</b><span class="set-sub">${sub}</span></span><span class="set-chev" aria-hidden="true">›</span></button>`;
+  const P = id => pages.find(x => x[0] === id), grpL = ids => `<div class="set-list">${ids.map(P).filter(Boolean).map(([id, ic, t, sub]) => row(id, ic, t, sub)).join('')}</div>`;
+  const cp = P(SET_PAGE);
+  const top = SET_PAGE ? `<div class="set-bar"><button type="button" class="set-back" id="setBack" aria-label="Back to Settings">‹ Settings</button><h2>${cp[2]}</h2></div>`
+    : `<div class="set-search">${ico('search', 18)}<input id="setQ" type="search" placeholder="Search settings…" autocomplete="off" autocapitalize="off" aria-label="Search settings" value="${esc(SET_Q)}"></div>
+    <div id="setRes"${SET_Q ? '' : ' hidden'}></div>
+    <div id="setTop"${SET_Q ? ' hidden' : ''}>
+    ${OWNER ? `<div class="set-list set-own">${row('', 'wrench', 'Owner tools', 'Usage, sign-ups, a message to everyone, account help', 'id="sOwner"')}</div>` : ''}
+    ${grpL(['profile', 'pay', 'clock'])}${grpL(['tax', 'look'])}${grpL(['account', 'share', 'help'])}</div>`;
+  return `${top}
+  ${pages.map(([id, , , , cards]) => `<section class="set-page" data-page="${id}"${SET_PAGE === id ? '' : ' hidden'}>${cards.filter(Boolean).join('\n')}</section>`).join('\n')}`;
+}
+/* the sub-screens: [id, icon, title] */
+const setPages = SE => [['profile', 'user', SE ? 'You &amp; working day' : 'You &amp; usual shift'], ['pay', 'pound', 'Pay &amp; rates'], ['clock', 'clock', 'Time clock &amp; reminders'],
+  ['tax', 'calculator', SE ? 'Money &amp; tax' : 'Tax, pension &amp; holidays'], ['look', 'palette', 'Appearance &amp; menu'], ['account', 'lock', 'Account &amp; backups'],
+  ['share', 'share', 'Share &amp; privacy'], ['help', 'help', 'Help &amp; guide']];
+/* what the search box finds: [name, sub-screen, card, extra words] */
+function setItems(SE){
+  return [['Your name' + (SE ? ' & business' : ''), 'profile', 'you', 'name employer business email timesheet office'], [SE ? 'Usual working day' : 'Usual shift times', 'profile', 'usual', 'usual shift start finish working day hours'],
+    ['Quick-pick sites', 'profile', 'usual', 'sites site customers'], ...(!SE || D.showPickup || D.showDrove ? [['Lifts & pick-ups', 'profile', 'usual', 'lift pick up picked driver drove']] : []),
+    [SE ? 'Your rates' : 'Pay rate & rules', 'pay', 'pay', 'pay rate rules overtime salary hourly day rate pay rise breaks allowances automatic rates'], ['Extra rates', 'pay', 'special', 'extra rates weekend bank holiday call-out pick on a shift'],
+    ['Kinds of day', 'pay', 'types', 'kinds of day types list'], ...(SE ? [] : [['Payday', 'pay', 'payday', 'payday paid when pay day']]),
+    ['Tap in / out', 'clock', 'tap', 'tap in out clock rounding nfc action button shortcut sticker one-tap'], ['Reminders', 'clock', 'rem', 'reminders notifications nudge extras'],
+    ...(SE ? [['Your business & tax', 'tax', 'setax', 'cis vat van car vehicle mileage customers business tax last year bill payslip money']] : [['Accountant', 'tax', 'acc', 'accountant health check claims deadlines'],
+      ['Pension', 'tax', 'pension', 'pension nest workplace'], ['Tax code', 'tax', 'taxcode', 'tax code hmrc 1257l'], ['Student loan', 'tax', 'sloan', 'student loan plan'], ['Sick pay (SSP)', 'tax', 'ssp', 'sick ssp']]),
+    ...(!SE || tabOn('holidays') ? [['Holidays', 'tax', 'hol', 'holiday holidays allowance bank 12.07']] : []), ['AI helper', 'tax', 'ai', 'ai ask the accountant chatgpt claude gemini key'],
+    ['Colours & theme', 'look', 'look', 'theme colour colours dark light appearance'], ['Text size', 'look', 'look', 'text size font bigger smaller'], ['Bottom menu', 'look', 'look', 'menu bottom order hidden pages tabs swipe'],
+    ['Password', 'account', 'account', 'password change'], ['Recovery Code', 'account', 'account', 'recovery code forgot'], ['Remember this phone', 'account', 'account', 'remember phone home screen sign in'],
+    ['Sign out', 'account', 'account', 'sign out log out'], ['Backups', 'account', 'backups', 'backup backups download import restore export'], ['Redo setup', 'account', 'backups', 'redo setup start again'],
+    ['Delete my data or account', 'account', 'backups', 'delete reset account'], ['Share the app', 'share', 'share', 'share link sign-up code friend'], ['Privacy', 'share', 'priv', 'privacy data who can see'],
+    ['How to use the app', 'help', 'guide', 'help guide how tour faq questions']];
+}
+let SET_PAGE = null, SET_Q = '', SET_FOCUS = null;
+/* open a sub-screen from anywhere (e.g. openSettingsSub('pay', 'types')) */
+function openSettingsSub(page, cardKey){ SET_PAGE = page || null; SET_Q = ''; SET_FOCUS = cardKey || null; if (TAB === 'settings'){ render(); window.scrollTo(0, 0) } else go('settings') }
+function bindSetNav(){
+  document.querySelectorAll('#app [data-sp]').forEach(b => b.onclick = () => openSettingsSub(b.dataset.sp, b.dataset.sc));
+  const bk = $('#setBack'); if (bk) bk.onclick = () => openSettingsSub(null);
+  const q = $('#setQ'), res = $('#setRes'), topL = $('#setTop');
+  if (q){ const draw = () => { SET_Q = q.value; const words = SET_Q.toLowerCase().split(/\s+/).filter(Boolean), titles = Object.fromEntries(setPages(isSelf()).map(x => [x[0], x]));
+      if (!words.length){ res.hidden = true; topL.hidden = false; return }
+      const at = (t, w) => (' ' + t).includes(' ' + w) || (w.length > 3 && t.includes(w)), hits = setItems(isSelf()).filter(([n, , , kw]) => { const t = (n + ' ' + kw).toLowerCase().replace(/[^a-z0-9£ ]+/g, ' '); return words.every(w => at(t, w)) }).sort((x, y) => words.every(w => at(y[0].toLowerCase(), w)) - words.every(w => at(x[0].toLowerCase(), w)));
+      res.innerHTML = hits.length ? `<div class="set-list">${hits.map(([n, pg, sc]) => `<button type="button" class="set-row" data-sp="${pg}" data-sc="${sc}"><span class="set-ico">${ico(titles[pg][1])}</span><span class="set-txt"><b>${esc(n)}</b><span class="set-sub">${titles[pg][2]}</span></span><span class="set-chev" aria-hidden="true">›</span></button>`).join('')}</div>`
+        : `<p class="small mute" style="text-align:center;margin:18px 0">Nothing called “${esc(SET_Q)}” – try another word.</p>`;
+      res.hidden = false; topL.hidden = true;
+      res.querySelectorAll('[data-sp]').forEach(b => b.onclick = () => openSettingsSub(b.dataset.sp, b.dataset.sc)) };
+    q.oninput = draw; if (SET_Q) draw() }
+  if (SET_FOCUS){ const el = document.querySelector(`#app .set-page:not([hidden]) [data-sc="${SET_FOCUS}"]`); SET_FOCUS = null; if (el) setTimeout(() => el.scrollIntoView({ block:'start', behavior:'auto' }), 0) }
 }
 /* ---------- 📤 Share the app – the short sign-up link (never anyone's own #hp= link) + code + setup steps ---------- */
 const WEB_URL = 'https://scriptsjc-cmyk.github.io/hours-pay-tracker/';   // 🌐 the app as its own website (GitHub Pages) – installable, works offline
@@ -6679,7 +6758,7 @@ function bindSettings(){
   const sag = $('#seAccGo'); if (sag) sag.onclick = () => go('accountant');
   const sag2 = $('#sAccGo'); if (sag2) sag2.onclick = () => go('accountant');
   const sai = $('#sAiOn'); if (sai) sai.onchange = () => { acct().aiOn = sai.checked; save(); toast(sai.checked ? 'AI helper on – it\'s at the bottom of the ' + (isSelf() ? 'Tax & Year-End' : 'Accountant') + ' page' : 'AI helper hidden') };
-  foldCards('settings');
+  bindSetNav();
   bindLook();
   bindReminders(); bindPayday(); bindDayTypes();
   $('#sClock').onclick = clockLinkSheet;
@@ -6731,7 +6810,7 @@ function bindSettings(){
   $('#sPw').onclick = changePasswordSheet; $('#sRec').onclick = newRecoverySheet; $('#sOut').onclick = () => confirmBox(DIRTY || pendingLocal() ? 'Some changes haven\'t reached the server yet (no signal). Signing out now deletes them from this phone. Sign out anyway?' : 'Sign out on this device?', signOut);
   $('#sPin').onclick = () => { const m = sheet(`<h2>📱 Remember this phone</h2><label>Your password</label><input type="password" id="qpPw"><button class="btn-p full" id="qpGo" style="margin-top:12px">Continue</button><button class="full" id="qpX" style="margin-top:8px">Cancel</button>`);
     m.querySelector('#qpX').onclick = () => m.remove();
-    m.querySelector('#qpGo').onclick = async () => { try { RAWDEK = (await rawDekWith(m.querySelector('#qpPw').value)).raw; m.remove(); rememberDevice(() => go('settings')) } catch(e){ toast(friendlyErr(e)) } } };
+    m.querySelector('#qpGo').onclick = async () => { try { RAWDEK = (await rawDekWith(m.querySelector('#qpPw').value)).raw; m.remove(); rememberDevice(() => go('settings'), true) } catch(e){ toast(friendlyErr(e)) } } };
   $('#sDelAcc').onclick = deleteAccountSheet;
   bindShare(); $('#sDown').onclick = e => downloadBackup(e.target);
   $('#sAutoBk').onchange = e => { D.autoBk = { ...(D.autoBk || {}), every:+e.target.value }; save(); toast(+e.target.value ? 'Backup reminder set' : 'Automatic backups off') };
