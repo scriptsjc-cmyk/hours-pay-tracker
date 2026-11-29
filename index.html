@@ -3,35 +3,35 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#f2f2f7">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Hours &amp; Pay">
 <script>window.HP_API = "https://script.google.com/macros/s/AKfycbwURq9dCj4NCx48UcNGDucX27gmdq-IlvfuhxaFzexQuXSPt0YN-fuwBAc8CCKtaYM5DA/exec";</script>
 <title>Hours &amp; Pay</title>
 <style>
-:root{--bg:#f4f5f7;--card:#fff;--ink:#16181d;--ink2:#334155;--soft:#f7f8fa;--we:#fbfaf6;--we2:#f3f1ea;--line2:#dfe3e8;--line3:#cbd5e1;--rb:10px;--bx:1;--bxf:1;--sg:1;--nz:1;--tz:1;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mute:#6b7280;--line:#e5e7eb;--acc:#0f766e;--acc2:#e6f4f1;--warn:#b45309;--bad:#b91c1c;--ot:#7c3aed;--sp:#2563eb;--r:14px}
+:root{--bg:#f2f2f7;--card:#fff;--ink:#111318;--ink2:#3a4150;--soft:#f6f6f9;--hair:rgba(0,0,0,.06);--we:#fbfaf6;--we2:#f3f1ea;--line2:#dfe3e8;--line3:#cbd5e1;--rb:10px;--bx:1;--bxf:1;--sg:1;--nz:1;--tz:1;--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mute:#6b7280;--line:#e6e6eb;--acc:#0f766e;--acc2:#e6f4f1;--warn:#b45309;--bad:#b91c1c;--ot:#7c3aed;--sp:#2563eb;--r:14px}
 *{box-sizing:border-box}
-html{scroll-padding-top:max(12px, calc(env(safe-area-inset-top) + 8px))}html,body{overscroll-behavior:none;overflow-x:hidden;overflow-x:clip;touch-action:pan-y pinch-zoom;margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--font);-webkit-text-size-adjust:100%}
-header{display:none!important}body::before{content:'';position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:var(--acc);z-index:8;pointer-events:none}#saveState{position:fixed;left:50%;top:calc(max(8px, env(safe-area-inset-top)) + 4px);transform:translate(-50%,-8px);z-index:9;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--ink);color:var(--card);font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease}#saveState.show{opacity:.94;transform:translate(-50%,0)}#saveState.warn{background:var(--warn);color:#fff}.authbrand{margin:6px 2px 12px;font-weight:800;font-size:20px;letter-spacing:-.01em;color:var(--acc)}
+html{scroll-padding-top:max(12px, calc(env(safe-area-inset-top) + 8px))}html,body{overscroll-behavior:none;overflow-x:hidden;overflow-x:clip;touch-action:pan-x pan-y;margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 var(--font);-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-variant-numeric:tabular-nums}button,a,input,select,textarea,label,summary,[role=button]{touch-action:manipulation}
+header{display:none!important}#saveState{position:fixed;left:50%;top:calc(max(8px, env(safe-area-inset-top)) + 4px);transform:translate(-50%,-8px);z-index:9;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--ink);color:var(--card);font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease}#saveState.show{opacity:.94;transform:translate(-50%,0)}#saveState.warn{background:var(--warn);color:#fff}.authbrand{margin:6px 2px 12px;font-weight:800;font-size:20px;letter-spacing:-.01em;color:var(--acc)}
 main{max-width:640px;margin:0 auto;padding:max(calc(12px*var(--sg)), calc(env(safe-area-inset-top) + 6px)) max(14px, env(safe-area-inset-right)) 104px max(14px, env(safe-area-inset-left));zoom:var(--tz)}
-nav{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;z-index:6;box-shadow:0 -1px 6px rgba(0,0,0,.06);padding:0 max(12px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left))}
-nav button{flex:1 1 0;min-width:0;border:0;border-radius:0;background:none;min-height:calc(50px*var(--nz));padding:5px 1px 3px;font-size:calc(10.5px*var(--nz));line-height:1.15;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;-webkit-tap-highlight-color:rgba(15,118,110,.15);touch-action:manipulation;cursor:pointer}
+nav{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:fixed;left:0;right:0;bottom:0;background:var(--card);background:color-mix(in srgb, var(--card) 86%, transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--hair);display:flex;z-index:6;box-shadow:none;padding:0 max(12px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left))}
+nav button{flex:1 1 0;min-width:0;border:0;border-radius:0;background:none;min-height:calc(52px*var(--nz));padding:6px 1px 3px;font-size:calc(10.5px*var(--nz));line-height:1.15;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;-webkit-tap-highlight-color:rgba(15,118,110,.15);touch-action:manipulation;cursor:pointer}
 nav button b{font-size:calc(23px*var(--nz));line-height:1;display:flex}nav button b .ico{width:calc(23px*var(--nz));height:calc(23px*var(--nz))}nav button span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.01em}nav[data-many] button{font-size:calc(9.5px*var(--nz));padding-left:0;padding-right:0}
-.ico{display:inline-block;vertical-align:-5px;flex:none}h2 .ico,h3 .ico{color:var(--acc);margin-right:6px}button .ico{vertical-align:-6px;margin-right:4px}.mechip b .ico{color:inherit;margin:0}
-nav button.on{color:var(--acc);font-weight:700;background:var(--acc2);box-shadow:inset 0 2px 0 var(--acc)}
-.card{background:var(--card);border-radius:var(--r);padding:calc(16px*var(--sg));margin-bottom:calc(14px*var(--sg));box-shadow:0 1px 3px rgba(0,0,0,.06)}
-.card h2{font-size:16px;margin:0 0 10px}
+.ico{display:inline-block;vertical-align:-5px;flex:none}.uico{margin-right:6px}h2 .uico,h3 .uico,summary .uico{color:var(--acc)}button .uico{opacity:.9}h2 .ico,h3 .ico{color:var(--acc);margin-right:6px}button .ico{vertical-align:-6px;margin-right:4px}.mechip b .ico{color:inherit;margin:0}
+nav button{font-weight:500}nav button.on{color:var(--acc);font-weight:600;background:none;box-shadow:none}nav button.on b .ico{stroke-width:2.2}html:not([data-noanim]) nav button:active{transform:none}html:not([data-noanim]) nav button:active b{transform:scale(.9)}nav button b{transition:transform .12s ease}
+.card{background:var(--card);border-radius:var(--r);padding:calc(16px*var(--sg));margin-bottom:calc(12px*var(--sg));border:1px solid var(--hair);box-shadow:0 1px 2px rgba(16,24,40,.04)}html[data-theme=dark] .card{box-shadow:none}
+.card h2{font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0 0 12px;line-height:1.3}
 .card h3{font-size:13px;margin:12px 0 6px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(8px*var(--sg)) 0}
 .row+.row{border-top:1px solid var(--line)}
 .mute{color:var(--mute)}.hbars{display:flex;align-items:flex-end;gap:2px;height:96px;margin:4px 0 0;border-bottom:1px solid var(--line)}.hbars i{flex:1;background:var(--acc);opacity:.35;border-radius:3px 3px 0 0;cursor:pointer}.hbars i.best{opacity:1}.hbars i.now{background:var(--warn);opacity:.8}.hbars i.sel{outline:2px solid currentColor;outline-offset:1px}.hlab{position:relative;height:16px;font-size:10.5px;color:var(--mute)}.hlab span{position:absolute;top:2px;white-space:nowrap}.small{font-size:12px}
-.big{font-size:28px;font-weight:700;letter-spacing:-.02em}
+.big{font-size:30px;font-weight:600;letter-spacing:-.025em;line-height:1.15}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.grid2>*{min-width:0}input[type=date]{min-width:0;max-width:100%}
 .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--acc2);color:var(--acc);font-weight:600}
 .pill.ot{background:#f1ebff;color:var(--ot)}.pill.sp{background:#e8f0ff;color:var(--sp)}.pill.hol{background:#fff4e0;color:var(--warn)}.pill.no{background:#f1f1f1;color:#666}
@@ -43,12 +43,12 @@ button,.btn{font:inherit;border-radius:var(--rb);border:1px solid var(--line);ba
 .clkat{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;border:2px solid var(--acc);color:var(--acc);border-radius:10px;font-weight:600;font-size:16px;padding:12px 8px;margin:0}
 .clkat select{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:16px}.clockon{border:2px solid var(--acc)}
 .tsel{font-variant-numeric:tabular-nums}
-.btn-p{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+.btn-p{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600;font-size:15px;border-radius:12px;letter-spacing:-.005em}html:not([data-noanim]) .btn-p:active{transform:scale(.98)}
 .btn-d{color:var(--bad);border-color:#f3c4c4}
 .btn-s{padding:6px 10px;font-size:13px}
 .full{width:100%}
-label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
-input,select,textarea{font:inherit;font-size:calc(16px*var(--bxf));width:100%;padding:calc(11px*var(--bx)) calc(11px*var(--bx));border:1px solid var(--line);border-radius:var(--rb);background:var(--card);color:var(--ink)}
+label{display:block;font-size:13px;font-weight:500;color:var(--mute);margin:12px 0 5px}
+input,select,textarea{font:inherit;font-size:max(16px, calc(16px*var(--bxf)));width:100%;padding:calc(11px*var(--bx)) calc(11px*var(--bx));border:1px solid var(--line);border-radius:var(--rb);background:var(--card);color:var(--ink)}
 input[type=checkbox]{width:auto;margin-right:calc(10px*var(--bx));transform:scale(calc(1.25*var(--bx)))}
 .chk{display:flex;align-items:center;color:var(--ink);font-size:14px;margin:10px 0}
 .types{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -59,8 +59,8 @@ input[type=checkbox]{width:auto;margin-right:calc(10px*var(--bx));transform:scal
 .help{background:var(--soft);border-left:3px solid var(--acc);padding:8px 10px;border-radius:6px;font-size:13px;color:var(--ink2);margin:8px 0}
 .preview{background:var(--acc2);color:var(--ink);padding:10px;border-radius:10px;margin:12px 0;font-size:14px}
 .weeknav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
-.weeknav button{padding:8px 14px;font-size:18px}
-.day{margin:calc(12px*var(--sg)) 0 !important;background:var(--card);border:1px solid var(--line2);border-left:5px solid var(--line3);border-radius:var(--r);padding:0 10px 8px;margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.weeknav button{width:40px;height:40px;min-width:40px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:0;background:color-mix(in srgb, var(--ink) 6%, transparent);color:var(--ink)}.weeknav button .ico{margin:0;vertical-align:0}
+.day{margin:calc(12px*var(--sg)) 0 !important;background:var(--card);border:1px solid var(--hair);border-left:5px solid var(--line3);border-radius:var(--r);padding:0 10px 8px;margin:10px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
 .day.has{border-left-color:var(--acc)}
 .day.we{background:var(--we)}
 .day.today{border:2px solid var(--acc);border-left-width:6px;box-shadow:0 2px 8px rgba(15,118,110,.18)}
@@ -83,13 +83,13 @@ input[type=checkbox]{width:auto;margin-right:calc(10px*var(--bx));transform:scal
 .modal .sheet{zoom:var(--tz);animation:sheetUp .25s ease;background:var(--card);width:100%;max-width:640px;max-height:90vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
 details summary{cursor:pointer;color:var(--acc);font-weight:600;margin:8px 0}
 details.fold{padding:0}
-details.fold>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0;padding:calc(16px*var(--sg)) 16px;min-height:56px;font-size:16px;font-weight:700;color:var(--ink);-webkit-tap-highlight-color:rgba(15,118,110,.12)}
+details.fold>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0;padding:calc(16px*var(--sg)) 16px;min-height:56px;font-size:16px;font-weight:600;letter-spacing:-.01em;color:var(--ink);-webkit-tap-highlight-color:rgba(15,118,110,.12)}
 details.fold>summary::-webkit-details-marker{display:none}
-details.fold>summary::after{content:'›';font-size:24px;line-height:1;color:var(--mute);transition:transform .2s}
+details.fold>summary::after{content:'';flex:none;width:8px;height:8px;margin-right:4px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);opacity:.7;transition:transform .2s}
 details.fold[open]>summary{border-bottom:1px solid var(--line)}
-details.fold[open]>summary::after{transform:rotate(90deg);color:var(--acc)}
+details.fold[open]>summary::after{transform:rotate(45deg);border-color:var(--acc);opacity:1}
 details.fold>.foldbody{padding:4px 16px calc(16px*var(--sg))}
-.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.bar{height:7px;background:color-mix(in srgb, var(--ink) 9%, transparent);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
 .welcome{text-align:center;padding:30px 10px}
 .welcome h2{font-size:22px}
 .neg{color:var(--bad)}
@@ -97,7 +97,7 @@ img.rc{max-width:100%;border-radius:10px}
 .loading{text-align:center;padding:60px 0;color:var(--mute)}
 
 /* ---- 🎨 Make it yours (set on <html> by applyLook) ---- */
-html[data-theme=dark]{--bg:#0e1013;--card:#1a1d23;--ink:#e9ebee;--ink2:#c9ced6;--soft:#22262d;--we:#1e1d1a;--we2:#26241f;--line:#2d323b;--line2:#2d323b;--line3:#3a404a;--mute:#9aa3ae;color-scheme:dark}
+html[data-theme=dark]{--bg:#0b0d12;--card:#161922;--ink:#f5f7fa;--ink2:#cfd5df;--soft:#1d212b;--we:#1b1a17;--we2:#24221d;--line:#252a35;--line2:#2a303c;--line3:#3a4250;--mute:#98a2b3;--hair:rgba(255,255,255,.08);color-scheme:dark}
 html[data-theme=dark] .pill.ot{background:#2a2140}html[data-theme=dark] .pill.sp{background:#1c2740}html[data-theme=dark] .pill.hol{background:#33281a}html[data-theme=dark] .pill.no{background:#2b2b2b;color:#aaa}
 html[data-theme=dark] .toast{background:#e9ebee;color:#111}
 html[data-theme=dark] .day .dh{background:#e4e7eb;color:#111;border-bottom-color:#c9ced6}
@@ -131,15 +131,15 @@ html[data-blur]:not(.peek) .big,html[data-blur]:not(.peek) .entry .r,html[data-b
 details.pf{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--card)}
 details.pf>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;padding:12px;font-weight:700;color:var(--ink);font-size:15px}
 details.pf>summary::-webkit-details-marker{display:none}
-details.pf>summary::after{content:'›';font-size:22px;color:var(--mute);transition:transform .2s}
-details.pf[open]>summary::after{transform:rotate(90deg);color:var(--acc)}
+details.pf>summary::after{content:'';flex:none;width:8px;height:8px;margin-right:4px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);opacity:.7;transition:transform .2s}
+details.pf[open]>summary::after{transform:rotate(45deg);border-color:var(--acc);opacity:1}
 details.pf .pfsum{font-weight:400;font-size:12px;color:var(--mute);text-align:right;margin-left:auto;max-width:55%}
 details.pf>.pfb{padding:0 12px 12px}
 .prem{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0;background:var(--soft)}
 .owgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.owt{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}.owt b{font-size:22px;line-height:1.1}.owt b small{font-size:13px;color:var(--mute);font-weight:500}.owt span{font-size:12px;color:var(--mute)}
 .owbars{display:flex;align-items:flex-end;gap:2px;height:70px;padding:4px 0;border-bottom:1px solid var(--line)}.owbars i{flex:1;background:var(--acc);border-radius:3px 3px 0 0;min-height:2px;opacity:.85}
 .owppl{display:flex;flex-wrap:wrap;gap:6px}.owppl button{padding:7px 12px;border-radius:99px;font-size:14px}.owme{padding:7px 12px;border-radius:99px;font-size:14px;background:var(--acc2);color:var(--acc)}
-.dlim{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:6px 0 8px}.dlim label{font-size:12px;text-align:center;margin:0 0 2px}.dlim input[type=number]{padding:8px 2px;text-align:center;font-size:15px}
+.dlim{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:6px 0 8px}.dlim label{font-size:12px;text-align:center;margin:0 0 2px}.dlim input[type=number]{padding:8px 2px;text-align:center;font-size:16px}
 .prem .grid2{gap:8px}.dchips{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}.dchips button{padding:6px 9px;font-size:12px;border-radius:99px}.dchips button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 .pfex{border:2px solid var(--acc2);border-radius:12px;padding:10px 12px;margin:12px 0}
 .seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1;padding:9px 6px;font-size:13px;min-width:70px}.seg button.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
@@ -153,15 +153,15 @@ details.pf>.pfb{padding:0 12px 12px}
 details.sub{border:1px solid var(--line);border-radius:var(--rb);margin:10px 0;padding:0 12px;background:var(--card)}
 details.sub>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;margin:0;padding:13px 0;color:var(--ink);font-size:15px}
 details.sub>summary::-webkit-details-marker{display:none}
-details.sub>summary::after{content:'›';font-size:22px;color:var(--mute);transition:transform .2s}details.sub[open]>summary::after{transform:rotate(90deg);color:var(--acc)}
+details.sub>summary::after{content:'';flex:none;width:8px;height:8px;margin-right:4px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);opacity:.7;transition:transform .2s}details.sub[open]>summary::after{transform:rotate(45deg);border-color:var(--acc);opacity:1}
 .guide p{margin:8px 0;line-height:1.5}.tour{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}.tour>span{font-size:24px;line-height:1.1;width:30px;text-align:center}details.sub[open]{padding-bottom:12px}details.sub[open]>summary{border-bottom:1px solid var(--line);margin-bottom:4px}
 /* drop-down cards (Earnings, Holidays) */
 details.drop{padding:0}
-details.drop>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0;padding:calc(15px*var(--sg)) 16px;color:var(--ink);font-weight:700;font-size:16px;min-height:54px}
+details.drop>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0;padding:calc(15px*var(--sg)) 16px;color:var(--ink);font-weight:600;letter-spacing:-.01em;font-size:16px;min-height:54px}
 details.drop>summary::-webkit-details-marker{display:none}
 details.drop>summary .dropv{font-weight:600;font-size:15px;color:var(--mute);margin-left:auto;text-align:right}
-details.drop>summary::after{content:'›';font-size:22px;line-height:1;color:var(--mute);transition:transform .2s}
-details.drop[open]>summary::after{transform:rotate(90deg);color:var(--acc)}
+details.drop>summary::after{content:'';flex:none;width:8px;height:8px;margin-right:4px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);opacity:.7;transition:transform .2s}
+details.drop[open]>summary::after{transform:rotate(45deg);border-color:var(--acc);opacity:1}
 details.drop[open]>summary{border-bottom:1px solid var(--line)}
 details.drop>.dropbody{padding:4px 16px calc(14px*var(--sg))}
 /* smoothness */
@@ -968,7 +968,7 @@ function holPayCards(){
   return `<div class="card"><h2>💷 What a day off pays</h2>
     <div class="grid2"><div><div class="small mute">A day's holiday</div><div class="big" style="color:var(--acc)">${money(dayV)}</div></div>
       <div><div class="small mute">A week off</div><div class="big">${money(perH ? r2(a.hour * (P.holHours || 8) * (+o.days || 5)) : a.week)}</div></div></div>
-    <p class="small" style="margin:10px 0 0">Your <b>average over the last ${a.n} paid week${a.n === 1 ? '' : 's'}</b> (w/c ${fmtDate(a.from)} ${a.from.slice(0, 4)} – w/c ${fmtDate(a.to)} ${a.to.slice(0, 4)})${perH ? ` – ${money(a.hour)} an hour × ${hrs(P.holHours || 8)}` : ` ÷ ${+o.days || 5} days`}.
+    <p class="small" style="margin:10px 0 0">Your <b>average over the last ${a.n} paid week${a.n === 1 ? '' : 's'}</b> (w/c ${fmtDate(a.from)} ${a.from.slice(0, 4)} – w/c ${fmtDate(a.to)} ${a.to.slice(0, 4)})${perH ? ` – ${money(a.hour)} an hour × ${hrs(P.holHours || 8)}` : ` ÷ ${daysTxt(+o.days || 5)}`}.
       ${Math.abs(diff) >= 0.01 && !perH ? `At your basic rate a day would be ${money(basicDay)} – that's <b>${money(Math.abs(diff))} ${diff > 0 ? 'more' : 'less'}</b> a day.` : ''} Before tax.</p>
     ${short}</div>
   ${holBackpayHtml()}
@@ -1384,8 +1384,8 @@ function go(t){ if (t !== 'settings'){ SET_PAGE = null; SET_Q = '' } if (t !== '
 const ACCENTS = [['#0f766e','Teal'],['#0e7490','Ocean'],['#0369a1','Sky'],['#1d4ed8','Blue'],['#4338ca','Indigo'],['#6d28d9','Violet'],['#7c3aed','Purple'],
   ['#a21caf','Magenta'],['#be185d','Pink'],['#e11d48','Rose'],['#b91c1c','Red'],['#9f1239','Wine'],['#c2410c','Orange'],['#d97706','Amber'],['#a16207','Gold'],
   ['#4d7c0f','Olive'],['#15803d','Green'],['#047857','Emerald'],['#065f46','Forest'],['#78350f','Brown'],['#57534e','Stone'],['#334155','Slate'],['#1e3a8a','Navy'],['#111827','Black']];
-const BGS = [['grey','Grey','#f4f5f7'],['white','White','#ffffff'],['warm','Warm','#f6f1e9'],['cool','Cool','#edf2f8'],['tint','Your colour',''],['black','Black (dark)','']];
-const FONTS = { system:'-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif', rounded:'ui-rounded,"SF Pro Rounded","Nunito","Varela Round",-apple-system,system-ui,sans-serif',
+const BGS = [['grey','Grey','#f2f2f7'],['white','White','#ffffff'],['warm','Warm','#f6f1e9'],['cool','Cool','#edf2f8'],['tint','Your colour',''],['black','Black (dark)','']];
+const FONTS = { system:'-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif', rounded:'ui-rounded,"SF Pro Rounded","Nunito","Varela Round",-apple-system,system-ui,sans-serif',
   serif:'ui-serif,Georgia,"Times New Roman",serif', mono:'ui-monospace,Menlo,"Roboto Mono",monospace', condensed:'"Avenir Next Condensed","Roboto Condensed","Arial Narrow",-apple-system,sans-serif' };
 const LOOK_DEF = { theme:'light', accent:'#0f766e', bg:'grey', header:'colour', nav:'both', cards:'shadow', font:'system', anim:true, start:'week', title:'', showName:true,
   swipe:false, textPct:100, boxPct:100, spacePct:100, radius:14, navPct:100, hideTabs:[],
@@ -1420,10 +1420,10 @@ function applyLook(){
   h.style.setProperty('--acc', dark ? mixHex(acc, '#ffffff', .25) : acc);
   h.style.setProperty('--acc2', dark ? mixHex(acc, '#000000', .62) : mixHex(acc, '#ffffff', .88));
   h.style.setProperty('--accd', acc); h.style.setProperty('--accl', mixHex(acc, '#ffffff', .8));
-  const bgv = dark ? (L.bg === 'black' ? '#000000' : L.bg === 'tint' ? mixHex(acc, '#0e1013', .88) : '') : (L.bg === 'tint' ? mixHex(acc, '#ffffff', .93) : (BGS.find(x => x[0] === L.bg) || [])[2] || '');
+  const bgv = dark ? (L.bg === 'black' ? '#000000' : L.bg === 'tint' ? mixHex(acc, '#0b0d12', .88) : '') : (L.bg === 'tint' ? mixHex(acc, '#ffffff', .93) : (BGS.find(x => x[0] === L.bg) || [])[2] || '');
   if (bgv && !(L.bg === 'grey')) h.style.setProperty('--bg', bgv); else h.style.removeProperty('--bg');
   if (dark && L.bg === 'black') h.style.setProperty('--card', '#141416'); else h.style.removeProperty('--card');
-  h.style.setProperty('--font', FONTS[L.font] || FONTS.system);
+  h.style.setProperty('--font', L.font === 'rounded' ? FONTS.rounded : FONTS.system);   // serif / mono / narrow retired (Nov 2026 f)
   sizeVars(L, h);
   set('nav', L.nav !== 'both' && L.nav); set('header', L.header !== 'colour' && L.header); set('cards', L.cards !== 'shadow' && L.cards);
   set('hsum', !L.sum); set('hslip', !L.slip); set('hhow', !L.how); set('hdsum', !L.dsum); set('hwe', !L.wkEmpty); set('nowe', !L.weTint);
@@ -1431,11 +1431,39 @@ function applyLook(){
   renderNav();
   try { const t = document.querySelector('header h1'); if (t) t.textContent = (L.title || '').trim() || 'Hours & Pay' } catch(e){}
   try { let m = document.querySelector('meta[name=theme-color]'); if (!m){ m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m) }
-    m.content = acc } catch(e){}
+    m.content = getComputedStyle(h).getPropertyValue('--bg').trim() || (dark ? '#0b0d12' : '#f2f2f7');
+    h.style.backgroundColor = ''; if (document.body) document.body.style.backgroundColor = '' } catch(e){}
 }
 /* ✏️ One small set of line icons (Lucide-style, 24×24, stroke = the text colour) – the same on iPhone and Android, and they
    follow light / dark mode and the main colour by themselves. ico('calendar') → <svg …>. Unknown names give ''. */
 const ICONS = {
+  chart:'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>', clipboard:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>', checkCircle:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+  alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+  pencil:'<path d="M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5z"/>', star:'<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.2 2 9.3l6.9-1z"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+  save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
+  tag:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/>',
+  chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', x:'<path d="M18 6 6 18M6 6l12 12"/>', bolt:'<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',
+  clip:'<path d="m21.4 11-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"/>',
+  key:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14.5 8.5l2 2"/>', folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  bank:'<path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10 12 3l10 7z"/>', mail:'<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>', download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+  bulb:'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/>',
+  camera:'<path d="M14.5 4h-5L7.5 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3.5z"/><circle cx="12" cy="13" r="3.5"/>',
+  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  trash:'<path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>',
+  sliders:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>', megaphone:'<path d="m3 11 18-5v12L3 14v-3zM11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+  link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+  image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>', hash:'<path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/>',
+  building:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',
+  compass:'<circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5z"/>', scale:'<path d="M12 3v18M5 21h14M3 7h18M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/>',
+  fire:'<path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-9-1 3-3 4-4 4 0-2-1-4-2-6-3 3-4 7-4 11a7 7 0 0 0 7 7z"/>',
+  coffee:'<path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM6 2v3M10 2v3M14 2v3"/>',
+  thumb:'<path d="M7 10v12M15 5.9 14 10h5.8a2 2 0 0 1 2 2.3l-1.4 8a2 2 0 0 1-2 1.7H7V10l4-8a3 3 0 0 1 4 3.9z"/>',
+  unlock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.8-1.2"/>',
+  chevL:'<path d="m15 18-6-6 6-6"/>', chevR:'<path d="m9 18 6-6-6-6"/>',
   home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
   calendar:'<rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/>',
   briefcase:'<rect x="2.5" y="7" width="19" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2.5 13h19"/>',
@@ -1481,6 +1509,42 @@ function ico(name, size){ const d = ICONS[name]; if (!d) return '';
   return `<svg class="ico" viewBox="0 0 24 24" width="${size || 22}" height="${size || 22}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>` }
 /* the emoji people see in their own lists (kinds of day…) → the matching line icon; anything else (their own pick) stays as it is */
 const EMOJI_ICO = { '🔧':'wrench', '🏖️':'sun', '🎉':'flag', '⏸️':'pause', '📟':'phone', '💷':'pound', '⏱️':'clock', '🤒':'thermo', '📅':'calendar', '🧱':'box', '🛌':'bed', '🌙':'moon', '🚗':'car', '🏠':'home', '🧾':'receipt', '🎓':'book', '🩺':'heart', '🛍️':'cart', '💻':'laptop', '🏭':'toolbox', '🎁':'gift', '✨':'sparkle' };
+/* Calm UI: leading emojis in headings, folding rows, buttons and labels become line icons (or go) once on screen –
+   saved data, plain-text exports and share messages are untouched; a person's own kinds-of-day emojis stay (Nov 2026 f) */
+const UI_ICO = { '🧾':'receipt','💷':'pound','💰':'pound','💵':'pound','💸':'pound','📅':'calendar','📆':'calendar','🗓️':'calendar','🗓':'calendar','📄':'file','📑':'file','📃':'file','📋':'clipboard','📝':'clipboard',
+  '⏱':'clock','⏱️':'clock','⏰':'alarm','🕘':'clock','🕗':'clock','⌛':'clock','⏳':'clock','📊':'chart','📈':'chart','📉':'chart','🚀':'rocket','🏖️':'sun','🏖':'sun','☀️':'sun','🌙':'moon','🚗':'car','🚐':'car','🚚':'car',
+  '📱':'phone','📲':'phone','📟':'phone','📵':'phone','📴':'phone','✅':'checkCircle','✔️':'check','🧮':'calculator','🔒':'lock','🔐':'lock','🔓':'unlock','⚠️':'alert','⚠':'alert','✏️':'pencil','✍️':'pencil',
+  '🔧':'wrench','🛠️':'wrench','🔨':'wrench','🪚':'wrench','🧰':'toolbox','🎨':'palette','📤':'upload','📥':'download','❓':'help','⭐':'star','🎯':'target','✨':'sparkle','🤖':'sparkle','🔮':'sparkle',
+  '📦':'box','🧱':'box','💼':'briefcase','👥':'users','🤝':'users','👤':'user','👋':'user','🧑‍💼':'user','💻':'laptop','🖥️':'laptop','💾':'save','🏷️':'tag','🎉':'flag','⚙️':'settings','🎛️':'sliders',
+  '🏠':'home','💬':'chat','❌':'x','⚡':'bolt','➕':'plus','📎':'clip','🔗':'link','🔍':'search','🎓':'book','📖':'book','📒':'book','📚':'book','🔑':'key','📍':'pin','📂':'folder','🗂️':'folder',
+  '🏦':'bank','🏛️':'bank','✉️':'mail','📧':'mail','💡':'bulb','📸':'camera','🖼️':'image','👀':'eye','🙈':'eye','🗑️':'trash','📣':'megaphone','🔔':'bell','🏢':'building','🏗️':'building','🏭':'building',
+  '🧭':'compass','⚖️':'scale','🔥':'fire','☕':'coffee','👍':'thumb','🛡️':'shield','🤒':'thermo','🩺':'heart','🏥':'heart','🛌':'bed','😴':'bed','🛍️':'cart','🎁':'gift','⏸️':'pause','⏸':'pause',
+  '🔢':'hash','📏':'sliders','💪':'bolt','🤷':'help','🚿':'home','❄️':'moon' };
+const UI_EMO_RX = /^(\s*)(\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic}|\p{Emoji_Modifier})*\uFE0F?)\s*/u;
+const UI_EMO_SEL = 'h1,h2,h3,h4,summary,button,label,legend,.tile,a.btn,.set-row b,.row>span:first-child,.row>div:first-child,.row>b:first-child,.help>b:first-child,p>b:first-child';
+function calmEmoji(root){
+  if (!root || root.nodeType !== 1) return;
+  const els = root.matches && root.matches(UI_EMO_SEL) ? [root, ...root.querySelectorAll(UI_EMO_SEL)] : root.querySelectorAll(UI_EMO_SEL);
+  for (const el of els){
+    if (el.closest('[data-dti],[data-tid],[data-dt],.entry,[data-keep-emo],.ts,select,textarea,[contenteditable]')) continue;   // kinds of day keep the person's own emojis
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let tn;
+    while ((tn = w.nextNode()) && !tn.nodeValue.trim());
+    if (!tn) continue;
+    const m = UI_EMO_RX.exec(tn.nodeValue); if (!m) continue;
+    const e = m[2], base = e.replace(/\uFE0F/g, '');
+    const name = UI_ICO[e] || UI_ICO[base] || UI_ICO[base + '\uFE0F'] || EMOJI_ICO[e];
+    const rest = tn.nodeValue.slice(m[0].length);
+    if (!name && !(rest.trim() || el.textContent.replace(m[0], '').trim())) continue;   // an emoji-only button with no matching icon keeps its emoji
+    tn.nodeValue = m[1] + rest;
+    if (name){ const t = document.createElement('template'); t.innerHTML = ico(name); const svg = t.content.firstChild; if (svg){ svg.classList.add('uico'); tn.parentNode.insertBefore(svg, tn) } }
+  }
+}
+(() => { if (!window.MutationObserver) return; let q = new Set(), raf = 0;
+  const run = () => { raf = 0; const list = [...q]; q = new Set(); list.forEach(n => { try { calmEmoji(n) } catch(e){} }) };
+  new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes){ const el = n.nodeType === 1 ? n : n.parentElement; if (el) q.add(el) } if (q.size && !raf) raf = requestAnimationFrame(run) })
+    .observe(document.documentElement, { childList:true, subtree:true });
+  document.addEventListener('DOMContentLoaded', () => calmEmoji(document.body)) })();
+const daysTxt = n => `${n} ${Math.abs(+String(n).replace(/[^0-9.\-]/g, '')) === 1 ? 'day' : 'days'}`;
 const emojiIco = (e, size) => EMOJI_ICO[e] ? ico(EMOJI_ICO[e], size) : esc(e);
 /* Every page that can sit in the bottom menu. Week and Settings always stay; the rest can be hidden or moved (hold the menu). */
 /* [emoji for plain-text places (drop-down lists), name, line icon]. Self-employed see a calm Home · Work · Invoices · Money menu (Nov 2026 c). */
@@ -1538,6 +1602,10 @@ document.addEventListener('touchend', e => {
   SWIPE_DIR = dx < 0 ? 'l' : 'r'; go(tabs[n]);
 }, { passive:true });
 var SWIPE_DIR = '';
+/* No accidental zoom (Nov 2026): block pinch (iOS gesture events, 2-finger touches) and double-tap zoom; 1-finger scrolling and page swipes untouched */
+['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => document.addEventListener(ev, e => { if (e.cancelable) e.preventDefault() }, { passive:false }));
+document.addEventListener('touchmove', e => { if (e.touches && e.touches.length > 1 && e.cancelable) e.preventDefault() }, { passive:false });
+document.addEventListener('wheel', e => { if (e.ctrlKey && e.cancelable) e.preventDefault() }, { passive:false });
 
 /* Drop-down cards – remembers which are open while the app is open */
 const DROP_OPEN = new Set();
@@ -1572,7 +1640,7 @@ function lookCard(){
       ${slide('radius', 'Corners', 0, 28, 1, 'px', 'Square', 'Round')}
       ${slide('navPct', 'Bottom menu', 80, 140, 5, '%', 'Small', 'Big')}`)}
     ${sub('style', '✨ Style', `
-      <label>Font</label>${seg('font', [['system','Normal'],['rounded','Rounded'],['serif','Classic'],['condensed','Narrow'],['mono','Typewriter']])}
+      <label>Font</label>${seg('font', [['system','Normal'],['rounded','Rounded']])}
       <label>Boxes look</label>${seg('cards', [['shadow','Shadow'],['lifted','Floating'],['outline','Outline'],['flat','Flat']])}
       <label>Bottom menu</label>${seg('nav', [['both','Icons + words'],['icons','Icons only'],['words','Words only']])}
       ${tick('anim', 'Smooth animations')}
@@ -2690,7 +2758,7 @@ function clockLinkSheet(){
     } else {
       const w = tapWays(os).find(x => x.id === way);
       h = `<h2>${w.icon} ${w.name}</h2><p class="small mute" style="margin-top:0">${kind === 'pick' ? '🕘 Pick the times' : '⚡ Quick tap'} button</p>
-        ${w.paste ? `<textarea id="clkLink" readonly style="width:100%;height:64px;font-size:11px">${esc(link)}</textarea><button class="btn-p full" id="clkCopy">📋 Copy my link</button>` : ''}
+        ${w.paste ? `<textarea id="clkLink" readonly style="width:100%;height:64px;font-size:16px">${esc(link)}</textarea><button class="btn-p full" id="clkCopy">📋 Copy my link</button>` : ''}
         ${w.setup ? `<a class="btn btn-p full" style="display:block;text-align:center;text-decoration:none" target="_top" href="${esc(setupLink)}">Open setup page</a>` : ''}
         <ol class="steps">${w.steps.map(x => `<li>${x.replace(/\{NAME\}/g, name)}</li>`).join('')}</ol>
         ${w.nfc ? '<div class="help small">🔒 Your link is kept in the automation on <b>your</b> phone – the sticker only holds a code. Anyone else tapping it gets nothing. <b>Never write your link onto the sticker itself.</b></div>' : ''}
@@ -2738,7 +2806,7 @@ function viewWeek(){
   ].join('');
   const sent = !!D.sent[WEEK];
   return `
-  <div class="weeknav"><button id="wPrev">‹</button><div style="text-align:center"><b>${weekLabel(WEEK)}</b><div class="small mute">${isNow ? 'This week' : `<a href="#" id="wNow">Jump to this week</a>`}</div></div><button id="wNext">›</button></div>
+  <div class="weeknav"><button id="wPrev" aria-label="Back">${ico('chevL', 20)}</button><div style="text-align:center"><b>${weekLabel(WEEK)}</b><div class="small mute">${isNow ? 'This week' : `<a href="#" id="wNow">Jump to this week</a>`}</div></div><button id="wNext" aria-label="Next">${ico('chevR', 20)}</button></div>
   ${recCard()}
   ${clockCard()}
   ${goalMini()}
@@ -3289,7 +3357,7 @@ function viewInsights(T, R){
       : row('Your basic rate now', money(periodFor(today()).basic) + (net ? ' gross' : ''), 'for comparison – extras like overtime &amp; extra rates push your true rate up')}
 
     <h3>Hours</h3>
-    ${row('Time at work', hm(I.atWorkH), `${I.days.size} days · average day ${I.days.size ? hm(I.atWorkH / I.days.size) : '–'}`)}
+    ${row('Time at work', hm(I.atWorkH), `${daysTxt(I.days.size)} · average day ${I.days.size ? hm(I.atWorkH / I.days.size) : '–'}`)}
     ${row(isSelf() ? 'Hours charged' : 'Paid working hours', hm(I.paidWorkH), `${isSelf() ? 'breaks not charged' : 'unpaid breaks'}: ${hm(I.breakH)}`)}
     ${isSelf() && !I.leaveH ? '' : row('Paid leave hours', hm(I.leaveH), 'holidays, bank holidays, stand-down')}
     ${noOT(periodFor(today())) && !T.otH ? '' : row('Overtime hours', hm(T.otH), `${otWeeks} of ${I.weeks.length} weeks had overtime`)}
@@ -3423,7 +3491,7 @@ function bindReminders(){
   if (g('rmHol')) g('rmHol').onclick = () => {
     const H = holidayLeftNow(), wks = +g('rmHolW').value; let d = addDays(H.end, -7 * wks); if (d < today()) d = addDays(today(), 1);
     calendarSheet({ title:'🏖️ Book your holiday (Hours & Pay)', date:d, time:'09:00',
-      desc:`Your holiday year ends ${fmtLong(H.end)}. When this was set you had ${H.left} days not yet booked – check the Holidays tab and book any you have left.`,
+      desc:`Your holiday year ends ${fmtLong(H.end)}. When this was set you had ${daysTxt(H.left)} not yet booked – check the Holidays tab and book any you have left.`,
       what:`On ${fmtLong(d)} at 9:00 – ${wks} weeks before your holiday year ends.` });
   };
 }
@@ -3709,19 +3777,19 @@ function viewHolidays(){
   const hrow = x => `<div class="row entry" data-hid="${x.id}"><span>${fmtDate(x.d)} ${x.d.slice(0,4)}<br><span class="small mute">${hrs(x.h)}${(p => p != null ? ' · ' + money(p) + (haLock(x.id, x.h) ? ' 🔒' : '') : '')(payOf(x))}${x.note ? ' · '+esc(x.note) : ''}</span></span>
     <span>${rd(x.days)} day${rd(x.days)===1?'':'s'} ${x.d > t ? '<span class="pill hol">booked</span>' : ''}</span></div>`;
   const pastL = taken.filter(x => x.d <= t), futL = taken.filter(x => x.d > t);
-  return `<div class="card"><div class="weeknav" style="margin:0"><button id="hPrev">‹</button><div style="text-align:center"><b>Holiday year</b><div class="small mute">${fmtLong(hys)} – ${fmtLong(hye)}</div></div><button id="hNext">›</button></div></div>
+  return `<div class="card"><div class="weeknav" style="margin:0"><button id="hPrev" aria-label="Back">${ico('chevL', 20)}</button><div style="text-align:center"><b>Holiday year</b><div class="small mute">${fmtLong(hys)} – ${fmtLong(hye)}</div></div><button id="hNext" aria-label="Next">${ico('chevR', 20)}</button></div></div>
   <div class="card"><h2>Your chosen holidays</h2>
     <div class="grid2"><div><div class="small mute">Left to book</div><div class="big" style="color:var(--acc)">${rd(left)}</div></div><div><div class="small mute">Allowance</div><div class="big">${allow}</div></div></div>
     <div class="bar" style="margin:10px 0 6px"><i style="width:${allow ? Math.min(100,(used+booked)/allow*100) : 0}%;background:var(--warn)"></i></div>
-    <div class="row"><span>Used</span><b>${rd(used)} days</b></div>
-    <div class="row"><span>Booked (future)</span><b>${rd(booked)} days</b></div>
-    <div class="row"><span>Left</span><b>${rd(left)} days</b></div>
+    <div class="row"><span>Used</span><b>${daysTxt(rd(used))}</b></div>
+    <div class="row"><span>Booked (future)</span><b>${daysTxt(rd(booked))}</b></div>
+    <div class="row"><span>Left</span><b>${daysTxt(rd(left))}</b></div>
     ${lieu.length ? `<p class="small mute" style="margin:6px 0 0">Allowance includes ${lieu.length} day${lieu.length === 1 ? '' : 's'} in lieu for working ${lieu.map(x => `${esc(x.name)} (${fmtDate(x.d)})`).join(', ')}.</p>` : ''}
     <button class="btn-p full" id="hBook" style="margin-top:10px">＋ Add / book a holiday</button></div>
   ${holPayCards()}
   ${drop('h-book', '📅 Booked (coming up)', `${rd(booked)} day${rd(booked) === 1 ? '' : 's'}`, futL.map(hrow).join('') || '<p class="mute">Nothing booked yet.</p>')}
   ${drop('h-taken', '✅ Taken', `${rd(used)} day${rd(used) === 1 ? '' : 's'}`, pastL.map(hrow).reverse().join('') || '<p class="mute">None taken this holiday year.</p>')}
-  ${drop('h-bank', '🏛️ Bank holidays', bhs.length, `<p class="small mute">Paid automatically – these don't come out of your ${+D.holiday.allowanceDays || 0} days. Worked one? Tap <b>＋ day in lieu</b> to add a day to your chosen holidays.</p>${bhRows}`)}
+  ${drop('h-bank', '🏛️ Bank holidays', bhs.length, `<p class="small mute">Paid automatically – these don't come out of your ${daysTxt(+D.holiday.allowanceDays || 0)}. Worked one? Tap <b>＋ day in lieu</b> to add a day to your chosen holidays.</p>${bhRows}`)}
   <p class="small mute" style="text-align:center">Change your allowance or holiday year in ⚙️ Settings.</p>`;
 }
 function bindHolidays(){
@@ -5175,7 +5243,7 @@ function guideCard(){
       <p>🧾 <b>Payslip checks</b> – import your payslips and the app flags any week you may have been underpaid, with what to check.</p>`)}
     ${sub('hol', '🏖️ Holidays', `
       <p>The <b>🏖️ Holidays</b> page shows how many days you have <b>left to book</b>, what's booked and what you've taken. Tap <b>＋ Add / book a holiday</b> and pick the first and last day – weekends and bank holidays in between are skipped.</p>
-      <p>Bank holidays are paid automatically and don't come out of your ${D.holiday.allowanceDays} days. If you work one and get a day off in lieu, tick 🎉 <b>day in lieu</b> on that shift (or tap it in 🏛️ Bank holidays) – a day is added to your chosen holidays. Set your allowance and when your holiday year starts in ⚙️ Settings › 🏖️ Holiday allowance.</p>
+      <p>Bank holidays are paid automatically and don't come out of your ${daysTxt(D.holiday.allowanceDays)}. If you work one and get a day off in lieu, tick 🎉 <b>day in lieu</b> on that shift (or tap it in 🏛️ Bank holidays) – a day is added to your chosen holidays. Set your allowance and when your holiday year starts in ⚙️ Settings › 🏖️ Holiday allowance.</p>
       <p>💷 <b>Holiday pay at your average.</b> If your work pays holidays at your average pay over the last 52 weeks (the UK rule when pay goes up and down), the app works it out for you${holAvgSet().on ? ' – it\'s turned on' : ' – turn it on at the bottom of the Holidays page'}. <b>💷 What a day off pays</b> shows a day and a week off, and <b>📋 Weeks used</b> lists every week that went into it (from your payslip where you've imported one). Weeks with no pay or only sick pay are skipped. <b>💰 Backpay check</b> adds up what your holidays since the start date should have paid at the average compared with basic.</p>
       <p>📈 <b>Best time to take a holiday</b> shows what a day off would pay if it starts in each of the next 26 weeks, plus tips. When you book days off, the app shows what they'll pay and then opens that week so you can see the estimate.</p>`)}
     ${sub('exp', '🧾 Expenses', `
@@ -5298,8 +5366,8 @@ function chaseText(I, lvl){
   const days = Math.max(0, Math.round((parse(today()) - parse(I.due || today())) / 864e5)), pay = B.acc ? `\n\nBank: ${B.bank || ''} · sort code ${B.sort || ''} · account ${B.acc}` : '';
   const law = F ? `\n\nAs this is a business debt, the Late Payment of Commercial Debts (Interest) Act 1998 lets me add interest at ${F.rate}% a year (${money(F.daily)} a day – ${money(F.interest)} so far) and a fixed fee of ${money(F.fixed)}, making ${money(F.total)}.` : '';
   if (lvl === 0) return `Hi ${who}, hope you're well. Just a friendly reminder that invoice ${no} for ${amt} was due on ${fmtLong(I.due)}. Could you let me know when it'll be paid? Thanks, ${me}${pay}`;
-  if (lvl === 1) return `Hi ${who}, invoice ${no} for ${amt} is now ${days} days overdue (due ${fmtLong(I.due)}). Please pay it within 7 days, or let me know today if there's a problem with it.${F ? law : ''}\n\n${me}${pay}`;
-  return `Dear ${who},\n\nFINAL REMINDER – invoice ${no} for ${amt}, due ${fmtLong(I.due)}, is still unpaid after ${days} days.${law}\n\nPlease pay in full within 7 days of this message. If it isn't paid I may take further action to recover the debt, which can add court costs.\n\n${me}${pay}`;
+  if (lvl === 1) return `Hi ${who}, invoice ${no} for ${amt} is now ${daysTxt(days)} overdue (due ${fmtLong(I.due)}). Please pay it within 7 days, or let me know today if there's a problem with it.${F ? law : ''}\n\n${me}${pay}`;
+  return `Dear ${who},\n\nFINAL REMINDER – invoice ${no} for ${amt}, due ${fmtLong(I.due)}, is still unpaid after ${daysTxt(days)}.${law}\n\nPlease pay in full within 7 days of this message. If it isn't paid I may take further action to recover the debt, which can add court costs.\n\n${me}${pay}`;
 }
 function chaseSheet(I){
   const done = I.chased || [], lvl = Math.min(done.length, 2), c = I.client && clientById(I.client), F = lateFees(I);
@@ -6252,7 +6320,7 @@ function viewSettings(){
     <button class="full" id="sNewPr" style="margin-top:10px">＋ Add ${SE ? 'an extra' : 'a special'} rate</button></div>`;
   C.hol = `<div class="card"><h2>🏖️ Holiday allowance</h2>
     ${chkI('sHolAcc', !!D.holiday.accrue, 'My holiday builds up as I work (12.07% of my hours)', '<b>Irregular-hours and part-year workers</b> (zero-hours, agency, casual, term-time) build up holiday at 12.07% of the hours they work, up to 28 days a year (holiday years from 1 April 2024). E.g. 100 hours worked = 12 hours of holiday. With this ticked, the Holidays page counts it up for you instead of a fixed number of days.')}
-    ${D.holiday.accrue ? (() => { const hys = holidayYearStart(today()), a = holAccrued(hys, addDays(`${+hys.slice(0,4)+1}-${hys.slice(5)}`, -1)); return `<p class="small">Built up this holiday year: <b>${hrs(a.hours)}</b> = <b>${r2(a.days)} days</b> (from ${hrs(a.worked)} worked).</p>` })() : ''}
+    ${D.holiday.accrue ? (() => { const hys = holidayYearStart(today()), a = holAccrued(hys, addDays(`${+hys.slice(0,4)+1}-${hys.slice(5)}`, -1)); return `<p class="small">Built up this holiday year: <b>${hrs(a.hours)}</b> = <b>${daysTxt(r2(a.days))}</b> (from ${hrs(a.worked)} worked).</p>` })() : ''}
     <div class="grid2"><div><label>Holidays you choose / year</label><input type="number" step="0.5" id="sHolA" value="${D.holiday.allowanceDays}" ${D.holiday.accrue ? 'disabled' : ''}></div>
     <div><label>Holiday year starts</label><select id="sHolS">${['01-01','04-01','04-06','09-01'].map(v => `<option value="${v}" ${D.holiday.yearStart===v?'selected':''}>${parse('2026-'+v).toLocaleDateString('en-GB',{day:'numeric',month:'long'})}</option>`).join('')}</select></div></div>
     <label class="chk"><input type="checkbox" id="sAutoBH" ${D.autoBH !== false ? 'checked' : ''}> Add England &amp; Wales bank holidays automatically (paid ${hrs(cur.holHours)} at basic)</label>
@@ -6431,7 +6499,7 @@ async function shareSheet(){
   const draw = () => {
     const txt = shareText(os), enc = encodeURIComponent(txt), box = m.querySelector('#shBody'); if (!box) return;
     box.innerHTML = `<div class="seg" style="margin-bottom:8px"><button data-os="ios" class="${os === 'ios' ? 'on' : ''}">🍎 iPhone</button><button data-os="android" class="${os === 'android' ? 'on' : ''}">🤖 Android</button></div>
-      <textarea rows="7" style="font-size:14px;line-height:1.4" readonly>${esc(txt)}</textarea>
+      <textarea rows="7" style="font-size:16px;line-height:1.4" readonly>${esc(txt)}</textarea>
       ${navigator.share ? '<button class="btn-p full" id="shGo" style="margin-top:10px">📤 Share…</button>' : ''}
       <div class="grid2" style="margin-top:8px"><a class="btn" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${enc}">💬 WhatsApp</a>
         <a class="btn" style="text-align:center;text-decoration:none" href="sms:${os === 'ios' ? '&' : '?'}body=${enc}">✉️ Text</a></div>
