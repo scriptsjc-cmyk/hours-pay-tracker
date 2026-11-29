@@ -619,6 +619,8 @@ function migrate(d){
   if (d.holAvg && !d.holAvg.fv){ if (d.mayday !== false && d.holAvg.from && d.holAvg.from > HOLAVG_START) d.holAvg.from = HOLAVG_START; d.holAvg.fv = 1 }   // first test build used "this week" – Mayday backpaid 104 weeks
   // 📑 Invoices and 🚀 Side hustles start in "Hidden pages" (29 Nov 2026) – once, for accounts already set up (new ones: finishSetup)
   if (d.setupDone) hideExtraPagesOnce(d);
+  // 🧾 Receipts you give (Nov 2026 c) – a new, empty list; nothing else changes
+  if (!d.givenReceipts) d.givenReceipts = [];
   // future steps go here:  if (d.schema < 7){ ...; d.schema = 7 }
   return d;
 }
@@ -1554,7 +1556,7 @@ function render(){
   if (TAB === 'invoice' && !INV) TAB = tabOn('invoices') ? 'invoices' : 'earnings';
   a.innerHTML = ({ home:viewHome, accountant:viewAccountant, jobs:viewJobs, week:viewWeek, add:viewAdd, earnings:viewEarnings, holidays:viewHolidays, expenses:viewExpenses, settings:viewSettings, invoice:viewInvoice, invoices:viewInvoices, hustles:viewHustles })[TAB]();
   ({ home:bindHome, accountant:bindAccountant, jobs:bindJobs, week:bindWeek, add:bindAdd, earnings:bindEarnings, holidays:bindHolidays, expenses:bindExpenses, settings:bindSettings, invoice:bindInvoice, invoices:bindInvoices, hustles:bindHustles })[TAB]();
-  bindDrops();
+  bindDrops(); bindRecButtons();
 }
 
 /* ---------- SIGN IN / CREATE ACCOUNT / FORGOT PASSWORD ---------- */
@@ -3545,7 +3547,8 @@ function viewEarnings(){
   <div class="card"><div class="grid2"><div><div class="small mute">${SE ? 'Earned (before tax)' : 'Gross earnings'}</div><div class="big">${money(T.gross)}</div></div><div><div class="small mute">${netWord()} (est.)</div><div class="big" style="color:var(--acc)">${money(T.net)}</div></div></div>
     <p class="small mute" style="margin-bottom:0">${T.weeks} week${T.weeks === 1 ? '' : 's'} · average ${money(avg)}${SE ? '' : ' gross'} a week · tap a section below to open it</p>
     ${projectionLine(T, R)}
-    ${xOn('proof') ? '<button class="full" id="ePi" style="margin-top:10px">📄 Proof of income (PDF / spreadsheet)</button>' : ''}</div>
+    ${xOn('proof') ? '<button class="full" id="ePi" style="margin-top:10px">📄 Proof of income (PDF / spreadsheet)</button>' : ''}
+    <div class="grid2" style="margin-top:8px"><button data-recnew="">🧾 Make a receipt</button><button data-reclist>📂 Receipts (${givenReceipts().length})</button></div></div>
   ${taxPotCard(R, T)}
   ${xOn('goal') ? goalCard() : ''}
   ${drop('e-src', '💷 Where it came from', money(T.gross), `
@@ -4278,6 +4281,7 @@ function viewInvoices(){
   return `<div class="card"><div class="grid2"><div><div class="small mute">Owed to you</div><div class="big" style="color:${owed.length ? 'var(--warn)' : 'var(--ink)'}">${money(sum(owed))}</div><div class="small mute">${owed.length} unpaid</div></div>
       <div><div class="small mute">Paid ${tyLabel(ty)}</div><div class="big" style="color:var(--acc)">${money(sum(paidTy))}</div><div class="small mute">${paidTy.length} invoice${paidTy.length === 1 ? '' : 's'}</div></div></div>
     <div class="grid2" style="margin-top:12px"><button class="btn-p" id="invNew">＋ Invoice</button><button id="qNew">＋ Quote</button></div></div>
+  ${receiptsCard('Paid on the spot? Give a signed PDF receipt – for a job, a car, tools or anything else.')}
   ${over.length ? `<div class="card" style="border:2px solid var(--bad)"><b>⏰ ${over.length} invoice${over.length === 1 ? ' is' : 's are'} overdue – ${money(sum(over))}</b>
     <p class="small mute" style="margin:4px 0 6px">One tap sends a reminder by WhatsApp, text or email – friendly, then firm, then final.</p>
     ${over.map(I => { const F = lateFees(I); return `<div class="row"><span>${esc(I.clientName || I.no)}<br><span class="small mute">${money(invTotal(I))} · due ${fmtLong(I.due)}${F ? ` · +${money(r2(F.interest + F.fixed))} late fees` : ''}</span></span><button class="btn-s btn-p" data-chase="${I.id}">Chase ${Math.min((I.chased || []).length, 2) + 1}/3</button></div>` }).join('')}</div>` : ''}
@@ -4702,6 +4706,7 @@ function viewHustles(){
   ${R.ty && all.n ? hsTaxCard(R.ty) : ''}
   ${R.ty && all.n ? `<div class="card"><h2>📄 For your tax return</h2><div class="grid2"><button id="hsPdf">📄 Summary PDF</button><button id="hsCsv">📊 Spreadsheet</button></div>
     <p class="small mute" style="margin:8px 0 0">Every hustle's money in, costs by type, mileage and profit for ${tyLabel(R.ty)} – handy for you or an accountant.</p></div>` : ''}
+  ${receiptsCard('Sold a car, tools or anything else? Give the buyer a signed PDF receipt – you both sign on the phone.')}
   ${drop('hs-help', '❓ Side hustles &amp; tax – the basics', '', `
     <p style="margin-top:4px"><b>Is it a side hustle?</b> Selling your own unwanted things isn't. Buying things to sell on, making things to sell, or doing jobs for money is – HMRC calls it "trading".</p>
     <p><b>The £1,000 trading allowance:</b> ${isSelf() ? 'it covers all your trading income together – as you\'re already self-employed, your side money just adds to your business profit.' : 'the first £1,000 of side money each tax year (6 April – 5 April) is tax-free, and you don\'t need to tell HMRC. It\'s one allowance for all your hustles together.'}</p>
@@ -5314,6 +5319,7 @@ function viewJobs(){
     <button class="btn-p full" id="jbNew" style="margin-top:10px">＋ New job card</button></div>
   <div class="card"><div class="seg" style="margin-bottom:6px">${[['open', 'On the go'], ['done', 'Finished'], ['all', 'All']].map(([k, t]) => `<button data-jbf="${k}" class="${JOBF === k ? 'on' : ''}">${t}</button>`).join('')}</div>
     ${list.map(j => { const s = jobSums(j); return `<div class="row entry" data-job="${j.id}"><span><b>${esc(j.title || 'Job')}</b> <span class="pill">${(JOB_ST.find(x => x[0] === j.status) || JOB_ST[0])[1]}</span><br><span class="small mute">${esc(j.clientName || '')}${j.date ? ' · ' + fmtLong(j.date) : ''}</span></span><span style="text-align:right">${money(s.price)}<br><span class="small" style="color:${s.profit >= 0 ? 'var(--acc)' : 'var(--bad)'}">profit ${money(s.profit)}</span></span></div>` }).join('') || '<p class="small mute">No job cards here yet.</p>'}</div>
+  ${receiptsCard('Paid for a job? Give the customer a signed PDF receipt (or open a job card › 🧾 Receipt).', 'job')}
   ${drop('jb-cust', '👥 Customer history', clients().length, custHistoryHtml())}
   ${drop('jb-charge', '💡 What should I charge?', '', chargeCalcHtml())}`;
 }
@@ -5365,7 +5371,8 @@ function jobSheet(j0){
         <div class="row"><b>Profit</b><b style="color:${s.profit >= 0 ? 'var(--acc)' : 'var(--bad)'}">${money(s.profit)} (${s.margin}%)</b></div>${s.hours ? `<div class="row"><span>Profit per hour</span><span>${money(s.perHour)}</span></div>` : ''}
         <div class="row"><span>Invoiced · paid</span><span>${money(s.invoiced)} · ${money(s.paid)}</span></div></div>
       <button class="btn-p full" id="jSave" style="margin-top:10px">Save</button>
-      <div class="grid2" style="margin-top:8px"><button id="jInv">📑 Invoice the job</button><button id="jX">Close</button></div>
+      <div class="grid2" style="margin-top:8px"><button id="jInv">📑 Invoice the job</button><button id="jRec">🧾 Receipt</button></div>
+      <button class="full" id="jX" style="margin-top:8px">Close</button>
       ${saved ? '<button class="full btn-d" id="jDel" style="margin-top:8px">Delete job card</button>' : ''}`;
     sh.scrollTop = y; bind() };
   const keep = () => { const i = jobs().findIndex(x => x.id === j.id); if (i >= 0) jobs()[i] = j; else jobs().push(j); save() };
@@ -5383,6 +5390,7 @@ function jobSheet(j0){
     const us = q('jUnsign'); if (us) us.onclick = () => { read(); j.sign = null; draw() };
     q('jSave').onclick = () => { read(); if (!j.title) return toast('Give the job a name'); keep(); m.remove(); toast('Job card saved'); render() };
     q('jInv').onclick = () => { read(); if (!j.title) return toast('Give the job a name first'); keep(); m.remove(); jobInvoice(j) };
+    q('jRec').onclick = () => { read(); if (!j.title) return toast('Give the job a name first'); keep(); m.remove(); render(); receiptFromJob(j) };
     const dl = q('jDel'); if (dl) dl.onclick = () => confirmBox('Delete this job card? Invoices made from it stay.', () => { D.jobs = jobs().filter(x => x.id !== j.id); save(); m.remove(); render() }) };
   draw();
 }
@@ -5692,13 +5700,287 @@ function bindHome(){
       <button class="full btn-p" data-pl="work">📅 Log today's work</button><button class="full" data-pl="job" style="margin-top:8px">🧰 New job card</button>
       <button class="full" data-pl="inv" style="margin-top:8px">📑 Invoice</button><button class="full" data-pl="quote" style="margin-top:8px">📝 Quote</button>
       <button class="full" data-pl="cost" style="margin-top:8px">🧾 Receipt / business cost</button><button class="full" data-pl="trip" style="margin-top:8px">🚗 Trip (business miles)</button>
-      <button class="full" data-pl="pay" style="margin-top:8px">💷 Payment in</button><button class="full" id="plX" style="margin-top:8px">Cancel</button>`);
+      <button class="full" data-pl="pay" style="margin-top:8px">💷 Payment in</button><button class="full" data-pl="rec" style="margin-top:8px">🧾 Receipt to give someone</button><button class="full" id="plX" style="margin-top:8px">Cancel</button>`);
     m.querySelector('#plX').onclick = () => m.remove();
     m.querySelectorAll('[data-pl]').forEach(b => b.onclick = () => { m.remove(); const k = b.dataset.pl;
       if (k === 'work'){ EDIT = null; ADDTYPE = 'work'; ADDTID = 'work'; ADDDATE = today(); go('add') }
       else if (k === 'job') jobSheet(); else if (k === 'inv') openInvoice(null, 'invoice'); else if (k === 'quote') openInvoice(null, 'quote');
-      else if (k === 'trip') mileSheet(); else if (k === 'pay') paymentInSheet(); else go('expenses') }) };
+      else if (k === 'trip') mileSheet(); else if (k === 'pay') paymentInSheet(); else if (k === 'rec') receiptSheet(null, 'general'); else go('expenses') }) };
 }
+
+/* =====================================================================
+   § 🧾 RECEIPT MAKER – signed PDF receipts you GIVE someone (a car, a job, a tool – anything)
+   Saved in D.givenReceipts, locked with the rest of the data. The PDF is made on the phone – nothing is sent anywhere.
+   ===================================================================== */
+const REC_TYPES = [['car', '🚗', 'Car / vehicle'], ['job', '🔧', 'Job / work'], ['tool', '🛠️', 'Tool / item'], ['general', '🧾', 'Anything']];
+const REC_PAY = ['Cash', 'Bank transfer', 'Card', 'Cheque', 'Other'];
+const REC_COND = ['New', 'Used', 'Spares or repairs'];
+const REC_SEEN = { car:'Sold as seen, tried and tested. This is a private sale: the buyer has inspected the vehicle, is happy with its condition and accepts it without any warranty.',
+  tool:'Sold as seen. The buyer has checked the item and accepts its condition, without any warranty.', general:'Sold as seen.', job:'' };
+function givenReceipts(){ if (!Array.isArray(D.givenReceipts)) D.givenReceipts = []; return D.givenReceipts }
+function recCfg(){ if (!D.recCfg) D.recCfg = { prefix:'REC-', next:1 }; return D.recCfg }
+function recNextNo(){ const c = recCfg(), used = new Set(givenReceipts().map(r => r.no)); let n = Math.max(1, +c.next || 1), no;
+  do { no = (c.prefix ?? 'REC-') + String(n).padStart(3, '0'); n++ } while (used.has(no)); return no }
+function recSeller(){ const B = biz(), nm = (D.profile && D.profile.name) || '';
+  return { name:B.trading ? (nm ? `${nm} t/a ${B.trading}` : B.trading) : nm, contact:[B.phone, B.email].filter(Boolean).join(' · '), addr:B.addr || '' } }
+function recNew(type = 'general', pre = {}){
+  if (!REC_TYPES.some(t => t[0] === type)) type = 'general';
+  return { id:uid(), no:recNextNo(), date:today(), type, from:recSeller(), to:{ name:'', contact:'', addr:'', client:'' },
+    items:[{ desc:'', qty:1, price:'' }], veh:{ reg:'', make:'', vin:'', mileage:'' }, tool:{ name:'', make:'', serial:'', cond:'Used' }, work:'', job:'',
+    part:false, paid:'', method:'Cash', seen:type === 'car', seenText:REC_SEEN[type] || '', notes:'',
+    sigS:[], sigSName:(D.profile && D.profile.name) || '', sigB:[], sigBName:'', ...pre };
+}
+const recType = r => REC_TYPES.find(t => t[0] === r.type) || REC_TYPES[3];
+function recSums(r){
+  const total = r2((r.items || []).reduce((s, x) => s + (+x.qty || 0) * (+x.price || 0), 0));
+  const paid = r.part ? r2(Math.min(total, Math.max(0, +r.paid || 0))) : total;
+  return { total, paid, bal:r2(total - paid) };
+}
+function recTitle(r){ const v = r.veh || {}, t = r.tool || {};
+  if (r.type === 'car' && (v.make || v.reg)) return [v.make, v.reg].filter(Boolean).join(' – ');
+  if (r.type === 'tool' && t.name) return [t.name, t.make].filter(Boolean).join(' – ');
+  if (r.type === 'job' && r.work) return r.work.split('\n')[0];
+  return ((r.items || []).find(x => x.desc) || {}).desc || recType(r)[2] }
+const recItemDesc = (r, x) => x.desc || recTitle(r);
+function recSearchText(r){ const v = r.veh || {}, t = r.tool || {};
+  return [r.no, r.to && r.to.name, r.from && r.from.name, v.reg, v.make, v.vin, t.name, t.make, t.serial, r.work, r.notes, ...(r.items || []).map(x => x.desc)].join(' ').toLowerCase() }
+// round strokes to 3 decimals (0–1 across / down the pad) so they stay small in the saved data
+const recSig = s => (s || []).filter(st => st && st.length).map(st => st.map(([x, y]) => [Math.round(x * 1000) / 1000, Math.round(y * 1000) / 1000]));
+
+/* ✍️ a finger signature pad – strokes are 0–1 across and down, like the "I don't give permission" pad */
+function bindSigPad(pad, strokes, onChange){
+  const ctx = pad.getContext('2d'); let cur = null;
+  const pt = e => { const r = pad.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; return [Math.min(1, Math.max(0, (t.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (t.clientY - r.top) / r.height))] };
+  const paint = () => { ctx.clearRect(0, 0, pad.width, pad.height); ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#111';
+    strokes.forEach(st => { ctx.beginPath(); st.forEach(([x, y], i) => i ? ctx.lineTo(x * pad.width, y * pad.height) : ctx.moveTo(x * pad.width, y * pad.height)); if (st.length === 1) ctx.lineTo(st[0][0] * pad.width + 0.5, st[0][1] * pad.height); ctx.stroke() }) };
+  const start = e => { e.preventDefault(); cur = [pt(e)]; strokes.push(cur); paint() };
+  const move = e => { if (!cur) return; e.preventDefault(); const p = pt(e), l = cur[cur.length - 1]; if (Math.abs(p[0] - l[0]) + Math.abs(p[1] - l[1]) < 0.004) return; cur.push(p); paint() };
+  const end = () => { if (!cur) return; cur = null; if (onChange) onChange() };
+  pad.addEventListener('touchstart', start, { passive:false }); pad.addEventListener('touchmove', move, { passive:false }); pad.addEventListener('touchend', end);
+  pad.addEventListener('mousedown', start); pad.addEventListener('mousemove', move); pad.addEventListener('mouseup', end); pad.addEventListener('mouseleave', end);
+  paint(); return { paint, clear(){ strokes.length = 0; paint(); if (onChange) onChange() } };
+}
+const recPad = id => `<canvas id="${id}" width="520" height="180" style="width:100%;max-width:520px;height:140px;background:#fff;border:2px dashed var(--line3);border-radius:10px;touch-action:none" data-noswipe></canvas>`;
+
+/* the receipt form – pick a type at the top, fill in, both sign, Save & PDF */
+function receiptSheet(r0, type){
+  const saved0 = !!r0, r = JSON.parse(JSON.stringify(r0 || (typeof type === 'object' ? type : recNew(type || 'general'))));
+  ['to', 'veh', 'tool', 'from'].forEach(k => { if (!r[k]) r[k] = {} }); if (!Array.isArray(r.items) || !r.items.length) r.items = [{ desc:'', qty:1, price:'' }];
+  r.sigS = r.sigS || []; r.sigB = r.sigB || [];
+  const m = sheet('<div id="rcB"></div>'), b = m.querySelector('#rcB'), sh = m.querySelector('.sheet');
+  let mine = false;
+  const read = () => { const g = id => b.querySelector('#' + id), v = id => g(id) ? g(id).value : undefined; if (!g('rcNo')) return;
+    r.no = v('rcNo').trim() || r.no; r.date = v('rcD') || today();
+    r.from = { name:v('rcFn').trim(), contact:v('rcFc').trim(), addr:v('rcFa').trim() };
+    r.to = { ...r.to, name:v('rcTn').trim(), contact:v('rcTc').trim(), addr:v('rcTa').trim() };
+    if (r.type === 'car') r.veh = { reg:v('rcReg').trim().toUpperCase(), make:v('rcMake').trim(), vin:v('rcVin').trim().toUpperCase(), mileage:v('rcMil').trim() };
+    if (r.type === 'tool') r.tool = { name:v('rcTnm').trim(), make:v('rcTmk').trim(), serial:v('rcTsn').trim(), cond:v('rcTcd') };
+    if (r.type === 'job'){ r.work = v('rcWork'); if (g('rcJob')) r.job = v('rcJob') }
+    b.querySelectorAll('[data-ri]').forEach(row => { const x = r.items[+row.dataset.ri]; x.desc = row.querySelector('[data-f="desc"]').value; x.qty = +row.querySelector('[data-f="qty"]').value || 0; x.price = row.querySelector('[data-f="price"]').value === '' ? '' : r2(+row.querySelector('[data-f="price"]').value || 0) });
+    if (g('rcPaid')) r.paid = v('rcPaid') === '' ? '' : r2(+v('rcPaid') || 0);
+    r.method = v('rcM'); r.seen = g('rcSeen').checked; if (g('rcSeenT')) r.seenText = v('rcSeenT'); r.notes = v('rcN');
+    r.sigSName = v('rcSn').trim(); r.sigBName = v('rcBn').trim(); mine = g('rcMine') ? g('rcMine').checked : mine };
+  const draw = () => { const y = sh.scrollTop, S = recSums(r), v = r.veh, t = r.tool, isSaved = givenReceipts().some(x => x.id === r.id);
+    b.innerHTML = `<h2>🧾 ${isSaved ? 'Receipt ' + esc(r.no) : 'New receipt'}</h2>
+      <p class="small mute" style="margin-top:0">What's it for?</p>
+      <div class="seg" style="margin-bottom:6px">${REC_TYPES.map(([k, ic, nm]) => `<button type="button" data-rct="${k}" class="${r.type === k ? 'on' : ''}">${ic}<br>${nm}</button>`).join('')}</div>
+      <div class="grid2"><div><label>Receipt no.</label><input id="rcNo" value="${esc(r.no)}"></div><div><label>Date</label><input type="date" id="rcD" value="${esc(r.date)}"></div></div>
+      <div class="pfblk"><h3>👤 From (seller – you)</h3>
+        <label>Name</label><input id="rcFn" value="${esc(r.from.name || '')}" placeholder="Your name or business" autocomplete="name">
+        <label>Phone / email (optional)</label><input id="rcFc" value="${esc(r.from.contact || '')}">
+        <label>Address (optional)</label><textarea id="rcFa" rows="2">${esc(r.from.addr || '')}</textarea></div>
+      <div class="pfblk"><h3>🤝 To (buyer)</h3>
+        ${clients().length ? `<label>Pick a client (optional)</label><select id="rcCl"><option value="">– someone new –</option>${clients().map(c => `<option value="${c.id}"${c.id === r.to.client ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select>` : ''}
+        <label>Name</label><input id="rcTn" value="${esc(r.to.name || '')}" placeholder="Who paid you">
+        <label>Phone / email (optional)</label><input id="rcTc" value="${esc(r.to.contact || '')}">
+        <label>Address (optional)</label><textarea id="rcTa" rows="2">${esc(r.to.addr || '')}</textarea></div>
+      ${r.type === 'car' ? `<div class="pfblk"><h3>🚗 The vehicle</h3>
+        <div class="grid2"><div><label>Registration</label><input id="rcReg" value="${esc(v.reg || '')}" placeholder="e.g. AB12 CDE" autocapitalize="characters"></div><div><label>Mileage</label><input id="rcMil" value="${esc(v.mileage || '')}" inputmode="numeric" placeholder="e.g. 84,500"></div></div>
+        <label>Make &amp; model</label><input id="rcMake" value="${esc(v.make || '')}" placeholder="e.g. Ford Transit Custom 2.0">
+        <label>VIN / chassis no. (optional)</label><input id="rcVin" value="${esc(v.vin || '')}" autocapitalize="characters"></div>` : ''}
+      ${r.type === 'tool' ? `<div class="pfblk"><h3>🛠️ The item</h3>
+        <label>What is it?</label><input id="rcTnm" value="${esc(t.name || '')}" placeholder="e.g. Cordless combi drill">
+        <div class="grid2"><div><label>Make / model</label><input id="rcTmk" value="${esc(t.make || '')}" placeholder="e.g. DeWalt DCD796"></div><div><label>Serial no. (optional)</label><input id="rcTsn" value="${esc(t.serial || '')}"></div></div>
+        <label>Condition</label><select id="rcTcd">${REC_COND.map(c => `<option${c === t.cond ? ' selected' : ''}>${c}</option>`).join('')}</select></div>` : ''}
+      ${r.type === 'job' ? `<div class="pfblk"><h3>🔧 The work</h3>
+        <label>Work done</label><textarea id="rcWork" rows="3" placeholder="e.g. Replaced kitchen tap and fixed leak under sink">${esc(r.work || '')}</textarea>
+        ${jobs().length ? `<label>Link to a job card (optional)</label><select id="rcJob"><option value="">– none –</option>${jobs().map(j => `<option value="${j.id}"${j.id === r.job ? ' selected' : ''}>${esc(j.title || 'Job')}${j.clientName ? ' – ' + esc(j.clientName) : ''}</option>`).join('')}</select>` : ''}</div>` : ''}
+      <div class="pfblk"><h3>💷 What for &amp; how much <span class="pfsum" data-rtot>${money(S.total)}</span></h3>
+        ${r.items.map((x, i) => `<div class="prem" data-ri="${i}"><label>Description</label><input data-f="desc" value="${esc(x.desc || '')}" placeholder="${esc(r.type === 'car' ? 'e.g. Vehicle (as above)' : r.type === 'tool' ? 'e.g. Drill with 2 batteries' : r.type === 'job' ? 'e.g. Labour and parts' : 'What was paid for')}">
+          <div class="grid2"><div><label>Qty</label><input data-f="qty" type="number" step="1" min="0" inputmode="decimal" value="${x.qty ?? 1}"></div><div><label>Price £</label><input data-f="price" type="number" step="0.01" inputmode="decimal" value="${x.price ?? ''}" placeholder="0.00"></div></div>
+          ${r.items.length > 1 ? `<button type="button" class="btn-s btn-d" data-rdel="${i}">Remove</button>` : ''}</div>`).join('')}
+        <button type="button" class="btn-s full" id="rcAdd">＋ Add a line</button>
+        <div class="seg" style="margin-top:10px"><button type="button" data-rpart="0" class="${r.part ? '' : 'on'}">✅ Paid in full</button><button type="button" data-rpart="1" class="${r.part ? 'on' : ''}">½ Deposit / part-payment</button></div>
+        ${r.part ? `<label>Paid today £</label><input id="rcPaid" type="number" step="0.01" inputmode="decimal" value="${r.paid ?? ''}" placeholder="0.00"><div class="small mute" style="margin-top:4px">Balance left to pay: <b data-rbal>${money(S.bal)}</b></div>` : ''}
+        <label>Paid by</label><select id="rcM">${REC_PAY.map(p => `<option${p === r.method ? ' selected' : ''}>${p}</option>`).join('')}</select></div>
+      <div class="pfblk"><h3>📝 Notes &amp; terms</h3>
+        <label class="chk"><input type="checkbox" id="rcSeen" ${r.seen ? 'checked' : ''}> Sold as seen${r.type === 'car' ? ' / private sale' : ''}</label>
+        ${r.seen ? `<textarea id="rcSeenT" rows="3">${esc(r.seenText || '')}</textarea>` : ''}
+        <label>Notes (optional – warranty, what's included…)</label><textarea id="rcN" rows="2">${esc(r.notes || '')}</textarea></div>
+      <div class="pfblk"><h3>✍️ Seller signs (you)</h3>${recPad('rcPadS')}
+        <div class="grid2" style="margin-top:6px"><button type="button" id="rcClrS">Clear</button>${D.mySig && D.mySig.length ? '<button type="button" id="rcMy">Use my saved signature</button>' : '<span></span>'}</div>
+        <label class="chk"><input type="checkbox" id="rcMine" ${mine ? 'checked' : ''}> Save this as my signature for next time</label>
+        <label>Printed name</label><input id="rcSn" value="${esc(r.sigSName || '')}"></div>
+      <div class="pfblk"><h3>✍️ Buyer signs (optional)</h3><p class="small mute" style="margin-top:0">Hand them the phone – then you both have proof of the sale.</p>${recPad('rcPadB')}
+        <button type="button" class="full" id="rcClrB" style="margin-top:6px">Clear</button>
+        <label>Printed name</label><input id="rcBn" value="${esc(r.sigBName || '')}"></div>
+      <div class="pfex"><div class="row"><b>Total</b><b data-rtot>${money(S.total)}</b></div>${r.part ? `<div class="row"><span>Paid today</span><span data-rpaid>${money(S.paid)}</span></div><div class="row"><span>Balance left</span><b data-rbal>${money(S.bal)}</b></div>` : '<div class="row"><span>Status</span><span>Paid in full</span></div>'}</div>
+      <button class="btn-p full" id="rcPdf" style="margin-top:10px">💾 Save &amp; make PDF</button>
+      <div class="grid2" style="margin-top:8px"><button id="rcSave">Save</button><button id="rcX">Close</button></div>
+      ${isSaved ? '<div class="grid2" style="margin-top:8px"><button id="rcDup">📄 Duplicate</button><button class="btn-d" id="rcDel">Delete</button></div>' : ''}`;
+    sh.scrollTop = y; bind() };
+  const keep = () => { read();
+    if (!recSums(r).total && !r.items.some(x => x.desc) && !recTitle(r)) { toast('Add what it\'s for and how much'); return false }
+    if (givenReceipts().some(x => x.no === r.no && x.id !== r.id)) { toast('Receipt ' + r.no + ' is already used – change the number'); return false }
+    r.sigS = recSig(r.sigS); r.sigB = recSig(r.sigB); r.at = new Date().toISOString();
+    const i = givenReceipts().findIndex(x => x.id === r.id); if (i >= 0) givenReceipts()[i] = JSON.parse(JSON.stringify(r)); else givenReceipts().push(JSON.parse(JSON.stringify(r)));
+    const n = parseInt(String(r.no).replace(/^\D*/, ''), 10), c = recCfg(); if (n >= (+c.next || 1)) c.next = n + 1;
+    if (mine && r.sigS.length) D.mySig = JSON.parse(JSON.stringify(r.sigS));
+    save(); return true };
+  const bind = () => { const q = id => b.querySelector('#' + id);
+    b.querySelectorAll('[data-rct]').forEach(x => x.onclick = () => { read(); const k = x.dataset.rct; if (k === r.type) return;
+      if (!r.seenText || Object.values(REC_SEEN).includes(r.seenText)) r.seenText = REC_SEEN[k] || '';
+      r.seen = k === 'car' ? true : k === 'job' ? false : r.seen && !!r.seenText; r.type = k; draw() });
+    b.querySelectorAll('[data-rpart]').forEach(x => x.onclick = () => { read(); r.part = x.dataset.rpart === '1'; draw() });
+    b.querySelectorAll('[data-rdel]').forEach(x => x.onclick = () => { read(); r.items.splice(+x.dataset.rdel, 1); draw() });
+    q('rcAdd').onclick = () => { read(); r.items.push({ desc:'', qty:1, price:'' }); draw() };
+    // totals update as you type – no redraw, so a tap on Save straight after typing still works
+    const upd = () => { read(); const S = recSums(r); b.querySelectorAll('[data-rtot]').forEach(e => e.textContent = money(S.total)); b.querySelectorAll('[data-rbal]').forEach(e => e.textContent = money(S.bal)); b.querySelectorAll('[data-rpaid]').forEach(e => e.textContent = money(S.paid)) };
+    b.querySelectorAll('[data-ri] [data-f], #rcPaid').forEach(x => x.oninput = upd);
+    q('rcSeen').onchange = () => { read(); if (r.seen && !r.seenText) r.seenText = REC_SEEN[r.type] || REC_SEEN.general; draw() };
+    const cl = q('rcCl'); if (cl) cl.onchange = () => { read(); const c = clientById(cl.value); r.to.client = cl.value;
+      if (c){ r.to.name = c.name || ''; r.to.addr = c.addr || ''; r.to.contact = [c.phone, c.email].filter(Boolean).join(' · '); if (!r.sigBName) r.sigBName = c.name || '' } draw() };
+    const jb = q('rcJob'); if (jb) jb.onchange = () => { read(); const j = jobs().find(x => x.id === jb.value); if (j){ const s = jobSums(j);
+      if (!r.work) r.work = j.title || ''; if (!r.to.name) r.to.name = j.clientName || ''; if (!r.to.addr) r.to.addr = j.addr || ''; if (j.client) r.to.client = j.client;
+      if (!recSums(r).total) r.items = [{ desc:j.title || 'Work', qty:1, price:s.price || '' }] } draw() };
+    const ps = bindSigPad(q('rcPadS'), r.sigS), pb = bindSigPad(q('rcPadB'), r.sigB);
+    q('rcClrS').onclick = () => ps.clear(); q('rcClrB').onclick = () => pb.clear();
+    const my = q('rcMy'); if (my) my.onclick = () => { r.sigS.length = 0; D.mySig.forEach(st => r.sigS.push(st.map(p => [...p]))); ps.paint(); toast('Your saved signature is in') };
+    q('rcX').onclick = () => m.remove();
+    q('rcSave').onclick = () => { if (!keep()) return; m.remove(); toast('🧾 Receipt ' + r.no + ' saved'); render() };
+    q('rcPdf').onclick = () => { if (!keep()) return; m.remove(); render(); receiptPdf(givenReceipts().find(x => x.id === r.id)) };
+    const du = q('rcDup'); if (du) du.onclick = () => { read(); m.remove(); receiptSheet(null, recDuplicate(r)) };
+    const dl = q('rcDel'); if (dl) dl.onclick = () => confirmBox(`Delete receipt ${r.no}? This can't be undone.`, () => { D.givenReceipts = givenReceipts().filter(x => x.id !== r.id); save(); m.remove(); render(); toast('Receipt deleted') });
+    decorateDates(b) };
+  draw(); return m;
+}
+// a copy with a new number and today's date – the signatures aren't copied (they belong to the old sale)
+function recDuplicate(r){ const c = JSON.parse(JSON.stringify(r)); return { ...c, id:uid(), no:recNextNo(), date:today(), sigS:[], sigB:[], at:undefined } }
+function receiptFromJob(j){ const s = jobSums(j), c = clientById(j.client), part = s.paid > 0 && s.paid < s.price;
+  return receiptSheet(null, recNew('job', { to:{ name:j.clientName || (c && c.name) || '', contact:c ? [c.phone, c.email].filter(Boolean).join(' · ') : '', addr:j.addr || (c && c.addr) || '', client:j.client || '' },
+    work:j.title || '', job:j.id, items:[{ desc:j.title || 'Work', qty:1, price:s.price || '' }], part, paid:part ? s.paid : '', sigBName:(j.sign && j.sign.name) || j.clientName || '' })) }
+
+/* 📄 the PDF – A4 portrait, made on the phone with the app's own PDF writer (signatures are drawn as lines) */
+function recWrap(s, width, size){ const max = Math.max(8, Math.floor(width / (size * 0.5))), out = [];
+  String(s ?? '').split('\n').forEach(par => { let line = '';
+    par.split(/\s+/).filter(Boolean).forEach(w => { while (w.length > max){ if (line){ out.push(line); line = '' } out.push(w.slice(0, max)); w = w.slice(max) }
+      if ((line + ' ' + w).trim().length > max){ out.push(line); line = w } else line = (line + ' ' + w).trim() });
+    if (line) out.push(line) });
+  return out }
+function recDetails(r){ const v = r.veh || {}, t = r.tool || {};
+  if (r.type === 'car'){ const rows = [['Registration', v.reg], ['Make & model', v.make], ['VIN / chassis', v.vin], ['Mileage', v.mileage ? v.mileage + (/mi|km/i.test(v.mileage) ? '' : ' miles') : '']].filter(x => x[1]); return rows.length ? { title:'VEHICLE DETAILS', rows, lines:[] } : null }
+  if (r.type === 'tool'){ const rows = [['Item', t.name], ['Make / model', t.make], ['Serial no.', t.serial], ['Condition', t.name || t.make || t.serial ? t.cond : '']].filter(x => x[1]); return rows.length ? { title:'ITEM DETAILS', rows, lines:[] } : null }
+  if (r.type === 'job'){ const j = r.job && jobs().find(x => x.id === r.job), lines = recWrap(r.work, 480, 9.5), rows = j ? [['Job', j.title || '']] : [];
+    return lines.length || rows.length ? { title:'WORK DONE', rows, lines } : null }
+  return null }
+function receiptPdfBytes(r){
+  const W = 595, H = 842, M = 45, doc = PdfDoc(W, H), B = biz(), S = recSums(r), col = hexRgb(invColour()) || [0.06, 0.46, 0.43], from = r.from || {}, to = r.to || {};
+  const R = (s, x, y, size = 10, bold = false, w = 150, rgb) => doc.text(x, y, s, size, bold, 'right', w, rgb);
+  doc.fill(0, H - 8, W, 8, col);
+  let lh = 0;
+  if (B.logo && B.logo.src){ const k = Math.min(170 / B.logo.w, 70 / B.logo.h), w = B.logo.w * k, h = B.logo.h * k; doc.image(B.logo, M, doc.y - h + 14, w, h); lh = h }
+  R('RECEIPT', W - M - 260, doc.y, 22, true, 260, col); doc.y -= 20;
+  R('Receipt no: ' + r.no, W - M - 260, doc.y, 11, true, 260); doc.y -= 14;
+  R('Date: ' + fmtLong(r.date), W - M - 260, doc.y, 10, false, 260); doc.y -= 13;
+  R(recType(r)[2], W - M - 260, doc.y, 9, false, 260); doc.y -= 13;
+  doc.y = Math.min(doc.y, H - 40 - lh - 6) - 18;
+  const top = doc.y; let y = top, y2 = top;
+  doc.text(M, y, 'FROM (SELLER)', 8.5, true, 'left', 0, col); y -= 13;
+  [from.name, ...(from.addr || '').split('\n'), from.contact].filter(Boolean).forEach(s => { doc.text(M, y, fitText(s, 230, 10), 10); y -= 13 });
+  doc.text(320, y2, 'TO (BUYER)', 8.5, true, 'left', 0, col); y2 -= 13;
+  [to.name, ...(to.addr || '').split('\n'), to.contact].filter(Boolean).forEach(s => { doc.text(320, y2, fitText(s, 230, 10), 10); y2 -= 13 });
+  doc.y = Math.min(y, y2) - 14;
+  const det = recDetails(r);
+  if (det){ const bh = 22 + det.rows.length * 14 + det.lines.length * 13; doc.need(bh + 10);
+    doc.fill(M, doc.y + 12 - bh, W - 2 * M, bh, 0.955); doc.text(M + 8, doc.y, det.title, 8.5, true, 'left', 0, col); doc.y -= 15;
+    det.rows.forEach(([l, v]) => { doc.text(M + 8, doc.y, l, 9.5, true); doc.text(M + 130, doc.y, fitText(v, W - 2 * M - 140, 9.5), 9.5); doc.y -= 14 });
+    det.lines.forEach(s => { doc.text(M + 8, doc.y, s, 9.5); doc.y -= 13 }); doc.y -= 14 }
+  const head = () => { doc.fill(M, doc.y - 6, W - 2 * M, 19, col); doc.text(M + 6, doc.y, 'Description', 9, true, 'left', 0, [1, 1, 1]);
+    R('Qty', 330, doc.y, 9, true, 55, [1, 1, 1]); R('Price', 395, doc.y, 9, true, 70, [1, 1, 1]); R('Amount', W - M - 86, doc.y, 9, true, 80, [1, 1, 1]); doc.y -= 20 };
+  head();
+  (r.items || []).forEach((x, n) => { const a = r2((+x.qty || 0) * (+x.price || 0)), d = recItemDesc(r, x); if (!a && !x.desc) return;
+    doc.need(17); if (doc.y > H - 70) head();
+    if (n % 2) doc.fill(M, doc.y - 5, W - 2 * M, 16, 0.965);
+    doc.text(M + 6, doc.y, fitText(d, 270, 9), 9); R(String(+x.qty || 0), 330, doc.y, 9, false, 55); R(money(+x.price || 0), 395, doc.y, 9, false, 70); R(money(a), W - M - 86, doc.y, 9, false, 80); doc.y -= 16 });
+  doc.line(M, doc.y + 8, W - M, doc.y + 8, 0.6); doc.y -= 8;
+  const tot = (l, v, bold = false, rgb) => { doc.need(16); doc.text(330, doc.y, l, 10, bold, 'left', 0, rgb); R(v, W - M - 86, doc.y, 10, bold, 80, rgb); doc.y -= 15 };
+  tot('Total', money(S.total), true);
+  tot((r.part ? 'Paid today' : 'Paid') + ' – ' + (r.method || 'Cash'), money(S.paid));
+  if (r.part) tot('Balance left to pay', money(S.bal), true);
+  doc.need(26); doc.fill(325, doc.y - 6, W - M - 325, 20, col); doc.text(332, doc.y, r.part && S.bal > 0 ? 'PART PAYMENT – ' + money(S.bal) + ' LEFT' : 'PAID IN FULL', 10, true, 'left', 0, [1, 1, 1]); doc.y -= 26;
+  const para = (title, text) => { const ls = recWrap(text, W - 2 * M, 9.5); if (!ls.length) return; doc.need(30); doc.text(M, doc.y, title, 8.5, true, 'left', 0, col); doc.y -= 13; ls.forEach(s => { doc.need(13); doc.text(M, doc.y, s, 9.5); doc.y -= 13 }); doc.y -= 8 };
+  if (r.seen) para(r.type === 'car' ? 'SOLD AS SEEN – PRIVATE SALE' : 'SOLD AS SEEN', r.seenText || REC_SEEN.general);
+  para('NOTES', r.notes);
+  // ✍️ signatures – drawn as lines from the 0–1 strokes (the pad is 520 × 180, the box 230 × 80)
+  const bw = 230, bh = 80; doc.need(bh + 60); doc.y -= 6;
+  const sigBox = (x, label, strokes, name) => { doc.text(x, doc.y, label, 8.5, true, 'left', 0, col); const by = doc.y - 8 - bh;
+    (strokes || []).forEach(st => { if (st.length === 1) doc.line(x + st[0][0] * bw, by + (1 - st[0][1]) * bh, x + st[0][0] * bw + 0.8, by + (1 - st[0][1]) * bh, 1.6);
+      for (let i = 1; i < st.length; i++) doc.line((x + st[i-1][0] * bw).toFixed(1), (by + (1 - st[i-1][1]) * bh).toFixed(1), (x + st[i][0] * bw).toFixed(1), (by + (1 - st[i][1]) * bh).toFixed(1), 1.6) });
+    doc.line(x, by, x + bw, by, 0.5); doc.text(x, by - 13, 'Name: ' + fitText(name || '', bw - 40, 9.5), 9.5); doc.text(x, by - 26, 'Date: ' + fmtLong(r.date), 9.5) };
+  sigBox(M, 'SELLER SIGNATURE', r.sigS, r.sigSName || from.name); sigBox(320, 'BUYER SIGNATURE', r.sigB, r.sigBName || to.name);
+  doc.y -= bh + 40;
+  doc.footer(`Receipt ${r.no}` + (B.footer ? '   ·   ' + B.footer : ''), col);
+  return doc.bytes();
+}
+const recFileName = r => `Receipt ${r.no}${r.to && r.to.name ? ' – ' + r.to.name : ''}.pdf`.replace(/[\\/:*?"<>|]/g, '-');
+function receiptPdf(r){
+  if (!r) return;
+  try {
+    const name = recFileName(r), blob = new Blob([receiptPdfBytes(r)], { type:'application/pdf' }), url = URL.createObjectURL(blob);
+    let file = null; try { file = new File([blob], name, { type:'application/pdf' }) } catch(e){}
+    const m = sheet(`<h2>🧾 Receipt ${esc(r.no)} ready</h2><p class="mute">${esc(name)}</p>
+      <a class="btn btn-p full" id="rpDl" style="display:block;text-align:center;text-decoration:none" href="${url}" target="_blank" download="${esc(name)}">⬇️ Download PDF</a>
+      <button class="full" id="rpSh" style="margin-top:8px">📤 Share PDF (WhatsApp, email, text…)</button>
+      <p class="small mute">Made on your phone – nothing is uploaded. Send it to the buyer and keep a copy.</p>
+      <button class="full" id="rpX" style="margin-top:8px">Close</button>`);
+    m.querySelector('#rpX').onclick = () => { m.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000) };
+    m.querySelector('#rpSh').onclick = async () => {
+      if (file && navigator.canShare && navigator.share && navigator.canShare({ files:[file] })){
+        try { await navigator.share({ files:[file], title:name }); return } catch(e){ if (e && e.name === 'AbortError') return } }
+      m.querySelector('#rpDl').click(); toast('Sharing isn\'t available here – the PDF is downloading instead') };
+    return m;
+  } catch(e){ toast('PDF failed: ' + (e.message || e)) }
+}
+
+/* 📂 receipts you've given – search, filter, open / edit, PDF, duplicate, delete */
+let RECQ = '', RECF = 'all';
+function receiptsSheet(){
+  const m = sheet('<div id="rlB"></div>'), b = m.querySelector('#rlB');
+  const rows = () => { const q = RECQ.trim().toLowerCase(), list = [...givenReceipts()].sort((a, c) => (a.date + a.no) < (c.date + c.no) ? 1 : -1).filter(r => (RECF === 'all' || r.type === RECF) && (!q || recSearchText(r).includes(q)));
+    return list.map(r => { const S = recSums(r); return `<div class="row entry" data-rec="${r.id}"><span><b>${esc(r.no)}</b> ${recType(r)[1]} ${esc(r.to && r.to.name || '')}<br><span class="small mute">${fmtLong(r.date)} · ${esc(recTitle(r))}</span></span>
+      <span style="text-align:right">${money(S.total)}${r.part && S.bal > 0 ? `<br><span class="small" style="color:var(--warn)">${money(S.bal)} left</span>` : ''}<br><button class="btn-s" data-recpdf="${r.id}">📄 PDF</button></span></div>` }).join('')
+      || `<p class="small mute">${givenReceipts().length ? 'Nothing matches.' : 'No receipts yet – tap ＋ Make a receipt.'}</p>` };
+  const bindRows = () => { b.querySelectorAll('[data-rec]').forEach(x => x.onclick = () => { m.remove(); receiptSheet(givenReceipts().find(r => r.id === x.dataset.rec)) });
+    b.querySelectorAll('[data-recpdf]').forEach(x => x.onclick = e => { e.stopPropagation(); receiptPdf(givenReceipts().find(r => r.id === x.dataset.recpdf)) }) };
+  const draw = () => { b.innerHTML = `<h2>🧾 Receipts you've given</h2>
+      <button class="btn-p full" id="rlNew">＋ Make a receipt</button>
+      ${givenReceipts().length ? `<input id="rlQ" type="search" placeholder="Search name, reg, item or number" value="${esc(RECQ)}" style="margin-top:10px">
+      <div class="seg" style="margin-top:8px">${[['all', 'All'], ...REC_TYPES.map(([k, ic]) => [k, ic])].map(([k, t]) => `<button type="button" data-recf="${k}" class="${RECF === k ? 'on' : ''}">${t}</button>`).join('')}</div>` : ''}
+      <div id="rlList" style="margin-top:8px">${rows()}</div>
+      <button class="full" id="rlX" style="margin-top:10px">Close</button>`;
+    b.querySelector('#rlNew').onclick = () => { m.remove(); receiptSheet(null, 'general') }; b.querySelector('#rlX').onclick = () => m.remove();
+    const q = b.querySelector('#rlQ'); if (q) q.oninput = () => { RECQ = q.value; b.querySelector('#rlList').innerHTML = rows(); bindRows() };
+    b.querySelectorAll('[data-recf]').forEach(x => x.onclick = () => { RECF = x.dataset.recf; draw() });
+    bindRows() };
+  draw(); return m;
+}
+// the same small card on Invoices, Side hustles and Job cards (and a button on Earnings) – any button with data-recnew / data-reclist works
+function receiptsCard(sub, type = ''){ const n = givenReceipts().length;
+  return `<div class="card"><h2>🧾 Receipts you give</h2><p class="small mute" style="margin-top:0">${sub}</p>
+    <div class="grid2"><button class="btn-p" data-recnew="${type}">＋ Make a receipt</button><button data-reclist>📂 Saved (${n})</button></div></div>` }
+function bindRecButtons(){
+  document.querySelectorAll('#app [data-recnew]').forEach(x => x.onclick = () => receiptSheet(null, x.dataset.recnew || 'general'));
+  document.querySelectorAll('#app [data-reclist]').forEach(x => x.onclick = () => receiptsSheet()) }
 
 /* ---------- 🧮 Self-employed set-up questions (each one can be skipped) ---------- */
 const SE_WHAT = [['trade','🔧 A trade'],['cis','🏗️ CIS sub-<br>contractor'],['clean','🧽 Cleaning<br>&amp; care'],['freelance','💻 Freelance'],['other','✨ Something<br>else']];
