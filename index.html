@@ -17,17 +17,14 @@
 <style>
 :root{--bg:#f4f5f7;--card:#fff;--ink:#16181d;--ink2:#334155;--soft:#f7f8fa;--we:#fbfaf6;--we2:#f3f1ea;--line2:#dfe3e8;--line3:#cbd5e1;--rb:10px;--bx:1;--bxf:1;--sg:1;--nz:1;--tz:1;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mute:#6b7280;--line:#e5e7eb;--acc:#0f766e;--acc2:#e6f4f1;--warn:#b45309;--bad:#b91c1c;--ot:#7c3aed;--sp:#2563eb;--r:14px}
 *{box-sizing:border-box}
-html{scroll-padding-top:52px}html,body{overscroll-behavior:none;overflow-x:hidden;overflow-x:clip;touch-action:pan-y pinch-zoom;margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--font);-webkit-text-size-adjust:100%}
-header{position:sticky;top:0;z-index:5;background:var(--acc);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 14px 5px}
-header .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;white-space:nowrap}header .top>div{display:flex;align-items:baseline;gap:7px;min-width:0}
-header h1{font-size:14px;line-height:19px;margin:0}
-header small{opacity:.8;font-size:11.5px;overflow:hidden;text-overflow:ellipsis}#saveState{flex-shrink:0}
-main{max-width:640px;margin:0 auto;padding:calc(14px*var(--sg)) 14px 130px;zoom:var(--tz)}
-nav{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;z-index:6;box-shadow:0 -2px 8px rgba(0,0,0,.08);padding-bottom:max(14px, env(safe-area-inset-bottom))}
-nav button{flex:1;border:0;border-radius:0;background:none;min-height:calc(60px*var(--nz));padding:8px 1px;font-size:calc(11.5px*var(--nz));color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;-webkit-tap-highlight-color:rgba(15,118,110,.15);touch-action:manipulation;cursor:pointer}
-nav button b{font-size:calc(24px*var(--nz));line-height:1;display:flex}nav button b .ico{width:calc(24px*var(--nz));height:calc(24px*var(--nz))}
+html{scroll-padding-top:max(12px, calc(env(safe-area-inset-top) + 8px))}html,body{overscroll-behavior:none;overflow-x:hidden;overflow-x:clip;touch-action:pan-y pinch-zoom;margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--font);-webkit-text-size-adjust:100%}
+header{display:none!important}body::before{content:'';position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:var(--acc);z-index:8;pointer-events:none}#saveState{position:fixed;left:50%;top:calc(max(8px, env(safe-area-inset-top)) + 4px);transform:translate(-50%,-8px);z-index:9;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--ink);color:var(--card);font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease}#saveState.show{opacity:.94;transform:translate(-50%,0)}#saveState.warn{background:var(--warn);color:#fff}.authbrand{margin:6px 2px 12px;font-weight:800;font-size:20px;letter-spacing:-.01em;color:var(--acc)}
+main{max-width:640px;margin:0 auto;padding:max(calc(12px*var(--sg)), calc(env(safe-area-inset-top) + 6px)) max(14px, env(safe-area-inset-right)) 104px max(14px, env(safe-area-inset-left));zoom:var(--tz)}
+nav{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;z-index:6;box-shadow:0 -1px 6px rgba(0,0,0,.06);padding:0 max(12px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left))}
+nav button{flex:1 1 0;min-width:0;border:0;border-radius:0;background:none;min-height:calc(50px*var(--nz));padding:5px 1px 3px;font-size:calc(10.5px*var(--nz));line-height:1.15;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;-webkit-tap-highlight-color:rgba(15,118,110,.15);touch-action:manipulation;cursor:pointer}
+nav button b{font-size:calc(23px*var(--nz));line-height:1;display:flex}nav button b .ico{width:calc(23px*var(--nz));height:calc(23px*var(--nz))}nav button span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.01em}nav[data-many] button{font-size:calc(9.5px*var(--nz));padding-left:0;padding-right:0}
 .ico{display:inline-block;vertical-align:-5px;flex:none}h2 .ico,h3 .ico{color:var(--acc);margin-right:6px}button .ico{vertical-align:-6px;margin-right:4px}.mechip b .ico{color:inherit;margin:0}
-nav button.on{color:var(--acc);font-weight:700;background:var(--acc2);box-shadow:inset 0 3px 0 var(--acc)}
+nav button.on{color:var(--acc);font-weight:700;background:var(--acc2);box-shadow:inset 0 2px 0 var(--acc)}
 .card{background:var(--card);border-radius:var(--r);padding:calc(16px*var(--sg));margin-bottom:calc(14px*var(--sg));box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .card h2{font-size:16px;margin:0 0 10px}
 .card h3{font-size:13px;margin:12px 0 6px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
@@ -80,7 +77,7 @@ input[type=checkbox]{width:auto;margin-right:calc(10px*var(--bx));transform:scal
 .entry:active{background:var(--soft)}
 .entry .l{min-width:0}.entry .l div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .entry .r{text-align:right;white-space:nowrap}
-.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;z-index:20;opacity:0;transition:.25s;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;z-index:20;opacity:0;transition:.25s;pointer-events:none}
 .toast.on{opacity:1}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:30;display:flex;align-items:flex-end;justify-content:center}
 .modal .sheet{zoom:var(--tz);animation:sheetUp .25s ease;background:var(--card);width:100%;max-width:640px;max-height:90vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
@@ -111,10 +108,6 @@ html[data-theme=dark] .day.today .dh{background:var(--accl);color:#111}
 html[data-theme=dark] .day .dh .pill{background:#fff;color:var(--accd)}
 html[data-nav=icons] nav button{font-size:0;gap:0}html[data-nav=icons] nav button b{font-size:calc(28px*var(--nz))}html[data-nav=icons] nav button b .ico{width:calc(28px*var(--nz));height:calc(28px*var(--nz))}
 html[data-nav=words] nav button b{display:none}html[data-nav=words] nav button{font-size:calc(14px*var(--nz))}
-html[data-header=plain] header{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line)}
-html[data-header=plain] header h1{color:var(--acc)}
-html[data-header=dark] header{background:#111827;color:#fff}
-html[data-header=soft] header{background:var(--acc2);color:var(--ink)}html[data-header=soft] header h1{color:var(--acc)}
 html[data-cards=outline] .card,html[data-cards=outline] .day{box-shadow:none;border:1px solid var(--line2)}
 html[data-cards=flat] .card,html[data-cards=flat] .day{box-shadow:none;border-color:transparent}
 html[data-cards=lifted] .card{box-shadow:0 6px 20px rgba(0,0,0,.08)}html[data-cards=lifted] .day{box-shadow:0 4px 14px rgba(0,0,0,.07)}
@@ -220,13 +213,13 @@ details.smore>summary::-webkit-details-marker{display:none}details.smore>summary
 .pfblk{border-top:1px solid var(--line);padding-top:6px;margin-top:10px}.pfblk>h3{font-size:15px;margin:8px 0 4px;color:var(--ink)}
 .rag{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.rag:last-child{border-bottom:0}.rag>i{flex:0 0 14px;height:14px;border-radius:99px;margin-top:4px;font-style:normal}
 .rag.g>i{background:#16a34a}.rag.a>i{background:#d97706}.rag.r>i{background:var(--bad)}
-.fab{position:fixed;right:18px;bottom:calc(92px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:99px;background:var(--acc);color:#fff;font-size:32px;line-height:1;border:0;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:7;display:flex;align-items:center;justify-content:center}
+.fab{position:fixed;right:18px;bottom:calc(74px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:99px;background:var(--acc);color:#fff;font-size:32px;line-height:1;border:0;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:7;display:flex;align-items:center;justify-content:center}
 .hgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.htile{background:var(--card);border-radius:var(--r);padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.06);cursor:pointer}.htile b{display:block;font-size:20px;margin-top:2px}.htile span{font-size:12px;color:var(--mute)}
 .aians{white-space:pre-wrap;line-height:1.5}
 </style>
 </head>
 <body>
-<header><div class="top"><div><h1>Hours &amp; Pay</h1><small id="who"></small></div><small id="saveState"></small></div></header>
+<header hidden aria-hidden="true"><div class="top"><div><h1>Hours &amp; Pay</h1><small id="who"></small></div></div></header><div id="saveState" role="status" aria-live="polite"></div>
 <main id="app"><div class="loading">Starting…</div></main>
 <nav id="nav" style="display:none"></nav>
 <script>
@@ -1363,6 +1356,15 @@ async function doSave(){
    the clock, and with the bar gone your figures scrolled into that strip. Now only the bar ever sits there.) */
 function go(t){ if (t !== 'settings'){ SET_PAGE = null; SET_Q = '' } if (t !== 'add') BOOKING = false; if (t !== 'invoice') INV = null; TAB = t; markNav(); render(); window.scrollTo(0,0);
   const ap = $('#app'); if (ap){ ap.classList.remove('enter', 'sw-l', 'sw-r'); void ap.offsetWidth; ap.classList.add('enter'); if (SWIPE_DIR) ap.classList.add('sw-' + SWIPE_DIR); SWIPE_DIR = ''; clearTimeout(go._t); go._t = setTimeout(() => ap.classList.remove('enter'), 450) } }
+/* Save status: no top bar – a small pill floats in only when it matters (offline / not saved / a slow save) (Nov 2026 e) */
+(() => { const el = document.getElementById('saveState'); if (!el || !window.MutationObserver) return; let t = 0;
+  const sync = () => { clearTimeout(t); const x = el.textContent.trim(), bad = /⚠|📴|Offline|Not saved|Sign in again/.test(x);
+    el.classList.toggle('warn', bad);
+    if (bad) el.classList.add('show');
+    else if (/…$/.test(x)) { el.classList.remove('show'); t = setTimeout(() => el.classList.add('show'), 1500) }
+    else if (x && el.classList.contains('show')) t = setTimeout(() => el.classList.remove('show'), 1200);
+    else el.classList.remove('show') };
+  new MutationObserver(sync).observe(el, { childList:true, characterData:true, subtree:true }) })();
 /* Bottom menu: tap = go to the page · hold = edit the menu (drag pages in, out and around) */
 (() => { const nav = $('#nav'); let t = null, sx = 0, sy = 0, held = false;
   const stop = () => { clearTimeout(t); t = null };
@@ -1429,7 +1431,7 @@ function applyLook(){
   renderNav();
   try { const t = document.querySelector('header h1'); if (t) t.textContent = (L.title || '').trim() || 'Hours & Pay' } catch(e){}
   try { let m = document.querySelector('meta[name=theme-color]'); if (!m){ m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m) }
-    m.content = L.header === 'plain' ? (dark ? '#1a1d23' : '#ffffff') : L.header === 'dark' ? '#111827' : L.header === 'soft' ? mixHex(acc, '#ffffff', .88) : acc } catch(e){}
+    m.content = acc } catch(e){}
 }
 /* ✏️ One small set of line icons (Lucide-style, 24×24, stroke = the text colour) – the same on iPhone and Android, and they
    follow light / dark mode and the main colour by themselves. ico('calendar') → <svg …>. Unknown names give ''. */
@@ -1495,7 +1497,7 @@ function markNav(){ const t = TAB === 'invoice' ? 'invoices' : TAB === 'accounta
 function renderNav(){
   const nav = $('#nav'); if (!nav) return;
   const list = navTabs(), sig = list.map(t => t + ':' + PAGES[t][1]).join(',');
-  if (nav.dataset.sig !== sig){ nav.dataset.sig = sig; nav.innerHTML = list.map(t => `<button data-t="${t}" aria-label="${PAGES[t][1]}"><b>${ico(PAGES[t][2], 24)}</b>${PAGES[t][1]}</button>`).join('') }
+  if (nav.dataset.sig !== sig){ nav.dataset.sig = sig; nav.innerHTML = list.map(t => `<button data-t="${t}" aria-label="${PAGES[t][1]}"><b>${ico(PAGES[t][2], 24)}</b><span>${PAGES[t][1]}</span></button>`).join(''); nav.toggleAttribute('data-many', list.length > 6) }
   markNav();
 }
 // Privacy mode: tap a blurred amount to show all amounts for 20 seconds
@@ -1562,8 +1564,7 @@ function lookCard(){
         <label class="pick" title="Pick any colour" style="${custom ? `background:${L.accent};box-shadow:0 0 0 3px var(--ink)` : ''}">${custom ? '' : '+'}<input type="color" id="lkPick" value="${L.accent}"></label></div>
       <p class="small mute" style="margin:2px 0 0">Tap the rainbow circle to pick any colour you like.</p>
       <label>Theme</label>${seg('theme', [['light','☀️ Light'],['dark','🌙 Dark'],['auto','📱 Match phone']])}
-      <label>Background</label><div class="swatches bgs">${BGS.map(([v, n, c]) => `<button data-look="bg" data-v="${v}" class="${L.bg === v ? 'on' : ''}" style="${c ? `background:${c};color:#16181d` : v === 'black' ? 'background:#000;color:#fff' : 'background:var(--acc2);color:var(--ink)'}">${n}</button>`).join('')}</div>
-      <label>Top bar</label>${seg('header', [['colour','Colour'],['soft','Light colour'],['plain','Plain'],['dark','Dark']])}`)}
+      <label>Background</label><div class="swatches bgs">${BGS.map(([v, n, c]) => `<button data-look="bg" data-v="${v}" class="${L.bg === v ? 'on' : ''}" style="${c ? `background:${c};color:#16181d` : v === 'black' ? 'background:#000;color:#fff' : 'background:var(--acc2);color:var(--ink)'}">${n}</button>`).join('')}</div>`)}
     ${sub('size', '📏 Sizes – slide to change', `
       ${slide('textPct', 'Text size', 85, 140, 5, '%', 'Smaller', 'Bigger')}
       ${slide('boxPct', 'Boxes & buttons', 85, 170, 5, '%', 'Slim', 'Chunky')}
@@ -1580,9 +1581,7 @@ function lookCard(){
       <p class="small" style="margin-top:0">In your menu: ${navTabs().map(t => esc(PAGES[t][1])).join(' · ')}</p>
       <button class="full" id="lkMenu">✏️ Change the bottom menu</button>
       <p class="small mute" style="margin:6px 0 0">Or just <b>hold your finger on the bottom menu</b>. Hidden pages keep everything in them.</p>
-      <label>Open the app on</label>${seg('start', tabs)}
-      <label>App name at the top</label><input id="lkTitle" maxlength="24" placeholder="Hours & Pay" value="${esc(L.title || '')}">
-      ${tick('showName', 'Show my name at the top')}`)}
+      <label>Open the app on</label>${seg('start', tabs)}`)}
     ${sub('week', '📅 Week page', `
       ${tick('sum', isSelf() ? 'Summary (earned / after tax)' : 'Pay summary (gross / take-home)')}
       ${isSelf() ? '' : tick('slip', 'Payslip card')}
@@ -1665,7 +1664,7 @@ function renderAuth(msg){
     <button class="btn-p full" id="aGo">Reset password &amp; sign in</button>
     <button class="full" id="aToLogin" style="margin-top:10px">Back to sign in</button>
     <p class="small mute">Lost the code too? Without the password or the code your data can't be unlocked by anyone – you'd need a new account.</p>`;
-  $('#app').innerHTML = `<div class="card">${body}</div>${SERVER ? '' : '<p class="small mute" style="text-align:center">Demo – accounts are only kept in this browser.</p>'}`;
+  $('#app').innerHTML = `<p class="authbrand">${esc(((D && D.look && D.look.title) || '').trim() || 'Hours & Pay')}</p><div class="card">${body}</div>${SERVER ? '' : '<p class="small mute" style="text-align:center">Demo – accounts are only kept in this browser.</p>'}`;
   const sw = (id, m) => { const b = $('#'+id); if (b) b.onclick = () => { AUTHMODE = m; renderAuth() } };
   sw('aToSignup','signup'); sw('aToRecover','recover'); sw('aToLogin','login');
   $('#app').querySelectorAll('input').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') $('#aGo').click() });
