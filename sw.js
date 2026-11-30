@@ -1,6 +1,6 @@
 /* Hours & Pay – keeps the app's files on the phone so it opens with no signal. Saving still goes to Google
    (the app keeps unsent changes locked on the phone and sends them when there's signal). Built by tools/build.py. */
-const CACHE = 'hours-pay-f411ebdc124e';
+const CACHE = 'hours-pay-a18e71bf26b4';
 const FILES = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 const SHARE = 'hp-share';   // files shared into the app (Android: Share › Hours & Pay) – kept on the phone until the app opens them
 const LIBS = 'hp-libs', LIB_RX = new RegExp('^https://(cdnjs[.]cloudflare[.]com|cdn[.]jsdelivr[.]net|tessdata[.]projectnaptha[.]com)/');   // the PDF / screenshot readers – kept after the first use so importing works with no signal
